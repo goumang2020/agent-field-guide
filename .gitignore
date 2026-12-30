@@ -1,2 +1,5 @@
+node_modules/
+dist/
 .sites-runtime/
 .DS_Store
+site-package.tar.gz
