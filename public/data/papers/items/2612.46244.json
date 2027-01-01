@@ -1,0 +1,54 @@
+{
+  "id": "2612.46244",
+  "arxivId": "2612.46244",
+  "arxivUrl": "https://arxiv.org/abs/2612.46244",
+  "date": "2026-12-30",
+  "title": "The Cost of Late Choice: How Audit Guarantees Scale in Multi-Agent Systems",
+  "englishTitle": "The Cost of Late Choice: How Audit Guarantees Scale in Multi-Agent Systems",
+  "authors": [],
+  "chapterId": "collaboration",
+  "topic": "每日精选 Agent",
+  "tags": [
+    "HF Daily",
+    "每日精选 Agent"
+  ],
+  "depth": "structured",
+  "summary": "When an automated system supports an action with parallel agent branches while an auditor inspects a random subset of $b$ of $d$ roles, the guarantee depends on how many distinct evidence histories re...",
+  "codeRepos": [
+    "https://github.com/openkedge/pdds/tree/main/audit-scaling-late-choice"
+  ],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "ai-paper-daily",
+      "sourceName": "AI Paper Daily",
+      "repo": "alloevil/AI-Paper-Daily",
+      "siteUrl": "https://alloevil.github.io/AI-Paper-Daily/2026-12-30.html",
+      "kind": "daily-pick"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.46244.json",
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "论文摘要与推荐线索",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "When an automated system supports an action with parallel agent branches while an auditor inspects a random subset of $b$ of $d$ roles, the guarantee depends on how many distinct evidence histories re..."
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q14",
+    "q15",
+    "q16",
+    "q17"
+  ]
+}

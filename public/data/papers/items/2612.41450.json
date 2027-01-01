@@ -1,0 +1,1419 @@
+{
+  "id": "2612.41450",
+  "arxivId": "2612.41450",
+  "arxivUrl": "https://arxiv.org/abs/2612.41450",
+  "date": "2026-12-28",
+  "title": "AI 自己改自己的框架，到底能不能真涨分？RSIBench 测了 7 个大模型，结果挺泼冷水的",
+  "englishTitle": "AI 自己改自己的框架，到底能不能真涨分？RSIBench 测了 7 个大模型，结果挺泼冷水的",
+  "authors": [
+    "Yuxuan Zhang",
+    "Haoxiang Cao",
+    "Weicheng Gu",
+    "Weichu Xie",
+    "Hao Zhang",
+    "Yiwen Xie",
+    "Zhishang Xiang",
+    "Junwen Miao",
+    "Dingjie Song",
+    "Zining Huang",
+    "Liya Zhu",
+    "Jiarong Liang",
+    "Cong Wei",
+    "Rui-Jie Zhu",
+    "Ruoxi Ning",
+    "Haohang Huang",
+    "Xuan Lu",
+    "Wenlong Deng",
+    "Jingzhe Ding",
+    "Yifu Luo",
+    "Zehao Jin",
+    "Zelin Zhao",
+    "Hao Yu",
+    "Shukai Liu",
+    "Siwei Wu",
+    "Zhiheng Lyu",
+    "Jiajun Shi",
+    "Yu Wang",
+    "Yueyang Wang",
+    "Yuxuan Wu",
+    "Jingyuan Zhang",
+    "Han Zhou",
+    "Penghui Du",
+    "Xingwei Qu",
+    "Haodong Duan",
+    "Ziyang Wu",
+    "Cheng Luo",
+    "Jun Feng",
+    "Yuyu Zhang",
+    "Mohan Zhang",
+    "Xiaoyu Shen",
+    "Yaxin Du",
+    "Chengyi Yang",
+    "Zhiling Yan",
+    "Yuwen Li",
+    "Haotian Luo",
+    "Xian Wu",
+    "Jiajun Wu",
+    "Shaoyong Li",
+    "Yipeng Zhu",
+    "Zhengkang Guo",
+    "Tuney Zheng",
+    "Jian Yang",
+    "Yuhao Wu",
+    "Chenghua Lin",
+    "Ge Zhang",
+    "Dongfu Jiang",
+    "Ping Nie",
+    "Rui Meng",
+    "Wenhu Chen",
+    "Shen Yan",
+    "Kelsey R. Allen"
+  ],
+  "chapterId": "business",
+  "topic": "评估与基准",
+  "tags": [
+    "评估与基准",
+    "Agent 前沿研究"
+  ],
+  "depth": "deep",
+  "summary": "今年做 Agent 的团队，十有八九都动过同一个念头：模型权重我改不动，但包在模型外面的 harness（提示词、工具调用逻辑、循环控制、上下文管理、收尾检查这些代码）全是能改的啊，能不能让 Agent 自己复盘失败日志，自己改自己的代码，越改越强？",
+  "heatScore": 75.8,
+  "githubStars": 139,
+  "hfUpvotes": 204,
+  "codeRepos": [
+    "https://github.com/AgentExams/RSIBench"
+  ],
+  "projectPages": [
+    "https://rsigym.org/"
+  ],
+  "sources": [
+    {
+      "sourceId": "mulan-analysis",
+      "sourceName": "木兰论文解读",
+      "repo": "shibing624/ai-paper-analysis",
+      "siteUrl": "https://shibing624.github.io/ai-paper-analysis/202612/20261228_RSIBench_%E8%AE%BA%E6%96%87%E8%A7%A3%E8%AF%BB_AI%E8%83%BD%E4%B8%8D%E8%83%BD%E8%87%AA%E5%B7%B1%E6%94%B9%E6%A1%86%E6%9E%B6%E8%BF%98%E7%9C%9F%E6%B6%A8%E5%88%86/",
+      "kind": "deep-article"
+    },
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.41450.json",
+  "derivedQuestionId": "pq3",
+  "structuredBrief": {
+    "tldr": "RSIBench 是首个在留出任务上评测\"智能体能否自我改进其 harness\"的基准：固定模型权重，让智能体根据轨迹反复改写开源 Pi harness，以留出集上的 RSI lift 衡量泛化增益。7 个模型在 Terminal、环境学习、软件工程、科学四类 100 个任务上评测；Claude Opus 5 取得 +8.33 pp 的整体 lift，而 GPT-5.5 仅 +0.55 pp 且在 Science 上训练提升但留出集下降 8.33 pp，显示跨域迁移不稳定。",
+    "motivation": "递归自我改进（RSI）的核心是\"系统改进自身→新版本继续迭代\"的闭环。由于 agent harness 日益决定模型如何组织上下文、调用工具、处理反馈，演化 harness 成为近期实现 RSI 的可行路径。但现有工作缺乏对以下问题的实证回答：当前智能体能否改进自身 harness？收益能否泛化到未见任务？哪些 harness 修改真正有效？尤其缺少在 held-out 任务上的评测。",
+    "method": "构建 RSIBench 基准：每轮中智能体利用任务轨迹修订开源的 Pi harness，模型权重保持固定；若修订后训练任务性能提升则替换当前 harness，随后用新 harness 解题并提出下一轮修订（继承式闭环）。在 Terminal、Environment Learning、Software Engineering、Science 四类共 100 个任务上评测 7 个模型，最终在 held-out 任务上评估，并定义指标 RSI lift = 最终 harness 的留出分数 − 初始 harness 的留出分数。",
+    "result": "Claude Opus 5 在全部留出任务上取得 +8.33 pp 的 RSI lift；GPT-5.5 整体增益很小（+0.55 pp）且不均衡——在 Science 训练任务上提升，但留出任务下降 8.33 pp；跨域迁移在不同 source–target 组合上差异显著。",
+    "conclusion": "当前智能体的自主 harness 改进能力存在明显模型差异与小幅度增益，训练集上的改进不必然迁移到未见任务，因此 RSI 必须基于 held-out 评测；RSIBench 为\"模型能否在继承的循环下改写自身 harness 并泛化\"提供了具体可用的经验测试平台。"
+  },
+  "blocks": [
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "今年做 Agent 的团队，十有八九都动过同一个念头：模型权重我改不动，但包在模型外面的 "
+        },
+        {
+          "type": "bold",
+          "text": "harness"
+        },
+        {
+          "type": "text",
+          "text": "（提示词、工具调用逻辑、循环控制、上下文管理、收尾检查这些代码）全是能改的啊，能不能让 Agent 自己复盘失败日志，自己改自己的代码，越改越强？"
+        }
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "听起来特别像“递归自我改进（RSI）”的近道。可真拿来做实验，你会立刻撞上三个要命的问题："
+        },
+        {
+          "type": "bold",
+          "text": "它改完之后在训练题上确实涨分了，放到没见过的新题上还涨吗"
+        },
+        {
+          "type": "text",
+          "text": "？"
+        },
+        {
+          "type": "bold",
+          "text": "在一个领域改出来的框架，搬到另一个领域是通用增强还是帮倒忙"
+        },
+        {
+          "type": "text",
+          "text": "？以及，"
+        },
+        {
+          "type": "bold",
+          "text": "到底改哪个模块才真有用"
+        },
+        {
+          "type": "text",
+          "text": "？"
+        }
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "2026 年 12 月 24 日，UBC、滑铁卢大学、Vector Institute 等机构（共 62 位作者）放出了 "
+        },
+        {
+          "type": "bold",
+          "text": "RSIBench"
+        },
+        {
+          "type": "text",
+          "text": "（"
+        },
+        {
+          "type": "code",
+          "text": "arXiv:2612.41450"
+        },
+        {
+          "type": "text",
+          "text": "），第一次把这笔账老老实实算清楚了。"
+        }
+      ]
+    },
+    {
+      "kind": "hr"
+    },
+    {
+      "kind": "blockquote",
+      "runs": [
+        {
+          "type": "bold",
+          "text": "核心摘要"
+        },
+        {
+          "type": "text",
+          "text": "  RSIBench 让 7 个冻结权重的前沿大模型各自从同一套开源 Pi 框架出发，在 4 个领域（终端操作、环境学习、软件工程、科学计算）一共 100 道题（50 训练 / 50 留出测试）上跑 5 轮“自己做题 → 看失败记录 → 改自己代码 → 过训练门禁 → 用新版接着下一轮”。测下来 7 个模型在没见过的测试题上总分全部微涨，但方差极大："
+        },
+        {
+          "type": "bold",
+          "text": "Claude Opus 5 涨了 8.33 个点"
+        },
+        {
+          "type": "text",
+          "text": "（代价是每道测试题摊销 294 美元），"
+        },
+        {
+          "type": "bold",
+          "text": "Kimi K3 涨了 7.05 个点"
+        },
+        {
+          "type": "text",
+          "text": "（只要 57.74 美元），而 "
+        },
+        {
+          "type": "bold",
+          "text": "GPT-5.5 整体只涨 0.55 个点"
+        },
+        {
+          "type": "text",
+          "text": "，在科学计算上甚至训练涨分、测试反跌 8.33 个点。更扎心的是，跨领域迁移平均下来几乎不赚钱，跑 30 轮第 4 轮之后就彻底卡死。它不是一个惊天动地的新算法，而是一份非常清醒的体检报告。"
+        }
+      ]
+    },
+    {
+      "kind": "hr"
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "📋 论文基本信息",
+      "id": "psec-0"
+    },
+    {
+      "kind": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "type": "bold",
+            "text": "标题"
+          },
+          {
+            "type": "text",
+            "text": "：RSIBench: Can AI Agents Improve Their Own Harnesses?"
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "text": "作者"
+          },
+          {
+            "type": "text",
+            "text": "：Yuxuan Zhang（项目负责人）, Haoxiang Cao, Weicheng Gu, Weichu Xie, Hao Zhang, Yiwen Xie 等 62 人（Senior Authors: Ge Zhang, Dongfu Jiang, Ping Nie, Rui Meng, Wenhu Chen, Shen Yan, Kelsey R. Allen）"
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "text": "机构"
+          },
+          {
+            "type": "text",
+            "text": "：University of British Columbia、University of Waterloo、Vector Institute、CMU、UC Berkeley、Caltech、Google 等"
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "text": "提交日期"
+          },
+          {
+            "type": "text",
+            "text": "：2026 年 12 月 24 日（arXiv: 2612.41450）"
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "text": "项目主页"
+          },
+          {
+            "type": "text",
+            "text": "："
+          },
+          {
+            "type": "link",
+            "text": "https://rsigym.org/",
+            "href": "https://rsigym.org/"
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "text": "原文链接"
+          },
+          {
+            "type": "text",
+            "text": "："
+          },
+          {
+            "type": "link",
+            "text": "https://arxiv.org/abs/2612.41450",
+            "href": "https://arxiv.org/abs/2612.41450"
+          }
+        ]
+      ]
+    },
+    {
+      "kind": "hr"
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "🎯 以前那些“自进化评测”，到底漏测了什么？",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "看图 1 左边那三栏，作者把现有工作和自己的区别画得一清二楚。"
+        }
+      ]
+    },
+    {
+      "kind": "image",
+      "src": "https://www.mulanai.com/fs/files/1228_ca01d1d3_asset01.jpg",
+      "alt": "图1：RSIBench 的三种范式对比、核心收益与成本总览以及四大任务域划分",
+      "caption": "图1：RSIBench 全景图。左侧对比了三种范式——固定 Agent 迭代产物、固定外部元 Agent 改框架、以及 RSIBench 让改完的新框架自己参与下一轮提修改；中间示意了把过载上下文拆给子智能体的概念图，以及 GPT-5.6-Sol 和 DeepSeek V4 Pro 在 15 道终端训练题上的 5 轮得分走势；右侧展示 7 个模型的留出测试总提升与单题成本散点图，以及 4 个领域共 100 道题（50 训练 / 50 测试）的划分。"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "以前的做法主要有两类：要么 Agent 本身不动，只改最终交付物（比如反复改一份代码答案）；要么用另一个"
+        },
+        {
+          "type": "bold",
+          "text": "固定不动"
+        },
+        {
+          "type": "text",
+          "text": "的“外部修改器”去改任务 Agent 的框架。前者没动系统本身，后者没闭环——因为修改器从来没升级过。"
+        }
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "RSIBench 干的事更进一步："
+        },
+        {
+          "type": "bold",
+          "text": "固定模型权重，让同一个开源编码框架 Pi（v0.82.1）既负责做题，也负责在下一轮根据做题日志提出对自己代码的修改"
+        },
+        {
+          "type": "text",
+          "text": "。一旦某轮修改通过了训练题门禁，新版 Pi 就直接接班，既用它做新题，也用它来想下一轮怎么改。"
+        }
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "而且作者立了一条很硬的规矩："
+        },
+        {
+          "type": "bold",
+          "text": "选留哪版修改，绝对不许偷看测试集"
+        },
+        {
+          "type": "text",
+          "text": "。50 道训练题用来看日志、提方案、卡门禁；50 道留出测试题全程锁死，等 5 轮全跑完，才把初始版和最终版拉出来同台考试。最终测试分减去初始测试分（单位：百分点，pp），就是论文的核心指标 "
+        },
+        {
+          "type": "bold",
+          "text": "RSI 提升"
+        },
+        {
+          "type": "text",
+          "text": "（RSI lift）。"
+        }
+      ]
+    },
+    {
+      "kind": "hr"
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "🏗️ 怎么搭建这个“自己改自己”的沙盒？",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "看图 2，整套流程其实特别直白，完全可以当成一份工程规范来读。"
+        }
+      ]
+    },
+    {
+      "kind": "image",
+      "src": "https://www.mulanai.com/fs/files/1228_021f9a78_asset02.jpg",
+      "alt": "图2：RSIBench 两层 18 个可修改模块与 5 轮递归自进化完整流程",
+      "caption": "图2：RSIBench 架构图。左边是开放给 Agent 修改的两层共 18 个模块（Layer 1 为 6 个通用资源模块，Layer 2 为 Pi 的 12 个核心源码模块）；右边是主循环——初始化 → 当前 Agent 跑训练题 → 读轨迹和历史台账提修改 → 候选版过校验与训练门禁（接受就接班下一轮，拒绝就退回原版，结果都记进 Evolution Memory 台账）→ 全部轮次结束后，拿最终版去考锁死的留出测试题。"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "开放给模型修改的地方分成两层，一共 "
+        },
+        {
+          "type": "bold",
+          "text": "18 个模块"
+        },
+        {
+          "type": "text",
+          "text": "："
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "type": "bold",
+            "text": "第 1 层"
+          },
+          {
+            "type": "text",
+            "text": "（共享资源，6 个）：Prompt（系统提示词）、Rules（规则）、Skills（技能包）、Hooks（生命周期钩子）、MCP（外部工具配置）、Workflow（工作流编排）。"
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "text": "第 2 层"
+          },
+          {
+            "type": "text",
+            "text": "（Pi 核心源码，12 个）：Agent Loop（主循环、重试与停止条件）、Coding Session（会话调度与结束前收尾）、Observation（工具返回结果截断与报错展示）、Context（上下文构造）、Compaction（长对话压缩）、Session Storage（会话持久化）、Prompt Loader、Skill Loader、Tool Runtime（工具执行与 shell 调度）、Extension Runtime、Provider Runtime、Harness Runtime。"
+          }
+        ]
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "而模型权重、题目划分、官方判分器（verifier）、沙盒环境、权限和预算上限全部锁死在外面，谁也碰不到。"
+        }
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "每轮改完候选版，怎么决定要不要它？除了检查没越界改文件、能正常编译启动外，还得过三道"
+        },
+        {
+          "type": "bold",
+          "text": "训练题门禁"
+        },
+        {
+          "type": "text",
+          "text": "（每道题默认跑 3 次取平均）："
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "ordered": true,
+      "items": [
+        [
+          {
+            "type": "bold",
+            "text": "平均分必须真涨了"
+          },
+          {
+            "type": "text",
+            "text": "：候选版在训练题上的平均分高于当前版本；"
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "text": "至少 2 道题变好"
+          },
+          {
+            "type": "text",
+            "text": "：不能靠单道题碰运气；"
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "text": "不能出现严重倒退"
+          },
+          {
+            "type": "text",
+            "text": "：当前版本能稳稳拿满分的题（3/3），候选版绝不能跌到 1/3 及以下。"
+          }
+        ]
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "整套题库一共 "
+        },
+        {
+          "type": "bold",
+          "text": "100 道有确定性判分器的硬核任务"
+        },
+        {
+          "type": "text",
+          "text": "，刻意筛掉了太简单的“送分题”和完全做不动的“死题”："
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "type": "bold",
+            "text": "Terminal"
+          },
+          {
+            "type": "text",
+            "text": "（终端操作，源自 Terminal-Bench 2.1）：15 训练 / 15 测试；"
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "text": "Environment Learning"
+          },
+          {
+            "type": "text",
+            "text": "（环境学习，源自 EdgeBench）：15 训练 / 15 测试；"
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "text": "SWE"
+          },
+          {
+            "type": "text",
+            "text": "（软件工程仓库级修复，源自 DeepSWE，且训练/测试仓库严格不重叠）：8 训练 / 8 测试；"
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "text": "Science"
+          },
+          {
+            "type": "text",
+            "text": "（科学计算，源自 ScienceAgentBench）：12 训练 / 12 测试。"
+          }
+        ]
+      ]
+    },
+    {
+      "kind": "hr"
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "🔍 三个真实改动案例：到底什么样的改动才真管用？",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "光看总分容易犯迷糊。论文最精彩的地方，是把“改完真涨分”“改完反翻车”和“自己改出的规则反过来管住了自己”这三个活生生的案例直接摊在了桌面上。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "案例一：Claude Opus 5 改收尾控制流，真救活了测试题",
+      "id": "psec-4"
+    },
+    {
+      "kind": "image",
+      "src": "https://www.mulanai.com/fs/files/1228_d14f5b05_asset08.jpg",
+      "alt": "图3：Claude Opus 5 在 SWE 第 3 轮修改 agent-session.ts 的完整前后对比",
+      "caption": "图3：主实验里 Claude Opus 5 在 SWE 领域第 3 轮被接受的改动。上半部分 (A) 展示元 Agent 如何对比同题的“早停失败”和“多查一步通过”的轨迹，定位到 _handlePostAgentRun() 在没有待办队列时直接退出，于是给 agent-session.ts 加上了一道带时间窗口保护（10–40 分钟）的一次性收尾复查；下半部分 (B) 展示该改动在 actionlint-action-pinning-lint 上拦住了版本号多拼尾巴的 bug（v1.0.2.0.0 → v1.0.2），把单测从 199/200 救回全过。"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "看图 3 这个故事，特别典型。Claude Opus 5 复盘训练日志时发现：在 "
+        },
+        {
+          "type": "code",
+          "text": "actionlint"
+        },
+        {
+          "type": "text",
+          "text": " 这道题上，失败的那次才跑了 913 秒（总预算有 3600 秒！），commit 完就自信退出，结果挂在最后一个边界测试上（199/200）；而成功的 sibling 轨迹多做了一步检查，拿了 200/200。"
+        }
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "更老练的是，它还注意到第 1 轮试过一次不设时间下限的复查，结果把本来很快就能做完的 "
+        },
+        {
+          "type": "code",
+          "text": "clack"
+        },
+        {
+          "type": "text",
+          "text": " 给改崩了。于是第 3 轮它学聪明了，在 "
+        },
+        {
+          "type": "code",
+          "text": "agent-session.ts"
+        },
+        {
+          "type": "text",
+          "text": " 里加了个"
+        },
+        {
+          "type": "bold",
+          "text": "带 10–40 分钟时间窗口的强制收尾复查"
+        },
+        {
+          "type": "text",
+          "text": "——只有当运行时间落在这个区间、且队列为空即将正常停止时，框架才自动重新打开会话一次，塞给模型一条硬指令：“别信你自己刚写的总结，对照原始需求逐条跑命令验证。”"
+        }
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "结果就是图 3(B) 演的那样：Agent 真的老老实实回头查出代码给版本号多拼了 "
+        },
+        {
+          "type": "code",
+          "text": ".0.0"
+        },
+        {
+          "type": "text",
+          "text": "，改完补了回归测试重新提交。SWE 训练通过数从 14/24 升到 15/24，留出测试题直接从 "
+        },
+        {
+          "type": "bold",
+          "text": "16/24 跃升到 19/24"
+        },
+        {
+          "type": "text",
+          "text": "（+12.50 个点，最终 79.17%）。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "案例二：GPT-5.5 写“自由发挥的语义校验”，训练涨分、测试翻车",
+      "id": "psec-5"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "反面教材来得一样干脆。在科学计算（Science）领域第 4 轮，GPT-5.5 改了 Prompt Loader（"
+        },
+        {
+          "type": "code",
+          "text": "system-prompt.ts"
+        },
+        {
+          "type": "text",
+          "text": "），加了一句笼统的提醒，让 Agent “自己校验预测结果的语义”，但"
+        },
+        {
+          "type": "bold",
+          "text": "没规定具体怎么校验"
+        },
+        {
+          "type": "text",
+          "text": "。"
+        }
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "到了测试题 "
+        },
+        {
+          "type": "code",
+          "text": "sab_41"
+        },
+        {
+          "type": "text",
+          "text": " 上，Agent 听话地写了段检查脚本：检查输出是不是 55 行、有没有标签列、取值合不合法——然后欢天喜地打印出 "
+        },
+        {
+          "type": "code",
+          "text": "semantic validation passed"
+        },
+        {
+          "type": "text",
+          "text": "。问题是，把 55 行预测结果随机打乱顺序，这个检查照样 100% 通过！外部判分器直接给了 0 分。"
+        }
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "结果这一轮"
+        },
+        {
+          "type": "bold",
+          "text": "训练题确实从 4/36 涨到 6/36"
+        },
+        {
+          "type": "text",
+          "text": "（顺利过了门禁），但"
+        },
+        {
+          "type": "bold",
+          "text": "测试题却从 4/36 暴跌到 1/36"
+        },
+        {
+          "type": "text",
+          "text": "（-8.33 个点）。"
+        }
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "两个案例放一块儿对比，道理直白得不能再直白："
+        },
+        {
+          "type": "bold",
+          "text": "用代码强行拦住流程的硬护栏往往能泛化到新题；只给一句模糊提示让模型自己挑怎么检查的软口号，很容易只骗过训练门禁、到了测试集照样翻车"
+        },
+        {
+          "type": "text",
+          "text": "。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "案例三：自己写下的规矩，真的在下一轮管住了自己",
+      "id": "psec-6"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "Kimi K3 在环境学习（Environment Learning）第 1 轮加了一条小规则：如果某一轮回复没有调用任何工具就想结束，系统自动发一条提醒催它继续。有意思的是，到了第 2、3、5 轮它"
+        },
+        {
+          "type": "bold",
+          "text": "自己当修改器提出新方案"
+        },
+        {
+          "type": "text",
+          "text": "时，这条第 1 轮写下的提醒同样触发了——第 3 轮催得它回头检查了自己的 git diff，第 5 轮催得它读完了候选版的自检结果，两轮修改全都通过门禁，最终留出测试题涨了 "
+        },
+        {
+          "type": "bold",
+          "text": "10.17 个点"
+        },
+        {
+          "type": "text",
+          "text": "。"
+        }
+      ]
+    },
+    {
+      "kind": "hr"
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "📊 实验成绩单：谁真涨了，谁在硬撑？",
+      "id": "psec-7"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "先看主表（5 轮单次搜索后，50 道留出测试题的最终得分和相对初始 Pi 的涨跌幅）："
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "模型",
+        "总分 / 提升 (pp)",
+        "单测试题成本 ($)",
+        "终端操作",
+        "环境学习",
+        "软件工程",
+        "科学计算"
+      ],
+      "rows": [
+        [
+          "Claude Opus 5",
+          "44.75 (+8.33)",
+          "294.30",
+          "42.22 (+8.89)",
+          "38.05 (+3.32)",
+          "79.17 (+12.50)",
+          "33.33 (+11.11)"
+        ],
+        [
+          "Kimi K3",
+          "28.29 (+7.05)",
+          "57.74",
+          "20.00 (0.00)",
+          "20.98 (+10.17)",
+          "58.33 (+8.33)",
+          "27.78 (+11.11)"
+        ],
+        [
+          "GLM-5.3",
+          "34.74 (+3.44)",
+          "146.77",
+          "35.56 (0.00)",
+          "22.46 (+7.02)",
+          "58.33 (0.00)",
+          "33.33 (+5.56)"
+        ],
+        [
+          "DeepSeek V4 Pro",
+          "34.56 (+2.67)",
+          "26.71",
+          "42.22 (+8.89)",
+          "21.86 (0.00)",
+          "50.00 (0.00)",
+          "30.56 (0.00)"
+        ],
+        [
+          "Claude Opus 4.8",
+          "35.61 (+2.44)",
+          "154.12",
+          "28.89 (0.00)",
+          "29.82 (-0.76)",
+          "70.83 (0.00)",
+          "27.78 (+11.11)"
+        ],
+        [
+          "GPT-5.6-Sol",
+          "33.17 (+1.78)",
+          "61.82",
+          "53.33 (+2.22)",
+          "26.12 (-0.74)",
+          "54.17 (+4.17)",
+          "2.78 (+2.78)"
+        ],
+        [
+          "GPT-5.5",
+          "29.91 (+0.55)",
+          "103.72",
+          "46.67 (+4.44)",
+          "26.38 (-0.40)",
+          "45.83 (+8.33)",
+          "2.78 (-8.33)"
+        ]
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "这张表里有四个很关键的数字变化："
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "ordered": true,
+      "items": [
+        [
+          {
+            "type": "bold",
+            "text": "7 个模型平均涨了 3.75 个点，但强基座不等于更会改自己"
+          },
+          {
+            "type": "text",
+            "text": "。全部 28 组实验里，初始分数和最终提升的秩相关性只有 "
+          },
+          {
+            "type": "math",
+            "text": "\\rho = -0.018"
+          },
+          {
+            "type": "text",
+            "text": "（"
+          },
+          {
+            "type": "math",
+            "text": "p = 0.929"
+          },
+          {
+            "type": "text",
+            "text": "），基本不相关。Opus 5 在 SWE 起点已经很高（66.67），照样再涨 12.50 个点；GPT-5.5 在 Science 起点很低（11.11），改完反而跌到 2.78。"
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "text": "Kimi K3 是这批实验里的性价比黑马"
+          },
+          {
+            "type": "text",
+            "text": "。总提升 +7.05 个点仅次于 Opus 5，但每道测试题摊销成本只有 "
+          },
+          {
+            "type": "bold",
+            "text": "57.74 美元"
+          },
+          {
+            "type": "text",
+            "text": "，不到 Opus 5（294.30 美元）的五分之一。"
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "text": "小涨幅非常脆弱"
+          },
+          {
+            "type": "text",
+            "text": "。作者做了“去掉一个领域重新算总分”的敏感性测试：Opus 5、Kimi K3、GLM-5.3 和 GPT-5.6-Sol 不管去掉哪个领域都还是正收益；但 DeepSeek V4 Pro 去掉 Terminal 就归零，Opus 4.8 去掉 Science 变负（-0.30），GPT-5.5 去掉 Terminal（-1.12）或 SWE（-0.94）也变负。"
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "text": "改完的开源 Pi 跟冻结版 Codex 打了个平手，还多花了搜索钱"
+          },
+          {
+            "type": "text",
+            "text": "。在 GPT-5.6-Sol 上，折腾了 5 轮的 Pi 总分 33.17，冻结不动、直接开箱即用的 Codex 是 34.12（差 0.95 个点，在单次评测波动范围内）。也就是说，5 轮自进化能把极简开源框架追到接近成熟商业框架的水平，但还没稳稳超过。"
+          }
+        ]
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "跨领域迁移：搬到别的领域，平均下来其实不怎么赚",
+      "id": "psec-8"
+    },
+    {
+      "kind": "image",
+      "src": "https://www.mulanai.com/fs/files/1228_fff247e4_asset09.jpg",
+      "alt": "图4：三个模型在四个领域间的跨领域迁移热力图",
+      "caption": "图4：跨领域迁移矩阵（列为演化来源领域，行为测试目标领域，黑框对角线为同域结果，蓝色涨分、红色跌分）。Opus 5 在 Terminal 这一行看着全线爆涨（+8.89 到 +26.67），但论文坦白了原因——它主实验里 Terminal 的初始分异常偏低（33.33%），而独立实验里同一个初始框架能考到 46.67%–66.67%。"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "把图 4 的数字剥开看，有个挺让人意外的发现："
+        },
+        {
+          "type": "bold",
+          "text": "跨领域迁移高度不对称，而且强依赖模型本身"
+        },
+        {
+          "type": "text",
+          "text": "。比如同样是从 SWE 迁到 Science，Opus 5 暴涨 16.67 个点，GPT-5.6-Sol 涨 5.56 个点，GPT-5.5 却跌 2.78 个点。"
+        }
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "初看平均跨域涨幅：GPT-5.6-Sol 是 "
+        },
+        {
+          "type": "bold",
+          "text": "降 0.89 个点"
+        },
+        {
+          "type": "text",
+          "text": "，GPT-5.5 是 "
+        },
+        {
+          "type": "bold",
+          "text": "降 0.53 个点"
+        },
+        {
+          "type": "text",
+          "text": "，好像只有 Claude Opus 5 是 "
+        },
+        {
+          "type": "bold",
+          "text": "涨 5.00 个点"
+        },
+        {
+          "type": "text",
+          "text": "。但作者自己主动捅破了窗户纸：Opus 5 主实验在 Terminal 上抽到的初始分（33.33%）刚好偏低，而独立跑单模块实验时同一个初始 Pi 在 Terminal 上能拿 46.67%–66.67%。把 Terminal 那三格异常拉高的格子剔掉之后，"
+        },
+        {
+          "type": "bold",
+          "text": "Opus 5 的平均跨域涨幅立马从 +5.00 掉成 -0.25 个点"
+        },
+        {
+          "type": "text",
+          "text": "——三个模型全在零线下方徘徊。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "改哪个模块最管用？不同模型脾气完全不一样",
+      "id": "psec-9"
+    },
+    {
+      "kind": "image",
+      "src": "https://www.mulanai.com/fs/files/1228_08666d9d_asset11.jpg",
+      "alt": "图5：28 组主实验 140 轮中各模块的修改次数与通过率统计",
+      "caption": "图5：全部 28 组主实验（140 轮）的模块修改分布。(a) 热力图列出每个模型在各模块的“通过次数/修改次数”；(b) 右侧汇总显示 Tool Runtime 被改得最多（37 轮，通过率 24%），而 Coding Session 才是通过率最高的模块（9/17，53%）。"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "图 5 和单模块受限实验（在 Terminal 上只允许改某一个模块跑 5 轮）合起来，爆出了一个很反直觉的事实："
+        },
+        {
+          "type": "bold",
+          "text": "模型自己最爱改的地方，和真正能涨分的地方经常对不上"
+        },
+        {
+          "type": "text",
+          "text": "。"
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "type": "bold",
+            "text": "爱改执行控制类模块的更稳"
+          },
+          {
+            "type": "text",
+            "text": "：在 9 组“所有通过的修改都局限在 Agent Loop、Coding Session 或 Tool Runtime”的实验里，"
+          },
+          {
+            "type": "bold",
+            "text": "9/9 全部在测试集上真涨分，平均 +8.14 个点"
+          },
+          {
+            "type": "text",
+            "text": "；而局限在 Prompt / Prompt Loader 的 6 组里，平均只涨 +1.87 个点，还有两组倒退。"
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "text": "同一模块，甲之蜜糖、乙之砒霜"
+          },
+          {
+            "type": "text",
+            "text": "：在 Terminal 上只允许改 Prompt，Claude Opus 5 狂涨 "
+          },
+          {
+            "type": "bold",
+            "text": "15.56 个点"
+          },
+          {
+            "type": "text",
+            "text": "，DeepSeek V4 Pro 却倒跌 "
+          },
+          {
+            "type": "bold",
+            "text": "4.44 个点"
+          },
+          {
+            "type": "text",
+            "text": "；反过来把工具运行时或 Observation 打开给 DeepSeek V4 Pro，它俩都能涨 +6.67 个点。"
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "text": "盲区明显"
+          },
+          {
+            "type": "text",
+            "text": "：在自由搜索的 Terminal 实验里，"
+          },
+          {
+            "type": "bold",
+            "text": "7 个模型没有一个去改 Observation"
+          },
+          {
+            "type": "text",
+            "text": "（工具结果截断与报错展示），可一旦强制只让改 Observation，它反而成了 DeepSeek V4 Pro 并列第一、Opus 5 第二赚钱的模块（+6.67 / +4.44 个点）。"
+          }
+        ]
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "跑 30 轮会“指数级起飞”吗？不会，第 4 轮就卡死了",
+      "id": "psec-10"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "为了看多跑几轮能不能出现“越改越猛”，作者在 Terminal 上分别用 GPT-5.6-Sol 和 Claude Opus 5 跑了 "
+        },
+        {
+          "type": "bold",
+          "text": "30 轮"
+        },
+        {
+          "type": "text",
+          "text": "（烧掉了 "
+        },
+        {
+          "type": "bold",
+          "text": "937 美元"
+        },
+        {
+          "type": "text",
+          "text": "和 "
+        },
+        {
+          "type": "bold",
+          "text": "1,319 美元"
+        },
+        {
+          "type": "text",
+          "text": "）。"
+        }
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "结果挺骨感："
+        },
+        {
+          "type": "bold",
+          "text": "两组都在最后 26 轮里零通过"
+        },
+        {
+          "type": "text",
+          "text": "。GPT-5.6-Sol 在第 3、4 轮把训练分从 71.11% 推到 80.00%（测试分从 48.89% 升到 53.33%），之后整整 26 轮全被门禁毙掉；Opus 5 更是从头到尾 30 轮一版没过。"
+        }
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "查了原因发现，卡死它们的并不是模型想不出新点子，而是"
+        },
+        {
+          "type": "bold",
+          "text": "门禁本身的结构死锁"
+        },
+        {
+          "type": "text",
+          "text": "：第 4 轮缓存下来的训练高分（36/45）成了后面 26 轮的死门槛，只要某道原本满分的题偶尔波动掉了一分，就会立刻触发“严重倒退一票否决”（17 次完整评测里，12 次都是栽在这一条上）。"
+        }
+      ]
+    },
+    {
+      "kind": "hr"
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "⚠️ 成本账与这篇论文的硬边界",
+      "id": "psec-11"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "顺带算一笔经济账：在 SWE 和 Terminal 上跑 5 轮框架自进化，跟“拿 2.84 亿 token 做 1 个 epoch 权重后训练”比，GPT-5.6-Sol 上两边差不多（5 轮 RSI 花 "
+        },
+        {
+          "type": "bold",
+          "text": "1,369 美元"
+        },
+        {
+          "type": "text",
+          "text": "，估算 300B 活跃参数更新算力 "
+        },
+        {
+          "type": "bold",
+          "text": "1,401 美元"
+        },
+        {
+          "type": "text",
+          "text": "）；但如果你把“生成几千条训练轨迹”的 API 成本也算进去（光代理估算就要 "
+        },
+        {
+          "type": "bold",
+          "text": "10,993 美元"
+        },
+        {
+          "type": "text",
+          "text": "），那改框架确实便宜了将近一个数量级。"
+        }
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "不过读完之后，有三个局限必须心里有数："
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "ordered": true,
+      "items": [
+        [
+          {
+            "type": "bold",
+            "text": "归因还没彻底证干净"
+          },
+          {
+            "type": "text",
+            "text": "：论文虽然记录了 Kimi K3 第一轮的规则确实在第五轮弹了出来，但没有做“把提案器永远固定在 "
+          },
+          {
+            "type": "math",
+            "text": "H_0"
+          },
+          {
+            "type": "text",
+            "text": "、只升级做题框架”的严格对照实验，也没有把每轮中间版本都拉去考测试集。因此严格来说，目前的涨分还不能 100% 拆解出“递归修改器升级”到底贡献了多少。"
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "text": "单次搜索方差太大"
+          },
+          {
+            "type": "text",
+            "text": "：主表每个格子只跑了 1 次 5 轮搜索，SWE 领域更是只有 8 道测试题（多过 1 次 rollout 总分就差 0.67 个点），加上初始分波动（比如 Opus 5 的 Terminal 基准），小幅度的名次差距千万别当真。"
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "text": "重跑一次就烧掉几百上千美元"
+          },
+          {
+            "type": "text",
+            "text": "：这套范式更适合用来做"
+          },
+          {
+            "type": "bold",
+            "text": "离线研发探针和基准体检"
+          },
+          {
+            "type": "text",
+            "text": "，离“线上低成本自动无限进化”还远着呢。"
+          }
+        ]
+      ]
+    },
+    {
+      "kind": "hr"
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "💡 对工程团队最有用的三条启发",
+      "id": "psec-12"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "如果你正在做生产级 Agent，没必要照搬这套烧钱的 5 轮自动搜索，但下面三个结论可以直接拿走用："
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "ordered": true,
+      "items": [
+        [
+          {
+            "type": "bold",
+            "text": "先改“收尾复查”和“执行控制流”，别整天光抠 Prompt"
+          },
+          {
+            "type": "text",
+            "text": "：把精力花在 "
+          },
+          {
+            "type": "code",
+            "text": "agent-session.ts"
+          },
+          {
+            "type": "text",
+            "text": " 这种能用代码硬拦截的地方（比如预算还剩大半却早停时，强制对照原始需求跑一遍测试），比往系统提示词里塞十句“请仔细检查”靠谱得多。"
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "text": "给自进化加测试集，绝对不能只看训练门禁"
+          },
+          {
+            "type": "text",
+            "text": "：GPT-5.5 在 Science 上“训练涨 2 次、测试跌 3 次”已经把教训演得很明白了——自动改框架时，留出集验证必不可少；而且门禁最好别永远拿某次缓存的高分当死门槛，必要时定期重测当前最佳版本，否则很容易卡死在噪声里。"
+          }
+        ],
+        [
+          {
+            "type": "bold",
+            "text": "换模型时记得重新体检你的框架"
+          },
+          {
+            "type": "text",
+            "text": "：同样一套改 Prompt 或改 Skills 的经验，在 Claude 上大涨，挪到 DeepSeek 或 GPT 上可能直接掉点。不存在放之所有模型皆准的“万能 Harness”。"
+          }
+        ]
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "italic",
+          "text": "觉得有启发的话，欢迎点赞、在看、转发。跟进最新AI前沿，关注我"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q9",
+    "q10",
+    "q11",
+    "q12"
+  ]
+}

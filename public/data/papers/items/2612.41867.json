@@ -1,0 +1,114 @@
+{
+  "id": "2612.41867",
+  "arxivId": "2612.41867",
+  "arxivUrl": "https://arxiv.org/abs/2612.41867",
+  "date": "2026-12-29",
+  "title": "Clotho-v1.x: Harness Learning as World Model Refinement from Expert Feedback",
+  "englishTitle": "Clotho-v1.x: Harness Learning as World Model Refinement from Expert Feedback",
+  "authors": [
+    "Thomas Yang",
+    "Quanyi Li",
+    "Huanrong Liu",
+    "Beining Yang",
+    "Xudong Chen",
+    "Runfa Chen",
+    "Fangyu Wan",
+    "Kun Shao",
+    "Jiayi Li",
+    "Shangmin Guo"
+  ],
+  "chapterId": "governance",
+  "topic": "Agent 强化与决策",
+  "tags": [
+    "Agent 强化与决策",
+    "rl_agents",
+    "ai4science"
+  ],
+  "depth": "structured",
+  "summary": "Clotho-v1.x 提出\"harness learning\"：在冻结基座模型参数的前提下，用专家反馈反复修正智能体的隐式世界模型（即其工具编排与工作流执行外壳），形成\"反馈审计—外壳修改—独立评审—验证\"的循环，在 BioMysteryBench 上把整体准确率从 76.67% 提升到 82.22%，同时缩短任务运行时间。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.41867.json",
+  "structuredBrief": {
+    "tldr": "Clotho-v1.x 提出\"harness learning\"：在冻结基座模型参数的前提下，用专家反馈反复修正智能体的隐式世界模型（即其工具编排与工作流执行外壳），形成\"反馈审计—外壳修改—独立评审—验证\"的循环，在 BioMysteryBench 上把整体准确率从 76.67% 提升到 82.22%，同时缩短任务运行时间。",
+    "motivation": "生命科学研究中，把科学问题与数据转化为可靠分析仍受限于专用工具的组装与计算工作流的管理。作者希望构建一个可扩展、可持续演进的智能体工作台，在不微调基座模型的前提下提升科学分析的可靠性与效率。",
+    "method": "提出 agentic workbench「Clotho」与 harness learning 方法：以专家反馈为信号，对外壳（上下文/动作→结果的外层编排逻辑，即智能体隐式世界模型的外化载体）进行迭代修改；每一轮依次执行反馈审计、harness 修改、独立评审与验证，并沉淀证据与经验以供后续轮次使用；基座模型参数保持固定。初始版本使用 DeepSeek V4 Flash。",
+    "result": "学习前 Clotho-v1.0 在 BioMysteryBench 上整体准确率为 76.67%；经过多轮 harness learning 后达到 82.22%，且观察到任务运行时间缩短。",
+    "conclusion": "以专家反馈驱动的外壳式学习可作为冻结权重智能体的低成本、可持续改进范式，世界模型知识可通过结构化外壳与经验记忆而非参数更新被\"精炼\"；后续工作面向更广泛的协作与版本演进。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "生命科学研究中，把科学问题与数据转化为可靠分析仍受限于专用工具的组装与计算工作流的管理。作者希望构建一个可扩展、可持续演进的智能体工作台，在不微调基座模型的前提下提升科学分析的可靠性与效率。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "提出 agentic workbench「Clotho」与 harness learning 方法：以专家反馈为信号，对外壳（上下文/动作→结果的外层编排逻辑，即智能体隐式世界模型的外化载体）进行迭代修改；每一轮依次执行反馈审计、harness 修改、独立评审与验证，并沉淀证据与经验以供后续轮次使用；基座模型参数保持固定。初始版本使用 DeepSeek V4 Flash。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "学习前 Clotho-v1.0 在 BioMysteryBench 上整体准确率为 76.67%；经过多轮 harness learning 后达到 82.22%，且观察到任务运行时间缩短。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "以专家反馈驱动的外壳式学习可作为冻结权重智能体的低成本、可持续改进范式，世界模型知识可通过结构化外壳与经验记忆而非参数更新被\"精炼\"；后续工作面向更广泛的协作与版本演进。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q22",
+    "pq2"
+  ]
+}

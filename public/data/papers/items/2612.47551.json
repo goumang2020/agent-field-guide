@@ -1,0 +1,112 @@
+{
+  "id": "2612.47551",
+  "arxivId": "2612.47551",
+  "arxivUrl": "https://arxiv.org/abs/2612.47551",
+  "date": "2026-12-31",
+  "title": "DECAF: Cost-based Dynamic Agentic Planning under Budget Constraints",
+  "englishTitle": "DECAF: Cost-based Dynamic Agentic Planning under Budget Constraints",
+  "authors": [
+    "Seongyun Lee",
+    "Gangwoo Kim",
+    "Çağatay Demiralp",
+    "Suvodeep Majumder",
+    "Konstantinos Kanellis",
+    "Song Feng"
+  ],
+  "chapterId": "architecture",
+  "topic": "Agent 强化与决策",
+  "tags": [
+    "Agent 强化与决策",
+    "rl_agents",
+    "ml_systems"
+  ],
+  "depth": "structured",
+  "summary": "DECAF提出预算约束下的智能体动态规划框架，将\"规划本身的搜索开销\"与\"执行开销\"统一计入同一预算，通过先预留执行资金、按成本对可行路径定价、并在进展低于预测时按需触发修复，实现更省成本且成功率更高的规划。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.47551.json",
+  "structuredBrief": {
+    "tldr": "DECAF提出预算约束下的智能体动态规划框架，将\"规划本身的搜索开销\"与\"执行开销\"统一计入同一预算，通过先预留执行资金、按成本对可行路径定价、并在进展低于预测时按需触发修复，实现更省成本且成功率更高的规划。",
+    "motivation": "寻找更便宜的计划本身会消耗掉用于执行该计划的预算——这是规划成本与执行成本共享单一预算时的核心矛盾。已有规划方法（如固定宽度搜索的TAPE）在预算受限下要么过度搜索、要么过早停止，缺乏对\"继续搜索 vs. 立即执行\"的资金分配机制，需要显式的成本核算与动态控制。",
+    "method": "在计划图上协调三类决策：（1）在扩展图之前先为执行预留预算；（2）对可行路径进行成本定价（cost-based path pricing）；（3）当实际进展显著落后于预测时请求修复（selective repair/replanning）。评测中控制器仅可见公开任务、观测与自身历史，所有在线调用均计入开销；基线在同等调参预算下选取。",
+    "result": "在五个基准上，DECAF花得更少，并在四个基准上取得原生成功率提升、第五个持平。与固定宽度TAPE的无上限对比中，以0.65倍token成本获得平均4.2个百分点的准确率提升。在AppWorld 100个决策的重放分析中，重规划在DECAF主动请求处带来12个百分点的成功提升，而在其选择继续执行处仅带来1个百分点，验证了选择性修复的有效性。",
+    "conclusion": "将搜索/规划成本与执行成本统一核算，并通过预算预留、路径定价与选择性修复进行显式预算分配，可在不增加开销的前提下提升智能体成功率；关键在于知道何时值得重规划，而非无差别地重规划。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "寻找更便宜的计划本身会消耗掉用于执行该计划的预算——这是规划成本与执行成本共享单一预算时的核心矛盾。已有规划方法（如固定宽度搜索的TAPE）在预算受限下要么过度搜索、要么过早停止，缺乏对\"继续搜索 vs. 立即执行\"的资金分配机制，需要显式的成本核算与动态控制。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "在计划图上协调三类决策：（1）在扩展图之前先为执行预留预算；（2）对可行路径进行成本定价（cost-based path pricing）；（3）当实际进展显著落后于预测时请求修复（selective repair/replanning）。评测中控制器仅可见公开任务、观测与自身历史，所有在线调用均计入开销；基线在同等调参预算下选取。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "在五个基准上，DECAF花得更少，并在四个基准上取得原生成功率提升、第五个持平。与固定宽度TAPE的无上限对比中，以0.65倍token成本获得平均4.2个百分点的准确率提升。在AppWorld 100个决策的重放分析中，重规划在DECAF主动请求处带来12个百分点的成功提升，而在其选择继续执行处仅带来1个百分点，验证了选择性修复的有效性。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "将搜索/规划成本与执行成本统一核算，并通过预算预留、路径定价与选择性修复进行显式预算分配，可在不增加开销的前提下提升智能体成功率；关键在于知道何时值得重规划，而非无差别地重规划。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q3",
+    "q6",
+    "q7",
+    "q8"
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "id": "2612.44245",
+  "arxivId": "2612.44245",
+  "arxivUrl": "https://arxiv.org/abs/2612.44245",
+  "date": "2026-12-29",
+  "title": "When Agents Can Rewrite Model Weights",
+  "englishTitle": "When Agents Can Rewrite Model Weights",
+  "authors": [
+    "Yutao Sun",
+    "Yue Xu",
+    "Mingshuai Chen",
+    "Tiancheng Zhao"
+  ],
+  "chapterId": "thinking",
+  "topic": "Agent 前沿研究",
+  "tags": [
+    "Agent 前沿研究"
+  ],
+  "depth": "structured",
+  "summary": "该论文考察LLM编码智能体能否在无梯度条件下直接编辑模型权重以提升性能。结果显示：改进推理能力较难（此前报告的MATH-500增益大部分来自修复重复性bug），但在控制回复格式、修复训练故障和重构架构上效果显著——95.6%的输出规则遵循率、从12组受损RL运行中恢复78.2%的损失score（固定脚本仅23.5%）、以及在800M模型上编辑约一千个权重即几乎消除\"答复后重启\"现象。该能力仅在近期前沿模型上出现（GPT-5.6几乎完全失败），作者据此提出权重直接编辑可作为数据工程与算法设计之外的第三条训练调控路径。",
+  "heatScore": 43.2,
+  "githubStars": 3,
+  "hfUpvotes": 67,
+  "codeRepos": [
+    "https://github.com/Xxxxxsun/weight-space-programming"
+  ],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.44245.json",
+  "structuredBrief": {
+    "tldr": "该论文考察LLM编码智能体能否在无梯度条件下直接编辑模型权重以提升性能。结果显示：改进推理能力较难（此前报告的MATH-500增益大部分来自修复重复性bug），但在控制回复格式、修复训练故障和重构架构上效果显著——95.6%的输出规则遵循率、从12组受损RL运行中恢复78.2%的损失score（固定脚本仅23.5%）、以及在800M模型上编辑约一千个权重即几乎消除\"答复后重启\"现象。该能力仅在近期前沿模型上出现（GPT-5.6几乎完全失败），作者据此提出权重直接编辑可作为数据工程与算法设计之外的第三条训练调控路径。",
+    "motivation": "探索一种新的模型调控范式：不依赖梯度、不依赖数据工程或训练算法，而是让LLM智能体直接读取并改写权重。动机在于：(1) 检验无梯度权重的直接编辑是否真能提升模型能力，并澄清此前报告增益的可信度（重复bug造成的伪增益）；(2) 验证方法适用于格式控制、训练故障修复与架构重构等具体失效场景；(3) 观察该能力是否为近期前沿模型才涌现的新技能。",
+    "method": "采用编码智能体（coding agents）在无梯度条件下直接编辑模型权重：让智能体观察行为、追踪失效到具体权重并进行定点修改，随后以规则遵循率、受损RL运行的score恢复率、特定行为（post-answer restarts）消除程度等指标进行评估，并与固定脚本基线对比；同时跨模型世代（GPT-6.3 vs GPT-5.6）做能力涌现的对照。",
+    "result": "改进推理较困难，此前MATH-500上的增益大部分源于修复重复bug；但格式控制与故障修复效果明显：GPT-6.3在五条输出规则上达到95.6%的平均合规率；在12组受损RL训练运行中恢复78.2%的损失score，固定脚本仅23.5%；在800M模型上编辑约一千个权重几乎完全消除答复后重启现象。能力具有时效性：早期前沿模型GPT-5.6在无梯度设置下几乎完全失败。",
+    "conclusion": "无梯度的权重直接编辑目前是可用的第三类训练调控手段，与数据工程、算法设计并列，但适用边界清晰：擅长格式/行为控制、训练故障诊断修复与架构重构，而非推理能力提升。该能力为近期前沿模型才具备。作者展望由智能体团队持续监控行为、定位失效权重并在训练过程中实时修复。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "探索一种新的模型调控范式：不依赖梯度、不依赖数据工程或训练算法，而是让LLM智能体直接读取并改写权重。动机在于：(1) 检验无梯度权重的直接编辑是否真能提升模型能力，并澄清此前报告增益的可信度（重复bug造成的伪增益）；(2) 验证方法适用于格式控制、训练故障修复与架构重构等具体失效场景；(3) 观察该能力是否为近期前沿模型才涌现的新技能。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "采用编码智能体（coding agents）在无梯度条件下直接编辑模型权重：让智能体观察行为、追踪失效到具体权重并进行定点修改，随后以规则遵循率、受损RL运行的score恢复率、特定行为（post-answer restarts）消除程度等指标进行评估，并与固定脚本基线对比；同时跨模型世代（GPT-6.3 vs GPT-5.6）做能力涌现的对照。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "改进推理较困难，此前MATH-500上的增益大部分源于修复重复bug；但格式控制与故障修复效果明显：GPT-6.3在五条输出规则上达到95.6%的平均合规率；在12组受损RL训练运行中恢复78.2%的损失score，固定脚本仅23.5%；在800M模型上编辑约一千个权重几乎完全消除答复后重启现象。能力具有时效性：早期前沿模型GPT-5.6在无梯度设置下几乎完全失败。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "无梯度的权重直接编辑目前是可用的第三类训练调控手段，与数据工程、算法设计并列，但适用边界清晰：擅长格式/行为控制、训练故障诊断修复与架构重构，而非推理能力提升。该能力为近期前沿模型才具备。作者展望由智能体团队持续监控行为、定位失效权重并在训练过程中实时修复。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q1",
+    "q2",
+    "q4",
+    "q5"
+  ]
+}

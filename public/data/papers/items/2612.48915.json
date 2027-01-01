@@ -1,0 +1,54 @@
+{
+  "id": "2612.48915",
+  "arxivId": "2612.48915",
+  "arxivUrl": "https://arxiv.org/abs/2612.48915",
+  "date": "2026-12-31",
+  "title": "EviMap: Measured Evidence as Memory for Self-Improving LLM Agent Harnesses",
+  "englishTitle": "EviMap: Measured Evidence as Memory for Self-Improving LLM Agent Harnesses",
+  "authors": [],
+  "chapterId": "architecture",
+  "topic": "每日精选 Agent",
+  "tags": [
+    "HF Daily",
+    "每日精选 Agent"
+  ],
+  "depth": "structured",
+  "summary": "When an agent solves a task after an edit to its harness, would it have succeeded anyway? We independently retest 63 apparent fixes on OfficeQA. In 23 cases, all prior attempts had failed. Even in thi...",
+  "codeRepos": [
+    "https://github.com/EviMap/EviMap."
+  ],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "ai-paper-daily",
+      "sourceName": "AI Paper Daily",
+      "repo": "alloevil/AI-Paper-Daily",
+      "siteUrl": "https://alloevil.github.io/AI-Paper-Daily/2026-12-31.html",
+      "kind": "daily-pick"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.48915.json",
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "论文摘要与推荐线索",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "When an agent solves a task after an edit to its harness, would it have succeeded anyway? We independently retest 63 apparent fixes on OfficeQA. In 23 cases, all prior attempts had failed. Even in thi..."
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q3",
+    "q6",
+    "q7",
+    "q8"
+  ]
+}

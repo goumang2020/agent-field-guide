@@ -1,0 +1,108 @@
+{
+  "id": "2612.47719",
+  "arxivId": "2612.47719",
+  "arxivUrl": "https://arxiv.org/abs/2612.47719",
+  "date": "2026-12-31",
+  "title": "LLM Agents Recover from Silent Tool Failures When Told or When They Know Better",
+  "englishTitle": "LLM Agents Recover from Silent Tool Failures When Told or When They Know Better",
+  "authors": [
+    "Sugam Panthi",
+    "Muhaiminul Yeamin",
+    "Siyan Luo",
+    "Rabab Abdelfattah"
+  ],
+  "chapterId": "governance",
+  "topic": "Agent 强化与决策",
+  "tags": [
+    "Agent 强化与决策",
+    "rl_agents",
+    "eval_benchmarks"
+  ],
+  "depth": "structured",
+  "summary": "论文通过故障注入在多步工具调用任务中制造\"静默失败\"（工具以正常格式返回错误值），发现LLM智能体的恢复成功率被参数化记忆严重高估：真实任务45% vs 虚构任务6%（无提示），而模型仅被告知哪个结果出错即可恢复大部分性能。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.47719.json",
+  "structuredBrief": {
+    "tldr": "论文通过故障注入在多步工具调用任务中制造\"静默失败\"（工具以正常格式返回错误值），发现LLM智能体的恢复成功率被参数化记忆严重高估：真实任务45% vs 虚构任务6%（无提示），而模型仅被告知哪个结果出错即可恢复大部分性能。",
+    "motivation": "现有对智能体\"错误恢复\"能力的评测存在混淆因素：智能体可能通过参数化记忆直接答出正确值，或找到其他路径获取值，从而看起来具备恢复能力。需要隔离记忆因素，检验真实的故障恢复能力。",
+    "method": "使用故障注入在ToolHop多步工具使用任务中植入静默失败（工具返回格式正常但数值错误，如给错影星提供出生年份），并构造一个所有名称均为虚构的平行副本；后续工具接受错误值。对比三种模型在真实/虚构任务上的成功率（有无备份工具、有无显式错误提示/flag），并推广验证到ALFWorld、HotpotQA与ToolMaze。",
+    "result": "有命名备份工具且无提示时，三模型真实任务成功率45%，虚构任务仅6%；无故障时分别为88%和82%。当后续工具暴露错误时差距缩小。在虚构副本中，给出简短flag指出哪个结果错误后，可赢回大部分损失的成功率；该结论在ALFWorld与HotpotQA同样成立，但在重试无效的ToolMaze中几乎无法挽回。",
+    "conclusion": "工具使用中的错误恢复能力应在模型无法靠记忆作答的任务上评测（如提供私有或最新数据的工具）；论文发布了虚构任务、其构建代码及全部ToolHop运行结果。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "现有对智能体\"错误恢复\"能力的评测存在混淆因素：智能体可能通过参数化记忆直接答出正确值，或找到其他路径获取值，从而看起来具备恢复能力。需要隔离记忆因素，检验真实的故障恢复能力。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "使用故障注入在ToolHop多步工具使用任务中植入静默失败（工具返回格式正常但数值错误，如给错影星提供出生年份），并构造一个所有名称均为虚构的平行副本；后续工具接受错误值。对比三种模型在真实/虚构任务上的成功率（有无备份工具、有无显式错误提示/flag），并推广验证到ALFWorld、HotpotQA与ToolMaze。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "有命名备份工具且无提示时，三模型真实任务成功率45%，虚构任务仅6%；无故障时分别为88%和82%。当后续工具暴露错误时差距缩小。在虚构副本中，给出简短flag指出哪个结果错误后，可赢回大部分损失的成功率；该结论在ALFWorld与HotpotQA同样成立，但在重试无效的ToolMaze中几乎无法挽回。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "工具使用中的错误恢复能力应在模型无法靠记忆作答的任务上评测（如提供私有或最新数据的工具）；论文发布了虚构任务、其构建代码及全部ToolHop运行结果。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q22",
+    "pq2"
+  ]
+}

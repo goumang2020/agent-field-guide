@@ -1,0 +1,131 @@
+{
+  "id": "2612.42043",
+  "arxivId": "2612.42043",
+  "arxivUrl": "https://arxiv.org/abs/2612.42043",
+  "date": "2026-12-29",
+  "title": "Hy3DUniverse: Benchmarking Coding Agents for 3D Creation",
+  "englishTitle": "Hy3DUniverse: Benchmarking Coding Agents for 3D Creation",
+  "authors": [
+    "Peizhong Gao",
+    "Fenghang Guo",
+    "Yifei Zhao",
+    "Muyu Liu",
+    "Yichi Liu",
+    "Yue Song",
+    "Yuhao Qu",
+    "Ziyi Wang",
+    "Chenxu Liu",
+    "Xuanlang Dai",
+    "Xiaokun Yuan",
+    "Wenxuan Zhao",
+    "Zihang Wang",
+    "Zilong Huang",
+    "Xu An",
+    "Minbin Huang",
+    "Dolly Deng",
+    "Yiting Chen",
+    "Cola Huang",
+    "Long Ling",
+    "Ximing Xing",
+    "Tianyi Bai",
+    "Xinyuan Wang",
+    "Zeno Zeng",
+    "Maxm Pan"
+  ],
+  "chapterId": "business",
+  "topic": "Agent 评估与基准",
+  "tags": [
+    "Agent 评估与基准",
+    "vision_3d",
+    "eval_benchmarks"
+  ],
+  "depth": "structured",
+  "summary": "提出 Hy3DUniverse 基准，用于评估编程智能体在 Blender、Three.js、Unreal Engine 三种平台上完成 3D 创作任务的能力，涵盖单资产建模、场景编排与动态交互内容，并配套统一评测框架。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.42043.json",
+  "structuredBrief": {
+    "tldr": "提出 Hy3DUniverse 基准，用于评估编程智能体在 Blender、Three.js、Unreal Engine 三种平台上完成 3D 创作任务的能力，涵盖单资产建模、场景编排与动态交互内容，并配套统一评测框架。",
+    "motivation": "现有编程智能体（coding agents）在代码生成上进展迅速，但其在 3D 创作（建模、场景组装、动态交互）上的能力边界尚缺乏系统性衡量手段；需要一个跨引擎、跨任务类型、兼顾可运行性与视觉质量的标准化基准。",
+    "method": "构建 Hy3DUniverse 基准：覆盖 Blender、Three.js、Unreal Engine 三个平台，任务分为个体资产（Individual Assets）、场景组合（Scene Composition）、动态与交互内容（Dynamic and Interactive Content）三类；考察建模几何、运动协调、响应用户输入等六项能力；为每个任务设计特定视角与交互动作以检验需求是否被满足；提出统一评测框架，先验证提交结果能否正确运行，再通过标准化评分细则（rubric）流程结合自动化测试与任务特定的视觉检查评估内容准确性与视觉质量。",
+    "result": "在 Hy3DUniverse 的 45 个任务子集上对主流编程智能体进行了评测，比较了不同 3D 任务类型下的强弱项，报告了定量结果。",
+    "conclusion": "Hy3DUniverse 为 3D 创作领域的编程智能体提供了统一、可复现的评测基准，揭示了当前领先智能体在多类 3D 任务上的能力分布与不足，为后续改进提供依据。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "现有编程智能体（coding agents）在代码生成上进展迅速，但其在 3D 创作（建模、场景组装、动态交互）上的能力边界尚缺乏系统性衡量手段；需要一个跨引擎、跨任务类型、兼顾可运行性与视觉质量的标准化基准。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "构建 Hy3DUniverse 基准：覆盖 Blender、Three.js、Unreal Engine 三个平台，任务分为个体资产（Individual Assets）、场景组合（Scene Composition）、动态与交互内容（Dynamic and Interactive Content）三类；考察建模几何、运动协调、响应用户输入等六项能力；为每个任务设计特定视角与交互动作以检验需求是否被满足；提出统一评测框架，先验证提交结果能否正确运行，再通过标准化评分细则（rubric）流程结合自动化测试与任务特定的视觉检查评估内容准确性与视觉质量。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "在 Hy3DUniverse 的 45 个任务子集上对主流编程智能体进行了评测，比较了不同 3D 任务类型下的强弱项，报告了定量结果。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "Hy3DUniverse 为 3D 创作领域的编程智能体提供了统一、可复现的评测基准，揭示了当前领先智能体在多类 3D 任务上的能力分布与不足，为后续改进提供依据。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q9",
+    "q10",
+    "q11",
+    "q12"
+  ]
+}

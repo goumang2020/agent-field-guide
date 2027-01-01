@@ -1,0 +1,118 @@
+{
+  "id": "2612.43788",
+  "arxivId": "2612.43788",
+  "arxivUrl": "https://arxiv.org/abs/2612.43788",
+  "date": "2026-12-29",
+  "title": "Ruler-SI: Noise-Calibrated Adaptive Validation for Agent Self-Improvement",
+  "englishTitle": "Ruler-SI: Noise-Calibrated Adaptive Validation for Agent Self-Improvement",
+  "authors": [
+    "Ziming Li",
+    "Jiatan Huang",
+    "Xiaoguang Guo",
+    "Xiao-ming Wu",
+    "Zehong Wang",
+    "Yanfang Ye",
+    "Chuxu Zhang"
+  ],
+  "chapterId": "business",
+  "topic": "Agent 前沿研究",
+  "tags": [
+    "Agent 前沿研究"
+  ],
+  "depth": "structured",
+  "summary": "提出 Ruler-SI：一种即插即用的自适应验证框架，依据观测到的分数差异与评估噪声动态分配验证预算，在保证选优质量的同时大幅削减评估开销。",
+  "heatScore": 56.6,
+  "githubStars": 12,
+  "hfUpvotes": 51,
+  "codeRepos": [
+    "https://github.com/zmli6/ruler-si"
+  ],
+  "projectPages": [
+    "https://zmli6.github.io/project/ruler-si/"
+  ],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.43788.json",
+  "structuredBrief": {
+    "tldr": "提出 Ruler-SI：一种即插即用的自适应验证框架，依据观测到的分数差异与评估噪声动态分配验证预算，在保证选优质量的同时大幅削减评估开销。",
+    "motivation": "自改进智能体的可靠性评估是核心环节，但评估噪声使\"真实提升\"与\"随机波动\"难以区分。现有验证策略依赖预设接受准则或固定评估预算，而噪声在不同模型与基准上差异显著；即便在同一设定下，不同候选所需的评估任务数也不同。因此需要能按噪声水平与分数差距自适应分配预算的验证机制。",
+    "method": "Ruler-SI 是一个即插即用（plug-in）的验证框架：（1）基于观测到的分数差与评估噪声估计，为每个候选分配自适应评估预算；（2）对提升前景不佳的候选早期拒绝（early rejection），节省预算；（3）引入学习得到的门控（learned gate），在继续评估难以改变决策时提前终止比较，从而将更多预算留给分数接近的困难比较。",
+    "result": "在4种优化器、4个基准、2个骨干模型上：评估 token 消耗降低约35%，同时测试集增益与原生（native）验证相当；在相同预算下保留更多潜在性能增益，比固定预算评估高21个百分点，比既有统计检验方法高至少31个百分点。",
+    "conclusion": "验证评估应被视为可自适应调度的预算分配问题，而非固定预算或固定接受准则是充分的方法论；噪声校准驱动的自适应验证能在不损失最终性能的前提下显著降低评估成本，为自改进智能体提供更高效、可靠的评估方案。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "自改进智能体的可靠性评估是核心环节，但评估噪声使\"真实提升\"与\"随机波动\"难以区分。现有验证策略依赖预设接受准则或固定评估预算，而噪声在不同模型与基准上差异显著；即便在同一设定下，不同候选所需的评估任务数也不同。因此需要能按噪声水平与分数差距自适应分配预算的验证机制。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "Ruler-SI 是一个即插即用（plug-in）的验证框架：（1）基于观测到的分数差与评估噪声估计，为每个候选分配自适应评估预算；（2）对提升前景不佳的候选早期拒绝（early rejection），节省预算；（3）引入学习得到的门控（learned gate），在继续评估难以改变决策时提前终止比较，从而将更多预算留给分数接近的困难比较。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "在4种优化器、4个基准、2个骨干模型上：评估 token 消耗降低约35%，同时测试集增益与原生（native）验证相当；在相同预算下保留更多潜在性能增益，比固定预算评估高21个百分点，比既有统计检验方法高至少31个百分点。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "验证评估应被视为可自适应调度的预算分配问题，而非固定预算或固定接受准则是充分的方法论；噪声校准驱动的自适应验证能在不损失最终性能的前提下显著降低评估成本，为自改进智能体提供更高效、可靠的评估方案。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q9",
+    "q10",
+    "q11",
+    "q12"
+  ]
+}

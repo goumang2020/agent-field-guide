@@ -1,0 +1,112 @@
+{
+  "id": "2612.47284",
+  "arxivId": "2612.47284",
+  "arxivUrl": "https://arxiv.org/abs/2612.47284",
+  "date": "2026-12-31",
+  "title": "Pedagogical RL: Teaching Models to Teach Themselves with Privileged Information",
+  "englishTitle": "Pedagogical RL: Teaching Models to Teach Themselves with Privileged Information",
+  "authors": [
+    "Souradip Chakraborty",
+    "Noah Ziems",
+    "Furong Huang",
+    "Meng Jiang",
+    "Amrit Singh Bedi",
+    "Omar Khattab"
+  ],
+  "chapterId": "thinking",
+  "topic": "Agent 强化与决策",
+  "tags": [
+    "Agent 强化与决策",
+    "rl_agents",
+    "foundation_llm"
+  ],
+  "depth": "structured",
+  "summary": "提出 Pedagogical RL：让模型学会把特权信息（答案/执行反馈）转化为\"自教学轨迹\"，即在无特权信息时每一步都可达的正确尝试，从而以少量采样替代纯算力堆叠的 on-policy 探索；在回归、代码、数学竞赛等难任务上超越 on-policy RL 与 on-policy 自蒸馏，在分子生成与 agentic 搜索上提升 170–200%。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.47284.json",
+  "structuredBrief": {
+    "tldr": "提出 Pedagogical RL：让模型学会把特权信息（答案/执行反馈）转化为\"自教学轨迹\"，即在无特权信息时每一步都可达的正确尝试，从而以少量采样替代纯算力堆叠的 on-policy 探索；在回归、代码、数学竞赛等难任务上超越 on-policy RL 与 on-policy 自蒸馏，在分子生成与 agentic 搜索上提升 170–200%。",
+    "motivation": "典型 LLM 后训练（如 on-policy RL）采样效率极低，尤其当任务超出模型当前能力时。现有方法只用特权信息（标注最终答案、执行反馈）来\"评估\"rollout，却不用于\"寻找\"值得学习的 rollout；作者希望用特权信息主动采样出 on-policy RL 只能靠大量算力偶然 stumble upon 的高质量轨迹。",
+    "method": "提出 Pedagogical RL 训练配方：训练模型把对特权信息的访问转化为\"self-teachable rollouts\"，即正确且每一步在不使用特权信息时都可达的尝试；将其作为 RL 的训练信号，而非依赖纯 on-policy 探索或均匀的自我蒸馏。",
+    "result": "在 3B–14B 模型上，相对 on-policy RL 与 on-policy 自蒸馏，回归、编码、竞赛数学任务提升 10–40% 以上，分子生成与 agentic 搜索提升 170–200% 以上。",
+    "conclusion": "将特权信息从\"仅用于评估\"扩展为\"用于主动采样可教学轨迹\"，可显著缓解 on-policy RL 的样本低效问题，是一种简单通用的后训练增强配方。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "典型 LLM 后训练（如 on-policy RL）采样效率极低，尤其当任务超出模型当前能力时。现有方法只用特权信息（标注最终答案、执行反馈）来\"评估\"rollout，却不用于\"寻找\"值得学习的 rollout；作者希望用特权信息主动采样出 on-policy RL 只能靠大量算力偶然 stumble upon 的高质量轨迹。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "提出 Pedagogical RL 训练配方：训练模型把对特权信息的访问转化为\"self-teachable rollouts\"，即正确且每一步在不使用特权信息时都可达的尝试；将其作为 RL 的训练信号，而非依赖纯 on-policy 探索或均匀的自我蒸馏。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "在 3B–14B 模型上，相对 on-policy RL 与 on-policy 自蒸馏，回归、编码、竞赛数学任务提升 10–40% 以上，分子生成与 agentic 搜索提升 170–200% 以上。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "将特权信息从\"仅用于评估\"扩展为\"用于主动采样可教学轨迹\"，可显著缓解 on-policy RL 的样本低效问题，是一种简单通用的后训练增强配方。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q1",
+    "q2",
+    "q4",
+    "q5"
+  ]
+}

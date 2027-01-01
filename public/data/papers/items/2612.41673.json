@@ -1,0 +1,115 @@
+{
+  "id": "2612.41673",
+  "arxivId": "2612.41673",
+  "arxivUrl": "https://arxiv.org/abs/2612.41673",
+  "date": "2026-12-29",
+  "title": "Advancing cross-sector early warning and climate resilience in Brazil with self-improving S2SHazardAgent",
+  "englishTitle": "Advancing cross-sector early warning and climate resilience in Brazil with self-improving S2SHazardAgent",
+  "authors": [
+    "Chenyue Li",
+    "Wen Deng",
+    "Binhang Yuan",
+    "Yike Guo",
+    "Mengqian Lu",
+    "Ping Liang",
+    "Carlos Henrique Ribeiro Lima",
+    "Celso Augusto Guimarães Santos",
+    "Zipeng Qiu"
+  ],
+  "chapterId": "collaboration",
+  "topic": "Agent 强化与决策",
+  "tags": [
+    "Agent 强化与决策",
+    "rl_agents",
+    "ai4science"
+  ],
+  "depth": "structured",
+  "summary": "提出 S2SHazardAgent 多智能体系统，将次季节—季节尺度（S2S）预报转化为巴西四个行业的预警简报；通过阶段门控服务编排、分层技能库、HazardDB、数据驱动证据发现与帕累托式自进化，无需改代码或重训模型即可持续累积能力。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.41673.json",
+  "structuredBrief": {
+    "tldr": "提出 S2SHazardAgent 多智能体系统，将次季节—季节尺度（S2S）预报转化为巴西四个行业的预警简报；通过阶段门控服务编排、分层技能库、HazardDB、数据驱动证据发现与帕累托式自进化，无需改代码或重训模型即可持续累积能力。",
+    "motivation": "S2S 预报虽有较长预警提前期，但转化为行业防灾准备的过程缓慢且割裂；现有系统缺乏对本地影响记录的落地、可验证的证据链以及可跨行业迁移的技能积累机制。",
+    "method": "构建 S2SHazardAgent：Stage-Gated Service Orchestration 控制流程阶段；Hierarchical Skills Hub 组织可移植技能；HazardDB 汇聚灾害与影响记录；Data-Driven Evidence Discovery 做证据检索；Autonomous Self-Improving Agent 以 Pareto 治理的自改进推进技能编辑。关键设计是将定量校验与简报生成解耦，使预报结论锚定本地影响记录，并通过 7 次技能编辑实现能力复利式增长，全程无需代码修改或模型再训练。",
+    "result": "在巴西民防、河流水文、太阳能—储能连续性与咖啡 AgriBusiness 四个行业，自改进后专家制定的决策准则覆盖率较无技能基线提升 61.2%（37.8%→60.9%）；完全满足的准则数由 17 增至 70（4.1 倍）；84 项独立安全审查全部通过；并行生成简报约需 10 分钟。行业间覆盖率区间 35.7–97.8%。",
+    "conclusion": "S2S 预报到行业行动的转化可通过自改进智能体显著提效，在保持人类最终决策责任的前提下实现更快、更合理、更全面的防灾准备；方法可跨行业迁移并具备安全合规性。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "S2S 预报虽有较长预警提前期，但转化为行业防灾准备的过程缓慢且割裂；现有系统缺乏对本地影响记录的落地、可验证的证据链以及可跨行业迁移的技能积累机制。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "构建 S2SHazardAgent：Stage-Gated Service Orchestration 控制流程阶段；Hierarchical Skills Hub 组织可移植技能；HazardDB 汇聚灾害与影响记录；Data-Driven Evidence Discovery 做证据检索；Autonomous Self-Improving Agent 以 Pareto 治理的自改进推进技能编辑。关键设计是将定量校验与简报生成解耦，使预报结论锚定本地影响记录，并通过 7 次技能编辑实现能力复利式增长，全程无需代码修改或模型再训练。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "在巴西民防、河流水文、太阳能—储能连续性与咖啡 AgriBusiness 四个行业，自改进后专家制定的决策准则覆盖率较无技能基线提升 61.2%（37.8%→60.9%）；完全满足的准则数由 17 增至 70（4.1 倍）；84 项独立安全审查全部通过；并行生成简报约需 10 分钟。行业间覆盖率区间 35.7–97.8%。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "S2S 预报到行业行动的转化可通过自改进智能体显著提效，在保持人类最终决策责任的前提下实现更快、更合理、更全面的防灾准备；方法可跨行业迁移并具备安全合规性。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q14",
+    "q15",
+    "q16",
+    "q17"
+  ]
+}

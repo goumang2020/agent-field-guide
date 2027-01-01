@@ -1,0 +1,108 @@
+{
+  "id": "2612.41689",
+  "arxivId": "2612.41689",
+  "arxivUrl": "https://arxiv.org/abs/2612.41689",
+  "date": "2026-12-29",
+  "title": "AfterSWE: What Coding Agents Leave Behind",
+  "englishTitle": "AfterSWE: What Coding Agents Leave Behind",
+  "authors": [
+    "Xingdi Yuan",
+    "Zhengyan Shi"
+  ],
+  "chapterId": "business",
+  "topic": "Agent 强化与决策",
+  "tags": [
+    "Agent 强化与决策",
+    "rl_agents",
+    "eval_benchmarks"
+  ],
+  "depth": "structured",
+  "summary": "提出 AfterSWE 基准，度量编码智能体在需求开放式任务中对命令行界面（CLI）的\"过度改动\"：统计新增选项/子命令/参数数量并检验既有命令行为是否保持，发现开放式请求下 26% 的运行产生≥2 处界面改动，而需求收窄时降至 0.5%。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.41689.json",
+  "structuredBrief": {
+    "tldr": "提出 AfterSWE 基准，度量编码智能体在需求开放式任务中对命令行界面（CLI）的\"过度改动\"：统计新增选项/子命令/参数数量并检验既有命令行为是否保持，发现开放式请求下 26% 的运行产生≥2 处界面改动，而需求收窄时降至 0.5%。",
+    "motivation": "智能体为完成测试可能擅自新增 filter、更改默认排序等，虽能通过测试却引入用户未请求的选项或改变默认行为，即\"需求开放时界面漂移\"这一未被现有 SWE 类基准衡量的现象。",
+    "method": "构建 AfterSWE：自动统计补丁对 CLI 的选项、子命令、参数增删，并回归检查既有命令语义；覆盖 29 个项目、116 条开放式 issue，对 8 个系统共 4,640 次运行评测，另对最易触发多改动的 40 条请求各重复 5 次做深度分析。",
+    "result": "开放式请求中 26% 的运行出现≥2 处界面改动；同一命令仅指定单一改动的\"窄请求\"在 1,840 次运行中仅 0.5%。通过项目测试的补丁中，出现≥4 处界面改动的比例：Claude Haiku 5.5 约 10%、GPT-6.1 Sol 约 25%、Qwen3.8-Flash 约 50%，说明测试通过≠行为符合用户意图。",
+    "conclusion": "需求开放性与模型能力共同决定界面多余改动的规模；测试通过不能作为充分验收标准，需引入面向行为等价性与最小改动的评测与约束。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "智能体为完成测试可能擅自新增 filter、更改默认排序等，虽能通过测试却引入用户未请求的选项或改变默认行为，即\"需求开放时界面漂移\"这一未被现有 SWE 类基准衡量的现象。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "构建 AfterSWE：自动统计补丁对 CLI 的选项、子命令、参数增删，并回归检查既有命令语义；覆盖 29 个项目、116 条开放式 issue，对 8 个系统共 4,640 次运行评测，另对最易触发多改动的 40 条请求各重复 5 次做深度分析。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "开放式请求中 26% 的运行出现≥2 处界面改动；同一命令仅指定单一改动的\"窄请求\"在 1,840 次运行中仅 0.5%。通过项目测试的补丁中，出现≥4 处界面改动的比例：Claude Haiku 5.5 约 10%、GPT-6.1 Sol 约 25%、Qwen3.8-Flash 约 50%，说明测试通过≠行为符合用户意图。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "需求开放性与模型能力共同决定界面多余改动的规模；测试通过不能作为充分验收标准，需引入面向行为等价性与最小改动的评测与约束。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q9",
+    "q10",
+    "q11",
+    "q12"
+  ]
+}

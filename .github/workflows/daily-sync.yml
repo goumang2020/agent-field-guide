@@ -1,0 +1,126 @@
+name: Daily Agent Paper Sync & Question Engine
+
+on:
+  schedule:
+    # Daily at 00:30 UTC (08:30 Asia/Shanghai)
+    - cron: '30 0 * * *'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Target date (YYYY-MM-DD, optional)'
+        required: false
+        type: string
+      force_daily:
+        description: 'Re-evaluate daily question even if target date exists'
+        required: false
+        default: false
+        type: boolean
+      publish_mode:
+        description: 'How to publish updated data'
+        required: false
+        default: 'direct'
+        type: choice
+        options:
+          - direct
+          - pr
+
+permissions:
+  contents: write
+  pull-requests: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: daily-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    outputs:
+      pushed: ${{ steps.commit.outputs.pushed }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Sync papers and generate daily question
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL || secrets.LLM_BASE_URL }}
+          LLM_MODEL: ${{ vars.LLM_MODEL || secrets.LLM_MODEL }}
+        run: |
+          ARGS=""
+          if [ -n "${{ inputs.date }}" ]; then
+            ARGS="$ARGS --date ${{ inputs.date }}"
+          fi
+          if [ "${{ inputs.force_daily }}" = "true" ]; then
+            ARGS="$ARGS --force"
+          fi
+          node scripts/sync-all.mjs $ARGS
+
+      - name: Verify data integrity, tests, and build
+        run: |
+          pnpm verify
+          pnpm test:pipeline
+          pnpm build
+
+      - name: Commit updated data
+        id: commit
+        env:
+          PUBLISH_MODE: ${{ inputs.publish_mode || 'direct' }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet public/data && [ -z "$(git ls-files --others --exclude-standard public/data)" ]; then
+            echo "No changes in public/data"
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          TODAY=$(TZ=Asia/Shanghai date +%Y-%m-%d)
+          if [ "$PUBLISH_MODE" = "pr" ]; then
+            BRANCH="chore/daily-sync-${TODAY}"
+            git checkout -B "$BRANCH"
+            git add public/data
+            git commit -m "chore(data): daily agent paper sync & question (${TODAY})"
+            git push -f origin "$BRANCH"
+            gh pr create --base main --head "$BRANCH" \
+              --title "chore: 每日 Agent 论文解读与每日一题更新 (${TODAY})" \
+              --body "自动同步三大开源论文解读站点并更新每日一题。" || true
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+          else
+            git add public/data
+            git commit -m "chore(data): daily agent paper sync & question (${TODAY})"
+            git pull --rebase origin main
+            git push origin main
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  deploy:
+    needs: sync
+    if: needs.sync.outputs.pushed == 'true'
+    uses: ./.github/workflows/deploy-pages.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

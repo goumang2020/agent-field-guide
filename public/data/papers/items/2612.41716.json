@@ -1,0 +1,108 @@
+{
+  "id": "2612.41716",
+  "arxivId": "2612.41716",
+  "arxivUrl": "https://arxiv.org/abs/2612.41716",
+  "date": "2026-12-29",
+  "title": "Solo or Spawn: Do Coding Agents Delegate When It Pays Off?",
+  "englishTitle": "Solo or Spawn: Do Coding Agents Delegate When It Pays Off?",
+  "authors": [
+    "Xingdi Yuan",
+    "Zhengyan Shi"
+  ],
+  "chapterId": "business",
+  "topic": "Agent 强化与决策",
+  "tags": [
+    "Agent 强化与决策",
+    "rl_agents",
+    "ml_systems"
+  ],
+  "depth": "structured",
+  "summary": "提出小规模基准 Solo or Spawn (SoS)，用15个CI修复任务衡量编程智能体的\"委派/并行\"决策是否真的省时省钱，发现现有系统普遍错过可减半成本的更优策略。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.41716.json",
+  "structuredBrief": {
+    "tldr": "提出小规模基准 Solo or Spawn (SoS)，用15个CI修复任务衡量编程智能体的\"委派/并行\"决策是否真的省时省钱，发现现有系统普遍错过可减半成本的更优策略。",
+    "motivation": "现代编程智能体（coding harness）已支持把子任务委派给 subagent，但开发者缺乏可见性：无法判断委派是否发生、拆分工作是否真能省时间或成本。因此需要一个可测量的基准来评估\"何时该独自干、何时该并行拆分\"的决策质量。",
+    "method": "构建 SoS 基准，包含15个持续集成（CI）修复任务（连续型、可自动验证）。将8个编程系统自主选择的策略，与两个使用同一模型与 harness 的对照策略比较：(1) 单独完成（solo）；(2) 预设的并行切分（predefined parallel split）。另设实验，显式提示 Claude Opus 5.5 使用 subagent，在3个任务上检验委派行为与等待时间；并在相同 CPU 预算下测量 wall-clock 等待时间与控制成本。",
+    "result": "8个系统中有5个在允许自由选择策略时能完成全部修复任务；对这5个系统，均存在至少一个任务，其对照策略同样在每次运行中成功，且将平均估计时间或模型成本至少降低一半、同时不增加另一项指标。显式指示使用 subagent 后，3个测试任务均出现一致的委派行为，但仅在1个任务上观察到等待时间的明显下降。",
+    "conclusion": "SoS 将\"错失的节省机会\"变为可量化指标，为改进编程智能体的委派时机与方式提供了基准；同时表明显式强制委派并不必然带来实际收益（并行开销、CPU 预算受限等），策略自适应比固定指令更关键。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "现代编程智能体（coding harness）已支持把子任务委派给 subagent，但开发者缺乏可见性：无法判断委派是否发生、拆分工作是否真能省时间或成本。因此需要一个可测量的基准来评估\"何时该独自干、何时该并行拆分\"的决策质量。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "构建 SoS 基准，包含15个持续集成（CI）修复任务（连续型、可自动验证）。将8个编程系统自主选择的策略，与两个使用同一模型与 harness 的对照策略比较：(1) 单独完成（solo）；(2) 预设的并行切分（predefined parallel split）。另设实验，显式提示 Claude Opus 5.5 使用 subagent，在3个任务上检验委派行为与等待时间；并在相同 CPU 预算下测量 wall-clock 等待时间与控制成本。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "8个系统中有5个在允许自由选择策略时能完成全部修复任务；对这5个系统，均存在至少一个任务，其对照策略同样在每次运行中成功，且将平均估计时间或模型成本至少降低一半、同时不增加另一项指标。显式指示使用 subagent 后，3个测试任务均出现一致的委派行为，但仅在1个任务上观察到等待时间的明显下降。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "SoS 将\"错失的节省机会\"变为可量化指标，为改进编程智能体的委派时机与方式提供了基准；同时表明显式强制委派并不必然带来实际收益（并行开销、CPU 预算受限等），策略自适应比固定指令更关键。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q9",
+    "q10",
+    "q11",
+    "q12"
+  ]
+}

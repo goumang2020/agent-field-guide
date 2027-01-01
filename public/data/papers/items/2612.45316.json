@@ -1,0 +1,110 @@
+{
+  "id": "2612.45316",
+  "arxivId": "2612.45316",
+  "arxivUrl": "https://arxiv.org/abs/2612.45316",
+  "date": "2026-12-29",
+  "title": "Nearly Minimax Optimal Reinforcement Learning for Two-Player Zero-Sum Linear Markov Games",
+  "englishTitle": "Nearly Minimax Optimal Reinforcement Learning for Two-Player Zero-Sum Linear Markov Games",
+  "authors": [
+    "Xuheng Li",
+    "Qiwei Di",
+    "Qingyue Zhao",
+    "Quanquan Gu"
+  ],
+  "chapterId": "business",
+  "topic": "Agent 强化与决策",
+  "tags": [
+    "Agent 强化与决策",
+    "rl_agents",
+    "ml_theory"
+  ],
+  "depth": "structured",
+  "summary": "该文研究线性函数逼近下双人零和马尔可夫博弈的在线强化学习，指出现有最优算法与下界存在 √(dH) 的差距，根源在于博弈中均衡备份无法保证单调性，导致单智能体中的方差加权回归技术无法直接移植。作者提出 UE-CCE-LSVI 算法，通过构造\"不确定性包络\"(uncertainty envelope)上界所有未来回合的价值差，增强方差权重以覆盖均衡漂移情形，并在初始状态检验以触发全回合探索。证明其 regret 为 Õ(d√(H³K) + d⁶H⁵)，在 K 足够大时达到（对数因子意义下）minimax 最优。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.45316.json",
+  "structuredBrief": {
+    "tldr": "该文研究线性函数逼近下双人零和马尔可夫博弈的在线强化学习，指出现有最优算法与下界存在 √(dH) 的差距，根源在于博弈中均衡备份无法保证单调性，导致单智能体中的方差加权回归技术无法直接移植。作者提出 UE-CCE-LSVI 算法，通过构造\"不确定性包络\"(uncertainty envelope)上界所有未来回合的价值差，增强方差权重以覆盖均衡漂移情形，并在初始状态检验以触发全回合探索。证明其 regret 为 Õ(d√(H³K) + d⁶H⁵)，在 K 足够大时达到（对数因子意义下）minimax 最优。",
+    "motivation": "回合制双人零和马尔可夫博弈 + 线性函数逼近场景中，计算高效算法的最好 regret 为 Õ(d^{3/2}H²√K)，比下界 Ω(d√(H³K)) 多出 √(dH) 因子。单智能体线性 MDP 中该差距已被 variance-weighted regression 闭合，但其依赖\"回合内方差权重固定\"以及\"值估计单调性\"(monotone value estimates)。作者发现博弈中标准均衡备份不具单调性：收紧置信界会使均衡偏离到探索不足的动作，并拉大乐观值与悲观值之差，从而无法用常规单调性论证为早期方差权重提供认证，构成核心技术障碍。",
+    "method": "提出 UE-CCE-LSVI：计算一个\"不确定性包络\"(uncertainty envelope)，对所有未来回合的价值差给出上界；该包络对 variance weights 进行增广，使其在未来均衡发生漂移时仍能上界条件残差方差；并在初始状态检验该包络，当未来不确定性较大时触发整回合探索（full-episode exploration）。结合 coarse correlated equilibrium (CCE) 型策略备份与 LSVI 风格的最小二乘值迭代。",
+    "result": "证明 UE-CCE-LSVI 的 regret 为 Õ(d√(H³K) + d⁶H⁵)，其中第一项与下界 Ω(d√(H³K)) 匹配，附加项 d⁶H⁵ 为与 K 无关的低阶项。因此当 K 足够大时，regret 在对数因子意义下达到 minimax 最优，闭合了原有的 √(dH) 差距。",
+    "conclusion": "在双人零和线性马尔可夫博弈中，单调性缺失是 variance-weighted regression 无法适用的本质障碍；不确定性包络提供了一种在均衡非单调漂移下仍有效的方差加权方案，实现计算高效且 minimax 最优的在线学习算法（K 足够大时），将单智能体线性 MDP 的方差加权技术成功推广至博弈设定。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "回合制双人零和马尔可夫博弈 + 线性函数逼近场景中，计算高效算法的最好 regret 为 Õ(d^{3/2}H²√K)，比下界 Ω(d√(H³K)) 多出 √(dH) 因子。单智能体线性 MDP 中该差距已被 variance-weighted regression 闭合，但其依赖\"回合内方差权重固定\"以及\"值估计单调性\"(monotone value estimates)。作者发现博弈中标准均衡备份不具单调性：收紧置信界会使均衡偏离到探索不足的动作，并拉大乐观值与悲观值之差，从而无法用常规单调性论证为早期方差权重提供认证，构成核心技术障碍。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "提出 UE-CCE-LSVI：计算一个\"不确定性包络\"(uncertainty envelope)，对所有未来回合的价值差给出上界；该包络对 variance weights 进行增广，使其在未来均衡发生漂移时仍能上界条件残差方差；并在初始状态检验该包络，当未来不确定性较大时触发整回合探索（full-episode exploration）。结合 coarse correlated equilibrium (CCE) 型策略备份与 LSVI 风格的最小二乘值迭代。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "证明 UE-CCE-LSVI 的 regret 为 Õ(d√(H³K) + d⁶H⁵)，其中第一项与下界 Ω(d√(H³K)) 匹配，附加项 d⁶H⁵ 为与 K 无关的低阶项。因此当 K 足够大时，regret 在对数因子意义下达到 minimax 最优，闭合了原有的 √(dH) 差距。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "在双人零和线性马尔可夫博弈中，单调性缺失是 variance-weighted regression 无法适用的本质障碍；不确定性包络提供了一种在均衡非单调漂移下仍有效的方差加权方案，实现计算高效且 minimax 最优的在线学习算法（K 足够大时），将单智能体线性 MDP 的方差加权技术成功推广至博弈设定。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q9",
+    "q10",
+    "q11",
+    "q12"
+  ]
+}

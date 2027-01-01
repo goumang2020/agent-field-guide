@@ -65,7 +65,7 @@ export interface GuideQuestion {
   id: string;
   number: string;
   round: string;
-  roundGroup: 'round1' | 'round2';
+  roundGroup: 'round1' | 'round2' | 'paper';
   chapterId: string;
   title: string;
   original: string;
@@ -78,6 +78,12 @@ export interface GuideQuestion {
   relatedIds: string[];
   labId: LabId;
   labTab?: string;
+  origin?: 'core' | 'paper';
+  sourcePaperId?: string;
+  sourcePaperTitle?: string;
+  sourcePaperUrl?: string;
+  extractedDate?: string;
+  direction?: string;
 }
 
 export type MasteryStatus = 'unseen' | 'review' | 'mastered';
@@ -92,7 +98,110 @@ export interface StudyState {
 
 export type RouteView =
   | { page: 'overview' }
+  | { page: 'daily'; date?: string }
+  | { page: 'papers'; paperId?: string }
   | { page: 'question'; questionId: string }
   | { page: 'labs'; labId: LabId }
   | { page: 'drill' }
   | { page: 'sources' };
+
+export type PaperSourceId = 'mulan-analysis' | 'daily-arxiv-enhanced' | 'ai-paper-daily';
+
+export interface PaperSourceRef {
+  sourceId: PaperSourceId;
+  sourceName: string;
+  repo: string;
+  siteUrl: string;
+  kind: 'deep-article' | 'structured-summary' | 'daily-pick';
+}
+
+export type PaperInlineRun =
+  | { type: 'text' | 'bold' | 'italic' | 'code' | 'math'; text: string }
+  | { type: 'link'; text: string; href: string };
+
+export type PaperContentBlock =
+  | { kind: 'heading'; level: 2 | 3; text: string; id: string }
+  | { kind: 'paragraph'; runs: PaperInlineRun[] }
+  | { kind: 'blockquote'; runs: PaperInlineRun[] }
+  | { kind: 'table'; headers: string[]; rows: string[][] }
+  | { kind: 'list'; ordered: boolean; items: PaperInlineRun[][] }
+  | { kind: 'code'; lang?: string; code: string }
+  | { kind: 'image'; src: string; alt: string; caption?: string }
+  | { kind: 'hr' };
+
+export interface PaperIndexItem {
+  id: string;
+  arxivId?: string;
+  arxivUrl?: string;
+  date: string;
+  title: string;
+  englishTitle: string;
+  authors: string[];
+  affiliation?: string;
+  chapterId: string;
+  topic: string;
+  tags: string[];
+  depth: 'deep' | 'structured';
+  summary: string;
+  heatScore?: number;
+  githubStars?: number;
+  hfUpvotes?: number;
+  codeRepos: string[];
+  projectPages: string[];
+  sources: PaperSourceRef[];
+  detailPath: string;
+  derivedQuestionId?: string;
+}
+
+export interface PaperStructuredBrief {
+  tldr?: string;
+  motivation?: string;
+  method?: string;
+  result?: string;
+  conclusion?: string;
+}
+
+export interface PaperDetail extends PaperIndexItem {
+  structuredBrief?: PaperStructuredBrief;
+  blocks: PaperContentBlock[];
+  relatedQuestionIds: string[];
+}
+
+export interface PaperSourceStat {
+  sourceId: string;
+  sourceName: string;
+  siteUrl: string;
+  repo: string;
+  count: number;
+  lastFetchedAt: string;
+  status: 'ok' | 'degraded';
+}
+
+export interface PapersIndexFile {
+  updatedAt: string;
+  sourceStats: PaperSourceStat[];
+  papers: PaperIndexItem[];
+}
+
+export interface ExtraQuestionsFile {
+  updatedAt: string;
+  questions: GuideQuestion[];
+}
+
+export interface DailyQuestionEntry {
+  date: string;
+  questionId: string;
+  mode: 'paper-extracted' | 'stock-fallback';
+  direction: string;
+  chapterId: string;
+  paperId?: string;
+  paperTitle?: string;
+  decisionReason: string;
+  evaluatedPaperIds: string[];
+}
+
+export interface DailyQuestionsFile {
+  updatedAt: string;
+  latestDate: string;
+  entries: DailyQuestionEntry[];
+}

@@ -1,0 +1,110 @@
+{
+  "id": "2612.47304",
+  "arxivId": "2612.47304",
+  "arxivUrl": "https://arxiv.org/abs/2612.47304",
+  "date": "2026-12-31",
+  "title": "Multi-Hop Memory Propagation Attacks in Multi-Agent Systems",
+  "englishTitle": "Multi-Hop Memory Propagation Attacks in Multi-Agent Systems",
+  "authors": [
+    "Ocean Monjur",
+    "Shahriar Kabir Nahin",
+    "Prasant Mohapatra",
+    "Anshuman Chhabra"
+  ],
+  "chapterId": "collaboration",
+  "topic": "Agent 强化与决策",
+  "tags": [
+    "Agent 强化与决策",
+    "safety_interp",
+    "rl_agents"
+  ],
+  "depth": "structured",
+  "summary": "提出 MemProp：单次注入的恶意 prompt 可沿多智能体协作链传播并写入目标智能体的持久记忆，潜伏至触发条件激活，绕过多智能体系统的安全监控；攻击在不同拓扑、传播距离与护栏下均有效，并可跨 LLM 零样本迁移。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.47304.json",
+  "structuredBrief": {
+    "tldr": "提出 MemProp：单次注入的恶意 prompt 可沿多智能体协作链传播并写入目标智能体的持久记忆，潜伏至触发条件激活，绕过多智能体系统的安全监控；攻击在不同拓扑、传播距离与护栏下均有效，并可跨 LLM 零样本迁移。",
+    "motivation": "多智能体协作依赖跨交互的持久记忆以提升复杂任务能力，但记忆共享引入了新的攻击面：攻击者只需一次注入，即可借助智能体间的信息流转把恶意指令送入目标智能体记忆，并在后续被触发，现有安全监控（输入/输出筛查）难以发现跨越多个智能体、延迟激活的载荷。",
+    "method": "将攻击构造为单次（single-shot）优化问题：生成一个携带恶意载荷（payload）的 prompt，使其在多智能体通信中保持语义可传递性，从而经由中间智能体逐步传播并最终写入目标智能体记忆；载荷默认休眠，由攻击者预设触发器（trigger）在无需直接接触目标智能体的条件下激活。评估覆盖多种多智能体场景、不同通信拓扑、不同传播距离，以及部署了安全监控/护栏的防御设置。",
+    "result": "MemProp 生成的 prompt 在多种多智能体场景、不同通信拓扑、不同传播距离下均能成功传播并写入目标记忆，且可绕过安全监控与护栏；同时展现出跨模型零样本迁移能力，即对基于不同 LLM 构建的多智能体系统同样有效。",
+    "conclusion": "首次将跨智能体记忆传播与触发器式载荷激活结合，证实单次注入即可形成可延迟触发的持久化风险；持久共享记忆应被视为多智能体系统的独立安全边界，需要针对记忆写入与跨智能体信息流设计专门防御。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "多智能体协作依赖跨交互的持久记忆以提升复杂任务能力，但记忆共享引入了新的攻击面：攻击者只需一次注入，即可借助智能体间的信息流转把恶意指令送入目标智能体记忆，并在后续被触发，现有安全监控（输入/输出筛查）难以发现跨越多个智能体、延迟激活的载荷。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "将攻击构造为单次（single-shot）优化问题：生成一个携带恶意载荷（payload）的 prompt，使其在多智能体通信中保持语义可传递性，从而经由中间智能体逐步传播并最终写入目标智能体记忆；载荷默认休眠，由攻击者预设触发器（trigger）在无需直接接触目标智能体的条件下激活。评估覆盖多种多智能体场景、不同通信拓扑、不同传播距离，以及部署了安全监控/护栏的防御设置。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "MemProp 生成的 prompt 在多种多智能体场景、不同通信拓扑、不同传播距离下均能成功传播并写入目标记忆，且可绕过安全监控与护栏；同时展现出跨模型零样本迁移能力，即对基于不同 LLM 构建的多智能体系统同样有效。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "首次将跨智能体记忆传播与触发器式载荷激活结合，证实单次注入即可形成可延迟触发的持久化风险；持久共享记忆应被视为多智能体系统的独立安全边界，需要针对记忆写入与跨智能体信息流设计专门防御。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q14",
+    "q15",
+    "q16",
+    "q17"
+  ]
+}

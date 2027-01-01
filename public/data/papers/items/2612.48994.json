@@ -1,0 +1,131 @@
+{
+  "id": "2612.48994",
+  "arxivId": "2612.48994",
+  "arxivUrl": "https://arxiv.org/abs/2612.48994",
+  "date": "2026-12-31",
+  "title": "Omni Agents' Last Exam",
+  "englishTitle": "Omni Agents' Last Exam",
+  "authors": [
+    "Jiahao Wang",
+    "Yize Zhang",
+    "Yukai Huang",
+    "Tong Wu",
+    "Qize Yang",
+    "Jiafu Tang",
+    "Zhongmou Ji",
+    "Jiaming Wang",
+    "An Ping",
+    "Junxian Zhang",
+    "Yinlong Zhou",
+    "Siyi Xie",
+    "Bofan Hua",
+    "Yiyan Ji",
+    "Jiangtao Wu",
+    "Yuxuan Wang",
+    "Jin Xu",
+    "Dayiheng Liu",
+    "Jiaheng Liu"
+  ],
+  "chapterId": "business",
+  "topic": "Agent 前沿研究",
+  "tags": [
+    "Agent 前沿研究"
+  ],
+  "depth": "structured",
+  "summary": "提出OmniALE基准，含8个领域88个长时程专业音视频任务，要求智能体在统一GPU环境中调用专业媒体软件与24个本地专家模型完成端到端交付，并通过完整性检查、工程重渲染、确定性指标与多模态评判打分。17种前沿模型-框架组合三轮流测，最高仅62.34/100，70.5%零分源于交付缺失或校验门失败。",
+  "heatScore": 45.5,
+  "githubStars": 17,
+  "hfUpvotes": 94,
+  "codeRepos": [
+    "https://github.com/NJU-LINK/OmniALE"
+  ],
+  "projectPages": [
+    "https://nju-link.github.io/OmniALE",
+    "https://nju-link.github.io/OmniALE/"
+  ],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.48994.json",
+  "structuredBrief": {
+    "tldr": "提出OmniALE基准，含8个领域88个长时程专业音视频任务，要求智能体在统一GPU环境中调用专业媒体软件与24个本地专家模型完成端到端交付，并通过完整性检查、工程重渲染、确定性指标与多模态评判打分。17种前沿模型-框架组合三轮流测，最高仅62.34/100，70.5%零分源于交付缺失或校验门失败。",
+    "motivation": "现有基准多聚焦音视频问答、无音视频必要性的软件任务或孤立媒体编辑，无法刻画真实专业音视频工作流中音画相互依赖的决策链条与制作标准；当前多模态基础模型与自主智能体在该类端到端专业任务上的能力尚未被系统评估。",
+    "method": "构建OmniALE基准：88个长时程专业音视频任务覆盖8个领域，任务设计中声音与视觉均为产出合格交付物的必要条件；所有智能体在统一GPU环境中运行，可使用专业媒体软件与24个本地专家模型；采用主机侧验证器，通过完整性检查、工程文件重渲染、确定性指标与多模态评判四类手段对交付物进行自动评分。",
+    "result": "对17种前沿模型-框架配置进行三轮评测：排名最高的Claude Opus 5.6平均得分仅62.34/100；零分中70.5%源于交付物缺失或验证门失败；感知与理解仍是首要错误来源。",
+    "conclusion": "即便最强模型-框架组合也远未达到可用生产水平，长时程音视频工作流的瓶颈集中在交付完整性与感知理解能力；OmniALE为评估真实专业音视频智能体提供了标准化、可复现的评测范式。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "现有基准多聚焦音视频问答、无音视频必要性的软件任务或孤立媒体编辑，无法刻画真实专业音视频工作流中音画相互依赖的决策链条与制作标准；当前多模态基础模型与自主智能体在该类端到端专业任务上的能力尚未被系统评估。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "构建OmniALE基准：88个长时程专业音视频任务覆盖8个领域，任务设计中声音与视觉均为产出合格交付物的必要条件；所有智能体在统一GPU环境中运行，可使用专业媒体软件与24个本地专家模型；采用主机侧验证器，通过完整性检查、工程文件重渲染、确定性指标与多模态评判四类手段对交付物进行自动评分。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "对17种前沿模型-框架配置进行三轮评测：排名最高的Claude Opus 5.6平均得分仅62.34/100；零分中70.5%源于交付物缺失或验证门失败；感知与理解仍是首要错误来源。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "即便最强模型-框架组合也远未达到可用生产水平，长时程音视频工作流的瓶颈集中在交付完整性与感知理解能力；OmniALE为评估真实专业音视频智能体提供了标准化、可复现的评测范式。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q9",
+    "q10",
+    "q11",
+    "q12"
+  ]
+}

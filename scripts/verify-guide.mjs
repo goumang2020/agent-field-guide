@@ -85,8 +85,93 @@ for (const file of filesToScan) {
   assert(!forbidden.test(content), `Forbidden internal domain found in ${path.relative(root, file)}`);
 }
 
+// 7. Verify dynamic papers, extra questions, and daily questions data integrity
+const validChapterIds = new Set([...chaptersSrc.matchAll(/^\s{4}id:\s*'([^']+)'/gm)].map((x) => x[1]));
+const validLabIds = new Set(labIds);
+const coreQuestionIds = new Set(mdQuestions.map((q) => q.id));
+
+const dataDir = path.join(root, 'public/data');
+if (fs.existsSync(dataDir)) {
+  for (const file of walk(dataDir)) {
+    const content = fs.readFileSync(file, 'utf8');
+    assert(!forbidden.test(content), `Forbidden internal domain found in ${path.relative(root, file)}`);
+  }
+}
+
+const papersIndexPath = path.join(root, 'public/data/papers/index.json');
+assert(fs.existsSync(papersIndexPath), 'Missing public/data/papers/index.json');
+let paperIds = new Set();
+let papersCount = 0;
+if (fs.existsSync(papersIndexPath)) {
+  const papersIndex = JSON.parse(fs.readFileSync(papersIndexPath, 'utf8'));
+  assert(Array.isArray(papersIndex.papers) && papersIndex.papers.length > 0, 'papers index must be non-empty');
+  assert(Array.isArray(papersIndex.sourceStats) && papersIndex.sourceStats.length > 0, 'sourceStats must be non-empty');
+  papersCount = papersIndex.papers.length;
+  for (const p of papersIndex.papers) {
+    assert(Boolean(p.id && p.title && p.detailPath), `Paper missing required fields: ${JSON.stringify(p.id)}`);
+    assert(!paperIds.has(p.id), `Duplicate paper id: ${p.id}`);
+    paperIds.add(p.id);
+    assert(validChapterIds.has(p.chapterId), `Invalid chapterId ${p.chapterId} on paper ${p.id}`);
+    assert(Array.isArray(p.sources) && p.sources.length > 0, `Paper ${p.id} missing sources`);
+    for (const s of p.sources || []) {
+      assert(/^https?:\/\/.+/.test(s.siteUrl), `Invalid source siteUrl on paper ${p.id}: ${s.siteUrl}`);
+    }
+    const detailAbs = path.join(root, 'public', p.detailPath);
+    assert(fs.existsSync(detailAbs), `Missing paper detail JSON: ${p.detailPath}`);
+    if (fs.existsSync(detailAbs)) {
+      const detail = JSON.parse(fs.readFileSync(detailAbs, 'utf8'));
+      assert(Array.isArray(detail.blocks), `Paper detail ${p.id} missing blocks array`);
+    }
+  }
+}
+
+const extraPath = path.join(root, 'public/data/extra-questions.json');
+assert(fs.existsSync(extraPath), 'Missing public/data/extra-questions.json');
+const allQuestionIds = new Set(coreQuestionIds);
+let extraCount = 0;
+if (fs.existsSync(extraPath)) {
+  const extraFile = JSON.parse(fs.readFileSync(extraPath, 'utf8'));
+  assert(Array.isArray(extraFile.questions), 'extra-questions.json missing questions array');
+  extraCount = extraFile.questions.length;
+  for (const q of extraFile.questions) {
+    assert(Boolean(q.id && q.title && q.original && q.thesis), `Extra question missing fields: ${q.id}`);
+    assert(!allQuestionIds.has(q.id), `Duplicate question id across bank: ${q.id}`);
+    allQuestionIds.add(q.id);
+    assert(validChapterIds.has(q.chapterId), `Invalid chapterId ${q.chapterId} on ${q.id}`);
+    assert(validLabIds.has(q.labId), `Invalid labId ${q.labId} on ${q.id}`);
+    assert(Array.isArray(q.sections) && q.sections.length >= 2, `Extra question ${q.id} needs >= 2 sections`);
+    assert(Array.isArray(q.followups) && q.followups.length >= 2, `Extra question ${q.id} needs >= 2 followups`);
+    if (q.sourcePaperId) {
+      assert(paperIds.has(q.sourcePaperId), `Extra question ${q.id} references missing paper ${q.sourcePaperId}`);
+    }
+  }
+}
+
+const dailyPath = path.join(root, 'public/data/daily-questions.json');
+assert(fs.existsSync(dailyPath), 'Missing public/data/daily-questions.json');
+let dailyCount = 0;
+if (fs.existsSync(dailyPath)) {
+  const dailyFile = JSON.parse(fs.readFileSync(dailyPath, 'utf8'));
+  assert(Array.isArray(dailyFile.entries) && dailyFile.entries.length > 0, 'daily-questions.json must have entries');
+  dailyCount = dailyFile.entries.length;
+  const seenDates = new Set();
+  for (const entry of dailyFile.entries) {
+    assert(/^\d{4}-\d{2}-\d{2}$/.test(entry.date), `Invalid daily entry date: ${entry.date}`);
+    assert(!seenDates.has(entry.date), `Duplicate daily entry date: ${entry.date}`);
+    seenDates.add(entry.date);
+    assert(
+      entry.mode === 'paper-extracted' || entry.mode === 'stock-fallback',
+      `Invalid daily mode on ${entry.date}: ${entry.mode}`,
+    );
+    assert(allQuestionIds.has(entry.questionId), `Daily entry ${entry.date} references unknown question ${entry.questionId}`);
+    assert(validChapterIds.has(entry.chapterId), `Daily entry ${entry.date} has invalid chapterId ${entry.chapterId}`);
+    assert(Boolean(entry.decisionReason), `Daily entry ${entry.date} missing decisionReason`);
+  }
+}
+
 if (!process.exitCode) {
   console.log(
-    `OK: ${mdQuestions.length} questions aligned, ${chapterMatches.length} chapters verified, ${sourceUrls.length} sources valid, ${labIds.length} labs registered, 0 internal domains leaked.`,
+    `OK: ${mdQuestions.length} core questions aligned, ${extraCount} paper questions, ${dailyCount} daily entries, ${papersCount} papers, ${chapterMatches.length} chapters verified, ${sourceUrls.length} sources valid, ${labIds.length} labs registered, 0 internal domains leaked.`,
   );
 }
+

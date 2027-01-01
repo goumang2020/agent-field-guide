@@ -1,0 +1,125 @@
+{
+  "id": "2612.43775",
+  "arxivId": "2612.43775",
+  "arxivUrl": "https://arxiv.org/abs/2612.43775",
+  "date": "2026-12-29",
+  "title": "DesignX: Coding and Generation for Recommendation-Based Visual Design",
+  "englishTitle": "DesignX: Coding and Generation for Recommendation-Based Visual Design",
+  "authors": [
+    "Bin Xia",
+    "Jian Wang",
+    "Jiehui Huang",
+    "Wenhu Zhang",
+    "Chengyao Wang",
+    "Sitong Wu",
+    "Mingkang Zhu",
+    "Meng Chu",
+    "Zhao Wang",
+    "Yitong Wang",
+    "Changsheng Lu",
+    "Wenbo Li",
+    "Bei Yu",
+    "Jiaya Jia"
+  ],
+  "chapterId": "architecture",
+  "topic": "Agent 前沿研究",
+  "tags": [
+    "Agent 前沿研究"
+  ],
+  "depth": "structured",
+  "summary": "DesignX 是一个基于推荐的视觉设计智能体，既能按用户需求生成专业级设计（模板库 + 检索 + 生成 + 偏好记忆），又能将栅格图分解为可编辑的矢量/图层/文本统一表示（VLM 结构化分解 + RGBA DiT 分层提取 + 字体属性预测），并配套新基准。",
+  "heatScore": 64.2,
+  "githubStars": 47,
+  "hfUpvotes": 32,
+  "codeRepos": [
+    "https://github.com/Aixio-AI/DesignX"
+  ],
+  "projectPages": [
+    "https://zj-binxia.github.io/designx-project-page/"
+  ],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.43775.json",
+  "structuredBrief": {
+    "tldr": "DesignX 是一个基于推荐的视觉设计智能体，既能按用户需求生成专业级设计（模板库 + 检索 + 生成 + 偏好记忆），又能将栅格图分解为可编辑的矢量/图层/文本统一表示（VLM 结构化分解 + RGBA DiT 分层提取 + 字体属性预测），并配套新基准。",
+    "motivation": "专业视觉设计存在两大痛点：非专家难以产出专业质量设计；栅格图像难以转化为栅格、矢量与文本统一的、可编辑的表示。现有生成方法多为纯栅格输出，缺乏可编辑图层与结构化文本属性。",
+    "method": "(1) 设计智能体：构建大规模多类别模板库；三项专用技能——编目（持续扩充模板库）、由粗到细的两阶段检索、按用户需求自适应改写模板的生成技能；并引入跨轮交互的偏好记忆实现个性化推荐。(2) 栅格分解框架：设计结构化分解协议，使 VLM 将设计解析为带位置与描述的六类可编辑元素，并直接为简单矢量图元生成代码；RGBA 版 DiT 依据 VLM 描述抽取独立图层并补全遮挡区域；多头 Transformer 文本属性预测器联合预测排版/字体属性；辅以合成拼贴数据增强提升鲁棒性。(3) 建立覆盖多类别的视觉设计综合评测基准。",
+    "result": "实现从模板推荐到可编辑代码/矢量/分层栅格输出的统一设计流程，可从栅格设计图中还原出分层可编辑元素并自动补全被遮挡内容，同时给出综合基准以支持后续研究。",
+    "conclusion": "将推荐式智能体与栅格-矢量-文本统一分解相结合，可同时满足非专家的专业设计生成需求与设计的可编辑化重建需求，并为该方向提供标准化评测。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "专业视觉设计存在两大痛点：非专家难以产出专业质量设计；栅格图像难以转化为栅格、矢量与文本统一的、可编辑的表示。现有生成方法多为纯栅格输出，缺乏可编辑图层与结构化文本属性。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "(1) 设计智能体：构建大规模多类别模板库；三项专用技能——编目（持续扩充模板库）、由粗到细的两阶段检索、按用户需求自适应改写模板的生成技能；并引入跨轮交互的偏好记忆实现个性化推荐。(2) 栅格分解框架：设计结构化分解协议，使 VLM 将设计解析为带位置与描述的六类可编辑元素，并直接为简单矢量图元生成代码；RGBA 版 DiT 依据 VLM 描述抽取独立图层并补全遮挡区域；多头 Transformer 文本属性预测器联合预测排版/字体属性；辅以合成拼贴数据增强提升鲁棒性。(3) 建立覆盖多类别的视觉设计综合评测基准。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "实现从模板推荐到可编辑代码/矢量/分层栅格输出的统一设计流程，可从栅格设计图中还原出分层可编辑元素并自动补全被遮挡内容，同时给出综合基准以支持后续研究。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "将推荐式智能体与栅格-矢量-文本统一分解相结合，可同时满足非专家的专业设计生成需求与设计的可编辑化重建需求，并为该方向提供标准化评测。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q3",
+    "q6",
+    "q7",
+    "q8"
+  ]
+}

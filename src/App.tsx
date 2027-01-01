@@ -2,36 +2,48 @@ import { useEffect, useState } from 'react';
 import { SearchModal } from './components/SearchModal';
 import { Sidebar } from './components/Sidebar';
 import { TopBar } from './components/TopBar';
-import { getQuestionIndex, QUESTIONS } from './data';
+import { useCatalog } from './context/CatalogContext';
 import { useHashRoute } from './hooks/useHashRoute';
 import { useStudyState } from './hooks/useStudyState';
+import { DailyPage } from './pages/DailyPage';
 import { DrillPage } from './pages/DrillPage';
 import { LabsHubPage } from './pages/LabsHubPage';
 import { OverviewPage } from './pages/OverviewPage';
+import { PapersPage } from './pages/PapersPage';
 import { QuestionPage } from './pages/QuestionPage';
 import { SourcesPage } from './pages/SourcesPage';
 
 export default function App() {
   const { route, navigate } = useHashRoute();
+  const { allQuestions, questionById, getQuestionIndex, latestDaily, paperById } = useCatalog();
   const { state, setMastery, setNote, toggleTheme, exportJson, importJson } = useStudyState();
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
 
-  const masteredCount = QUESTIONS.filter((q) => state.mastery[q.id] === 'mastered').length;
+  const masteredCount = allQuestions.filter((q) => state.mastery[q.id] === 'mastered').length;
+  const dailyUnread = Boolean(
+    latestDaily && state.mastery[latestDaily.questionId] !== 'mastered',
+  );
 
   useEffect(() => {
     const title =
       route.page === 'overview'
-        ? 'Agent 工程导读：22 题研究与交互实验室'
-        : route.page === 'labs'
-          ? '交互实验室 · Agent 工程导读'
-          : route.page === 'drill'
-            ? '面试演练 · Agent 工程导读'
-            : route.page === 'sources'
-              ? '原始资料 · Agent 工程导读'
-              : `${QUESTIONS[getQuestionIndex(route.questionId)]?.title ?? ''} · Agent 工程导读`;
+        ? 'Agent 工程导读：面试研究、论文解读与交互实验室'
+        : route.page === 'daily'
+          ? '每日一题 · Agent 工程导读'
+          : route.page === 'papers'
+            ? route.paperId && paperById[route.paperId]
+              ? `${paperById[route.paperId].title} · 论文解读`
+              : '前沿论文解读 · Agent 工程导读'
+            : route.page === 'labs'
+              ? '交互实验室 · Agent 工程导读'
+              : route.page === 'drill'
+                ? '面试演练 · Agent 工程导读'
+                : route.page === 'sources'
+                  ? '原始资料 · Agent 工程导读'
+                  : `${questionById[route.questionId]?.title ?? '题目精读'} · Agent 工程导读`;
     document.title = title;
-  }, [route]);
+  }, [route, questionById, paperById]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -62,17 +74,19 @@ export default function App() {
 
       if (route.page === 'question' && !isEditable && !searchOpen) {
         const idx = getQuestionIndex(route.questionId);
-        if (e.key === 'ArrowLeft' && idx > 0) {
-          navigate({ page: 'question', questionId: QUESTIONS[idx - 1].id });
-        } else if (e.key === 'ArrowRight' && idx < QUESTIONS.length - 1) {
-          navigate({ page: 'question', questionId: QUESTIONS[idx + 1].id });
+        if (idx !== -1) {
+          if (e.key === 'ArrowLeft' && idx > 0) {
+            navigate({ page: 'question', questionId: allQuestions[idx - 1].id });
+          } else if (e.key === 'ArrowRight' && idx < allQuestions.length - 1) {
+            navigate({ page: 'question', questionId: allQuestions[idx + 1].id });
+          }
         }
       }
     };
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [route, searchOpen, navigate]);
+  }, [route, searchOpen, navigate, allQuestions, getQuestionIndex]);
 
   return (
     <div className="app-shell">
@@ -84,7 +98,8 @@ export default function App() {
         route={route}
         theme={state.theme}
         masteredCount={masteredCount}
-        totalCount={QUESTIONS.length}
+        totalCount={allQuestions.length}
+        dailyUnread={dailyUnread}
         menuOpen={menuOpen}
         onToggleMenu={() => setMenuOpen((o) => !o)}
         onToggleTheme={toggleTheme}
@@ -112,6 +127,19 @@ export default function App() {
               <OverviewPage mastery={state.mastery} onNavigate={navigate} />
             )}
 
+            {route.page === 'daily' && (
+              <DailyPage
+                date={route.date}
+                mastery={state.mastery}
+                onSetMastery={setMastery}
+                onNavigate={navigate}
+              />
+            )}
+
+            {route.page === 'papers' && (
+              <PapersPage paperId={route.paperId} onNavigate={navigate} />
+            )}
+
             {route.page === 'question' && (
               <QuestionPage
                 questionId={route.questionId}
@@ -133,8 +161,8 @@ export default function App() {
           </main>
 
           <footer className="site-footer">
-            <span>以原始论文与官方文档为依据；示例不代表真实项目成绩。</span>
-            <span>内容核对基线：2026-09-20</span>
+            <span>以原始论文与官方文档为依据；前沿解读保留上游开源项目归因。</span>
+            <span>核心题库基线：2026-09-20 · 动态同步：每日自动更新</span>
           </footer>
         </div>
       </div>

@@ -1,0 +1,112 @@
+{
+  "id": "2612.41495",
+  "arxivId": "2612.41495",
+  "arxivUrl": "https://arxiv.org/abs/2612.41495",
+  "date": "2026-12-29",
+  "title": "AutoResearch-SQL: Evaluating LLM Agents for Text-to-SQL Model Improvement",
+  "englishTitle": "AutoResearch-SQL: Evaluating LLM Agents for Text-to-SQL Model Improvement",
+  "authors": [
+    "Rongguang Wang",
+    "Zheng Wang",
+    "Yewen Wang",
+    "Tao Sheng",
+    "Sujith Ravi",
+    "Dan Roth"
+  ],
+  "chapterId": "thinking",
+  "topic": "Agent 强化与决策",
+  "tags": [
+    "Agent 强化与决策",
+    "rl_agents",
+    "eval_benchmarks"
+  ],
+  "depth": "structured",
+  "summary": "提出 AutoResearch-SQL 基准，评估 LLM 智能体能否自主完成\"文献调研—方案提报—训练调优—结果反馈\"的闭环来改进 text-to-SQL 模型。对 13 个 LLM 的提案质量评分，并让 6 个智能体在 384 GPU 小时预算下微调 Gemma 4 12B，在 BIRD-dev 上以相同推理流程与基座对比。发现：①提案评分高低不能预测训练收益（最高分两方案反而不及基线）；②可自适应依据实测成本与验证结果调整实验的 4 个智能体均稳定提升贪心执行准确率；③跨轮迭代的反馈（历史结果 + 错误分析）可同时改进训练与推理，使准确率由 65.25% 升至 69.10%。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.41495.json",
+  "structuredBrief": {
+    "tldr": "提出 AutoResearch-SQL 基准，评估 LLM 智能体能否自主完成\"文献调研—方案提报—训练调优—结果反馈\"的闭环来改进 text-to-SQL 模型。对 13 个 LLM 的提案质量评分，并让 6 个智能体在 384 GPU 小时预算下微调 Gemma 4 12B，在 BIRD-dev 上以相同推理流程与基座对比。发现：①提案评分高低不能预测训练收益（最高分两方案反而不及基线）；②可自适应依据实测成本与验证结果调整实验的 4 个智能体均稳定提升贪心执行准确率；③跨轮迭代的反馈（历史结果 + 错误分析）可同时改进训练与推理，使准确率由 65.25% 升至 69.10%。",
+    "motivation": "现有 text-to-SQL 研究仍由人类主导提案、试错与预算分配，缺少对\"LLM 智能体能否胜任该科研决策过程\"的系统性评测。论文希望回答：智能体在有限算力预算下能否自主选出有效改进方法，何时会失败，以及反馈迭代是否真正带来增益。",
+    "method": "构建 AutoResearch-SQL 评测框架，覆盖文献回顾、方案生成、训练执行与模型评测全流程。收集 13 个 LLM 生成的改进提案并做质量评阅；比较 6 种智能体在每轮 384 GPU-hours 预算内微调 Gemma 4 12B；统一推理流程后与基座模型在 BIRD-dev 上对比训练增益；设置固定计划与自适应计划两类执行策略，并进行三轮迭代式反馈实验。",
+    "result": "提案质量与训练收益弱相关：固定计划下评分最高的两个提案所训模型均劣于基线。自适应规划更稳健：参与测试的 4 个智能体全部在贪心执行准确率上超过各自匹配基线。跨迭代反馈有效：某一智能体利用前序 BIRD-dev 结果与错误分析，将最终准确率从 65.25% 提升至 69.10%。",
+    "conclusion": "LLM 智能体的科研价值不在于单次提案的\"打分质量\"，而在于闭环中的成本感知与证据驱动的计划修订；将验证指标与误差分析纳入跨轮反馈可同时改善训练与推理效果。AutoResearch-SQL 为评测自动化模型改进智能体提供了可复现的协议与基线。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "现有 text-to-SQL 研究仍由人类主导提案、试错与预算分配，缺少对\"LLM 智能体能否胜任该科研决策过程\"的系统性评测。论文希望回答：智能体在有限算力预算下能否自主选出有效改进方法，何时会失败，以及反馈迭代是否真正带来增益。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "构建 AutoResearch-SQL 评测框架，覆盖文献回顾、方案生成、训练执行与模型评测全流程。收集 13 个 LLM 生成的改进提案并做质量评阅；比较 6 种智能体在每轮 384 GPU-hours 预算内微调 Gemma 4 12B；统一推理流程后与基座模型在 BIRD-dev 上对比训练增益；设置固定计划与自适应计划两类执行策略，并进行三轮迭代式反馈实验。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "提案质量与训练收益弱相关：固定计划下评分最高的两个提案所训模型均劣于基线。自适应规划更稳健：参与测试的 4 个智能体全部在贪心执行准确率上超过各自匹配基线。跨迭代反馈有效：某一智能体利用前序 BIRD-dev 结果与错误分析，将最终准确率从 65.25% 提升至 69.10%。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "LLM 智能体的科研价值不在于单次提案的\"打分质量\"，而在于闭环中的成本感知与证据驱动的计划修订；将验证指标与误差分析纳入跨轮反馈可同时改善训练与推理效果。AutoResearch-SQL 为评测自动化模型改进智能体提供了可复现的协议与基线。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q1",
+    "q2",
+    "q4",
+    "q5"
+  ]
+}

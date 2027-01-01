@@ -1,0 +1,135 @@
+{
+  "id": "2612.38632",
+  "arxivId": "2612.38632",
+  "arxivUrl": "https://arxiv.org/abs/2612.38632",
+  "date": "2026-12-24",
+  "title": "Memor: Scaling Flexible Memory Decoding for Spatial Intelligence",
+  "englishTitle": "Memor: Scaling Flexible Memory Decoding for Spatial Intelligence",
+  "authors": [
+    "Nikhil Keetha",
+    "Yuchen Zhang",
+    "Johannes Schönberger",
+    "Duncan Zauss",
+    "Manuel Lopez-Antequera",
+    "Mehar Khurana",
+    "Darshil Jariwala",
+    "Minsik Jeon",
+    "Saksham Sharma",
+    "Jay Karhade",
+    "Omar Alama",
+    "Lorenzo Bertoni",
+    "Linfei Pan",
+    "Kevin Sheridan",
+    "Khiem Vuong",
+    "Jensen Zhou",
+    "Christian Richardt",
+    "Peter Hedman",
+    "Samuel Rota Bulò",
+    "Shubham Tulsiani",
+    "Sebastian Scherer",
+    "Wenshan Wang",
+    "Deva Ramanan",
+    "Peter Kontschieder"
+  ],
+  "chapterId": "architecture",
+  "topic": "Agent 前沿研究",
+  "tags": [
+    "Agent 前沿研究"
+  ],
+  "depth": "structured",
+  "summary": "Memor 提出一个统一的\"场景记忆\"骨干：仅用位姿与几何预训练即可产出通用潜在场景记忆，任意下游任务以各自的查询（3D点、相机射线、语言、噪声token）读取同一记忆；同一组权重既支持离线全局构建也支持在线增量构建，6B 规模下成为最强前馈重建模型，冻结骨干仅训练轻量解码器即可在多项空间任务上媲美专用方法。",
+  "heatScore": 87.1,
+  "githubStars": 278,
+  "hfUpvotes": 13,
+  "codeRepos": [
+    "https://github.com/facebookresearch/memor"
+  ],
+  "projectPages": [
+    "https://facebookresearch.github.io/memor/"
+  ],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.38632.json",
+  "structuredBrief": {
+    "tldr": "Memor 提出一个统一的\"场景记忆\"骨干：仅用位姿与几何预训练即可产出通用潜在场景记忆，任意下游任务以各自的查询（3D点、相机射线、语言、噪声token）读取同一记忆；同一组权重既支持离线全局构建也支持在线增量构建，6B 规模下成为最强前馈重建模型，冻结骨干仅训练轻量解码器即可在多项空间任务上媲美专用方法。",
+    "motivation": "现有空间智能模型多为\"一任务一模型\"，但各任务共享同一计算范式（图像编码为潜场景记忆 → 读出）。作者追问：仅通过相机位姿与度规3D结构的几何预训练，能否得到一个\"一套通用记忆服务所有任务\"的解码接口。",
+    "method": "提出 Memor：统一记忆编码器 + 多查询解码器。查询形式多样（3D点、相机射线、语言、用于生成的加噪token）；相同权重支持离线（全部视角）与在线（逐视角到达）构建记忆。仅以位姿/几何监督预训练骨干，下游冻结骨干、只训任务解码器，显著降低训练开销；并验证随模型与数据规模扩展性能持续提升。",
+    "result": "6B 参数下，Memor 是离线与在线设置中精度最高的前馈重建模型，在最多 2,048 视角上无需 bundle adjustment 即可匹配或超越 SfM；仅训练任务解码器（预训练 GPU 时长的很小比例）即在 4D 跟踪、3D 语言定位、机器人导航、静态与动态新视角合成上媲美或超越各专用方法，且骨干见到的预训练图像越多四类任务均改善。",
+    "conclusion": "单一几何预训练潜记忆可支撑广泛空间智能任务，具备良好可扩展性与样本效率，为\"统一记忆解码\"的空间智能范式提供了实证支持；作者将开源模型、基准与训练配方。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "现有空间智能模型多为\"一任务一模型\"，但各任务共享同一计算范式（图像编码为潜场景记忆 → 读出）。作者追问：仅通过相机位姿与度规3D结构的几何预训练，能否得到一个\"一套通用记忆服务所有任务\"的解码接口。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "提出 Memor：统一记忆编码器 + 多查询解码器。查询形式多样（3D点、相机射线、语言、用于生成的加噪token）；相同权重支持离线（全部视角）与在线（逐视角到达）构建记忆。仅以位姿/几何监督预训练骨干，下游冻结骨干、只训任务解码器，显著降低训练开销；并验证随模型与数据规模扩展性能持续提升。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "6B 参数下，Memor 是离线与在线设置中精度最高的前馈重建模型，在最多 2,048 视角上无需 bundle adjustment 即可匹配或超越 SfM；仅训练任务解码器（预训练 GPU 时长的很小比例）即在 4D 跟踪、3D 语言定位、机器人导航、静态与动态新视角合成上媲美或超越各专用方法，且骨干见到的预训练图像越多四类任务均改善。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "单一几何预训练潜记忆可支撑广泛空间智能任务，具备良好可扩展性与样本效率，为\"统一记忆解码\"的空间智能范式提供了实证支持；作者将开源模型、基准与训练配方。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q3",
+    "q6",
+    "q7",
+    "q8"
+  ]
+}

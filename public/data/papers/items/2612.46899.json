@@ -1,0 +1,54 @@
+{
+  "id": "2612.46899",
+  "arxivId": "2612.46899",
+  "arxivUrl": "https://arxiv.org/abs/2612.46899",
+  "date": "2026-12-30",
+  "title": "Safe in Words, Not in Deeds: Measuring the Stated-to-Enacted Safety Gap in Agentic Systems",
+  "englishTitle": "Safe in Words, Not in Deeds: Measuring the Stated-to-Enacted Safety Gap in Agentic Systems",
+  "authors": [],
+  "chapterId": "business",
+  "topic": "每日精选 Agent",
+  "tags": [
+    "HF Daily",
+    "每日精选 Agent"
+  ],
+  "depth": "structured",
+  "summary": "As large language models (LLMs) increasingly power agentic systems, evaluating whether stated safeguards carry over to tool-mediated execution becomes important. This paper studies the stated-to-enact...",
+  "codeRepos": [
+    "https://github.com/BzoH/SESA"
+  ],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "ai-paper-daily",
+      "sourceName": "AI Paper Daily",
+      "repo": "alloevil/AI-Paper-Daily",
+      "siteUrl": "https://alloevil.github.io/AI-Paper-Daily/2026-12-30.html",
+      "kind": "daily-pick"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.46899.json",
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "论文摘要与推荐线索",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "As large language models (LLMs) increasingly power agentic systems, evaluating whether stated safeguards carry over to tool-mediated execution becomes important. This paper studies the stated-to-enact..."
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q9",
+    "q10",
+    "q11",
+    "q12"
+  ]
+}

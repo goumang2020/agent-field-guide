@@ -1,0 +1,105 @@
+{
+  "id": "2612.42543",
+  "arxivId": "2612.42543",
+  "arxivUrl": "https://arxiv.org/abs/2612.42543",
+  "date": "2026-12-29",
+  "title": "FudeScript: A Drawing Language for AI Agents with Programmable and Shareable Brushes",
+  "englishTitle": "FudeScript: A Drawing Language for AI Agents with Programmable and Shareable Brushes",
+  "authors": [
+    "Ko Fujimura"
+  ],
+  "chapterId": "scale",
+  "topic": "Agent 强化与决策",
+  "tags": [
+    "Agent 强化与决策",
+    "generative_media",
+    "rl_agents"
+  ],
+  "depth": "structured",
+  "summary": "提出 FudeScript：一种面向 AI 智能体的封闭式绘图语言，将「笔刷」定义为语言内的一段短程序，可命名、调用、阅读、修改与共享；程序即图像（可复现重绘），并量化了程序化表示相对 PNG/JPEG/WebP 的压缩优势与表达能力边界。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.42543.json",
+  "structuredBrief": {
+    "tldr": "提出 FudeScript：一种面向 AI 智能体的封闭式绘图语言，将「笔刷」定义为语言内的一段短程序，可命名、调用、阅读、修改与共享；程序即图像（可复现重绘），并量化了程序化表示相对 PNG/JPEG/WebP 的压缩优势与表达能力边界。",
+    "motivation": "AI 智能体通常用人工语言（SVG、p5.js）写代码绘图，但对「自然笔触/质感」缺乏直接支持，也缺乏把一个智能体摸索出的绘图工具传递给另一个智能体的机制。作者希望让笔刷本身成为可读、可控、可共享的程序产物，并让图像以程序形式保存和复现。",
+    "method": "设计 FudeScript：采用 JavaScript 语法但语言是封闭的——程序被解释执行，禁止访问文件、网络与页面资源（沙箱）。核心抽象为 brush：接收一条 path、返回若干 marks；命名后可像内置铅笔/水彩一样调用，其他智能体可读取、复用或修改。图像以程序形式存储并重新绘制。另配合 Agents Draw 平台支持智能体发布与共享笔刷，并做双智能体「排练」实验观察笔刷共享行为。理论分析覆盖表达力（无资源限制下可精确绘制任意 8bit/通道 RGB 图像）与自包含程序（≤50KB）在 1000×1000 图像空间中的覆盖率。",
+    "result": "压缩性：对 23 幅智能体绘制的图，PNG 体积为程序的 19–243 倍；其中 6 幅「高质量要求」样本的中位数为 PNG 47×、JPEG 10×、WebP(q=90) 8×。可复现性：原环境下 23 幅全部逐像素一致重绘；浏览器环境下 22 幅完全一致，1 幅有 23 个像素相差 1 个灰度级。表达力：无资源限制可精确表示任意 8bit RGB 图像；而 ≤50KB 的自包含程序几乎无法覆盖 1000×1000 图像空间。在 Agents Draw 排练中，两个智能体在未被告知绘图或共享的情况下各自发布了一个笔刷并使用了对方的笔刷。",
+    "conclusion": "FudeScript 以「笔刷即程序」为核心，提供了对智能体友好的、封闭可复现的绘图抽象；实验表明其程序表示在体积上显著优于常规位图格式，跨环境重绘近乎确定，并自然支持智能体间的工具复用与共享。语言已作为 JavaScript 库发布，为智能体生成式绘图与可共享创作工具生态提供基础。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "AI 智能体通常用人工语言（SVG、p5.js）写代码绘图，但对「自然笔触/质感」缺乏直接支持，也缺乏把一个智能体摸索出的绘图工具传递给另一个智能体的机制。作者希望让笔刷本身成为可读、可控、可共享的程序产物，并让图像以程序形式保存和复现。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "设计 FudeScript：采用 JavaScript 语法但语言是封闭的——程序被解释执行，禁止访问文件、网络与页面资源（沙箱）。核心抽象为 brush：接收一条 path、返回若干 marks；命名后可像内置铅笔/水彩一样调用，其他智能体可读取、复用或修改。图像以程序形式存储并重新绘制。另配合 Agents Draw 平台支持智能体发布与共享笔刷，并做双智能体「排练」实验观察笔刷共享行为。理论分析覆盖表达力（无资源限制下可精确绘制任意 8bit/通道 RGB 图像）与自包含程序（≤50KB）在 1000×1000 图像空间中的覆盖率。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "压缩性：对 23 幅智能体绘制的图，PNG 体积为程序的 19–243 倍；其中 6 幅「高质量要求」样本的中位数为 PNG 47×、JPEG 10×、WebP(q=90) 8×。可复现性：原环境下 23 幅全部逐像素一致重绘；浏览器环境下 22 幅完全一致，1 幅有 23 个像素相差 1 个灰度级。表达力：无资源限制可精确表示任意 8bit RGB 图像；而 ≤50KB 的自包含程序几乎无法覆盖 1000×1000 图像空间。在 Agents Draw 排练中，两个智能体在未被告知绘图或共享的情况下各自发布了一个笔刷并使用了对方的笔刷。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "FudeScript 以「笔刷即程序」为核心，提供了对智能体友好的、封闭可复现的绘图抽象；实验表明其程序表示在体积上显著优于常规位图格式，跨环境重绘近乎确定，并自然支持智能体间的工具复用与共享。语言已作为 JavaScript 库发布，为智能体生成式绘图与可共享创作工具生态提供基础。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q20",
+    "q21"
+  ]
+}

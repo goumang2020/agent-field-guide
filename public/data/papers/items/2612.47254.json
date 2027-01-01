@@ -1,0 +1,109 @@
+{
+  "id": "2612.47254",
+  "arxivId": "2612.47254",
+  "arxivUrl": "https://arxiv.org/abs/2612.47254",
+  "date": "2026-12-31",
+  "title": "Machine Studying",
+  "englishTitle": "Machine Studying",
+  "authors": [
+    "Jacob Xiaochen Li",
+    "Rick Battle",
+    "Omar Khattab"
+  ],
+  "chapterId": "architecture",
+  "topic": "Agent 评估与基准",
+  "tags": [
+    "Agent 评估与基准",
+    "foundation_llm",
+    "eval_benchmarks"
+  ],
+  "depth": "structured",
+  "summary": "论文提出\"Machine Studying\"问题：智能体仅凭原始语料库在陌生领域中准备，随后在开卷设定下接受评测；以\"把推理算力高效转化为准确率\"定义其专业度。作者利用信息、结构、算力三种不对称性自动构建覆盖七个代码库的开卷基准 StudyBench，比较阅读、记忆、练习、脚手架四类学习方式后，发现\"练习\"对专业度提升最明显，但增益大多可跨语料迁移，说明智能体可能主要学到的是与领域无关的开卷技能。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.47254.json",
+  "structuredBrief": {
+    "tldr": "论文提出\"Machine Studying\"问题：智能体仅凭原始语料库在陌生领域中准备，随后在开卷设定下接受评测；以\"把推理算力高效转化为准确率\"定义其专业度。作者利用信息、结构、算力三种不对称性自动构建覆盖七个代码库的开卷基准 StudyBench，比较阅读、记忆、练习、脚手架四类学习方式后，发现\"练习\"对专业度提升最明显，但增益大多可跨语料迁移，说明智能体可能主要学到的是与领域无关的开卷技能。",
+    "motivation": "现有研究缺乏对\"智能体如何在无人类专家可用的新领域中高效学习并利用信息\"的可测量刻画。由于推理期扩展（inference scaling）可无限换取更高准确率，作者希望把\"专业度\"定义为算力到准确率的转换效率，并构筑一个无需人类专家标注的自动化开卷评测基准，以量化智能体在陌生领域的学习能力。",
+    "method": "利用三类不对称性——信息（语料包含答案但需检索与推理）、结构（代码库固有结构可自动生成问题）、算力（不同推理预算的对比）——自动生成涵盖七个代码库的开卷基准 StudyBench。随后系统比较四种学习策略：阅读（reading）、记忆（memorization）、练习（practice）、脚手架（scaffolding），并在不同语料间检验迁移性，以推理算力-准确率效率作为核心度量。",
+    "result": "四种方法中\"练习\"在专业度上提升最清晰、最显著；但练习带来的大部分增益可迁移到其他语料，暗示提升主要源自领域无关的开卷技能而非领域知识。所有被测方法的效率均远低于 StudyBench 的上界（ceiling）。",
+    "conclusion": "Machine Studying 仍是一个未解决问题：判断智能体在陌生领域是否真正\"学会\"并不容易与通用开卷技能相区分。StudyBench 提供了自动化、无需专家的度量框架，同时暴露出当前方法的显著差距，指向未来在领域特异性学习与高效信息转换方面的研究方向。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "现有研究缺乏对\"智能体如何在无人类专家可用的新领域中高效学习并利用信息\"的可测量刻画。由于推理期扩展（inference scaling）可无限换取更高准确率，作者希望把\"专业度\"定义为算力到准确率的转换效率，并构筑一个无需人类专家标注的自动化开卷评测基准，以量化智能体在陌生领域的学习能力。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "利用三类不对称性——信息（语料包含答案但需检索与推理）、结构（代码库固有结构可自动生成问题）、算力（不同推理预算的对比）——自动生成涵盖七个代码库的开卷基准 StudyBench。随后系统比较四种学习策略：阅读（reading）、记忆（memorization）、练习（practice）、脚手架（scaffolding），并在不同语料间检验迁移性，以推理算力-准确率效率作为核心度量。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "四种方法中\"练习\"在专业度上提升最清晰、最显著；但练习带来的大部分增益可迁移到其他语料，暗示提升主要源自领域无关的开卷技能而非领域知识。所有被测方法的效率均远低于 StudyBench 的上界（ceiling）。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "Machine Studying 仍是一个未解决问题：判断智能体在陌生领域是否真正\"学会\"并不容易与通用开卷技能相区分。StudyBench 提供了自动化、无需专家的度量框架，同时暴露出当前方法的显著差距，指向未来在领域特异性学习与高效信息转换方面的研究方向。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q3",
+    "q6",
+    "q7",
+    "q8"
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "id": "2612.42955",
+  "arxivId": "2612.42955",
+  "arxivUrl": "https://arxiv.org/abs/2612.42955",
+  "date": "2026-12-29",
+  "title": "The Intelligence Control Plane: Optimizing Intelligence per Joule and per Dollar for Agentic Tasks",
+  "englishTitle": "The Intelligence Control Plane: Optimizing Intelligence per Joule and per Dollar for Agentic Tasks",
+  "authors": [
+    "Jon Saad-Falcon",
+    "Avanika Narayan",
+    "Catherine Deng",
+    "Ravenor Davion",
+    "Elliot Slusky",
+    "Amirreza Zeinali",
+    "Matthew Hart",
+    "John Hennessy",
+    "Azalia Mirhoseini",
+    "Christopher Ré"
+  ],
+  "chapterId": "scale",
+  "topic": "Agent 前沿研究",
+  "tags": [
+    "Agent 前沿研究"
+  ],
+  "depth": "structured",
+  "summary": "提出\"智能控制平面\"(Intelligence Control Plane)框架，以\"完成任务的美元与焦耳成本\"而非单次查询指标，评估由模型、服务中间件与硬件共同构成的智能系统；在四个 agentic 基准上跨18个模型层级实测，发现 local-first escalation 策略在 TerminalBench V2.1 上以最高75%任务留存本地、仅7.6%外发闭源提供商，达到86.3%成功率且成本比锚点低53倍；并指出最优系统取决于精度目标与算力是自有还是租赁，应按策略而非固定配置部署。",
+  "heatScore": 88.2,
+  "githubStars": 25233,
+  "codeRepos": [
+    "https://github.com/open-jarvis/OpenJarvis",
+    "https://github.com/HazyResearch/intelligence-per-watt",
+    "https://github.com/HazyResearch/minions",
+    "https://github.com/ScalingIntelligence/Archon"
+  ],
+  "projectPages": [
+    "https://www.intelligence-per-watt.ai/"
+  ],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.42955.json",
+  "structuredBrief": {
+    "tldr": "提出\"智能控制平面\"(Intelligence Control Plane)框架，以\"完成任务的美元与焦耳成本\"而非单次查询指标，评估由模型、服务中间件与硬件共同构成的智能系统；在四个 agentic 基准上跨18个模型层级实测，发现 local-first escalation 策略在 TerminalBench V2.1 上以最高75%任务留存本地、仅7.6%外发闭源提供商，达到86.3%成功率且成本比锚点低53倍；并指出最优系统取决于精度目标与算力是自有还是租赁，应按策略而非固定配置部署。",
+    "motivation": "agentic 任务需数百轮模型调用，按单次查询评估已失真，应按\"每完成一个任务\"的美元/焦耳成本评估。任务完成涉及所选模型、服务中间件与运行机器三层协同决策，但现有实践缺乏统一决策空间与跨层成本-精度测量方法；同时自有加速器与租用算力的计费语义不同（只计电费 vs 计时租费），需有可复用的选型框架。",
+    "method": "定义 Intelligence Control Plane 决策空间及其实例 Intelligence System，在 TerminalBench V2.1、SWE-bench Verified、GAIA、Terminal-Bench 4.0 上跨 18 个模型层级评测完成任务成本（美元与焦耳）。核心策略为 local-first escalation：本地模型先尝试全部任务，仅将可观测失败逐级升级（先自有加速器上的开源权重模型，再提供商闭源模型）。并比较\"固定一个系统\"与\"固定一种策略、按新模型/中间件/机器重选配置\"的效果，区分自有与租用加速器的计费模型。",
+    "result": "TerminalBench V2.1 上 75.1% 任务留在笔记本、7.6% 送往闭源提供商，成功率 86.3%，成本比 Claude Fable 5.1 基准低 53 倍（自有硬件口径）；没有任何单一模型同时更准且更便宜。笔记本每解决任务的焦耳数高于服务 16 个 agent 的数据中心加速器，但因自有而只计电费。SWE-bench Verified 复现同类结论；GAIA 上因本地失败难观测、Terminal-Bench 4.0 上因本地模型几乎不成功而失效，这两者最准的系统以开源权重模型起步。最便宜的系统取决于精度目标与算力是否自有。",
+    "conclusion": "应把评估单位从\"单次查询\"提升为\"完成任务的美元/焦耳成本\"，并把模型、中间件与机器视为统一控制平面联合优化。建议工程实践固定\"策略\"（如 local-first escalation）而非固定某一配置，随新模型、中间件与硬件出现重新选择具体组件；精度目标与自有/租用算力决定了应采用何种系统。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "agentic 任务需数百轮模型调用，按单次查询评估已失真，应按\"每完成一个任务\"的美元/焦耳成本评估。任务完成涉及所选模型、服务中间件与运行机器三层协同决策，但现有实践缺乏统一决策空间与跨层成本-精度测量方法；同时自有加速器与租用算力的计费语义不同（只计电费 vs 计时租费），需有可复用的选型框架。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "定义 Intelligence Control Plane 决策空间及其实例 Intelligence System，在 TerminalBench V2.1、SWE-bench Verified、GAIA、Terminal-Bench 4.0 上跨 18 个模型层级评测完成任务成本（美元与焦耳）。核心策略为 local-first escalation：本地模型先尝试全部任务，仅将可观测失败逐级升级（先自有加速器上的开源权重模型，再提供商闭源模型）。并比较\"固定一个系统\"与\"固定一种策略、按新模型/中间件/机器重选配置\"的效果，区分自有与租用加速器的计费模型。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "TerminalBench V2.1 上 75.1% 任务留在笔记本、7.6% 送往闭源提供商，成功率 86.3%，成本比 Claude Fable 5.1 基准低 53 倍（自有硬件口径）；没有任何单一模型同时更准且更便宜。笔记本每解决任务的焦耳数高于服务 16 个 agent 的数据中心加速器，但因自有而只计电费。SWE-bench Verified 复现同类结论；GAIA 上因本地失败难观测、Terminal-Bench 4.0 上因本地模型几乎不成功而失效，这两者最准的系统以开源权重模型起步。最便宜的系统取决于精度目标与算力是否自有。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "应把评估单位从\"单次查询\"提升为\"完成任务的美元/焦耳成本\"，并把模型、中间件与机器视为统一控制平面联合优化。建议工程实践固定\"策略\"（如 local-first escalation）而非固定某一配置，随新模型、中间件与硬件出现重新选择具体组件；精度目标与自有/租用算力决定了应采用何种系统。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q20",
+    "q21"
+  ]
+}

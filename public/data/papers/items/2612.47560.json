@@ -1,0 +1,112 @@
+{
+  "id": "2612.47560",
+  "arxivId": "2612.47560",
+  "arxivUrl": "https://arxiv.org/abs/2612.47560",
+  "date": "2026-12-31",
+  "title": "Preserving Action Supervision in Long Agent Trajectories with Summary--Witness Compression",
+  "englishTitle": "Preserving Action Supervision in Long Agent Trajectories with Summary--Witness Compression",
+  "authors": [
+    "Tai An",
+    "Lianrun Zhang",
+    "Yifei Yang",
+    "Yicheng Shan",
+    "Weihua Chen",
+    "Wei Tang"
+  ],
+  "chapterId": "architecture",
+  "topic": "Agent 强化与决策",
+  "tags": [
+    "Agent 强化与决策",
+    "rl_agents",
+    "ml_systems"
+  ],
+  "depth": "structured",
+  "summary": "论文提出 Summary–Witness 因果历史压缩算法：将已\"退役\"的工具交互历史改写为紧凑的状态摘要(Summary)与带来源依据的摘录(Witness)，同时保留近期交互及其监督目标，从而在长智能体轨迹的监督微调(SFT)中降低显存开销而不牺牲下游性能。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.47560.json",
+  "structuredBrief": {
+    "tldr": "论文提出 Summary–Witness 因果历史压缩算法：将已\"退役\"的工具交互历史改写为紧凑的状态摘要(Summary)与带来源依据的摘录(Witness)，同时保留近期交互及其监督目标，从而在长智能体轨迹的监督微调(SFT)中降低显存开销而不牺牲下游性能。",
+    "motivation": "长智能体轨迹中历史长度增长快于有效监督信号，导致SFT成本高昂；直接截断会丢失动作监督，因此需要在保留动作监督的前提下压缩历史。",
+    "method": "提出因果(causal)历史压缩算法 Summary–Witness：把退役的工具历史改写为紧凑状态 Summary 加源依据可追溯的 Witness 摘录，仅保留最近若干轮交互及其监督目标；并比较多种压缩策略（含 Summary+WitnessFill-2048）。系统层面在 16 卡节点上使用 TorchTurbo 后训练引擎，64K 配置采用 SP4/DP4，256K 配置采用 SP8/DP2 的配对设置。",
+    "result": "Summary+Witness 为对比中最强压缩策略，Summary+WitnessFill-2,048 取得最高联合平均分，在全轮次平均后达到或超过 256K 全历史参考。配对设置下，64K 运行每设备显存 46.37 GiB（全历史为 52.91 GiB），训练时长 4.169 小时 vs 4.108 小时。",
+    "conclusion": "结构化历史压缩是更大规模模型后训练的实用启发式：在显存受限时，更短的训练窗口可降低峰值显存并保持下游性能，且墙钟成本几乎不变。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "长智能体轨迹中历史长度增长快于有效监督信号，导致SFT成本高昂；直接截断会丢失动作监督，因此需要在保留动作监督的前提下压缩历史。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "提出因果(causal)历史压缩算法 Summary–Witness：把退役的工具历史改写为紧凑状态 Summary 加源依据可追溯的 Witness 摘录，仅保留最近若干轮交互及其监督目标；并比较多种压缩策略（含 Summary+WitnessFill-2048）。系统层面在 16 卡节点上使用 TorchTurbo 后训练引擎，64K 配置采用 SP4/DP4，256K 配置采用 SP8/DP2 的配对设置。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "Summary+Witness 为对比中最强压缩策略，Summary+WitnessFill-2,048 取得最高联合平均分，在全轮次平均后达到或超过 256K 全历史参考。配对设置下，64K 运行每设备显存 46.37 GiB（全历史为 52.91 GiB），训练时长 4.169 小时 vs 4.108 小时。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "结构化历史压缩是更大规模模型后训练的实用启发式：在显存受限时，更短的训练窗口可降低峰值显存并保持下游性能，且墙钟成本几乎不变。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q3",
+    "q6",
+    "q7",
+    "q8"
+  ]
+}

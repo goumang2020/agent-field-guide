@@ -1,0 +1,89 @@
+{
+  "updatedAt": "2027-01-01T16:55:54.149Z",
+  "latestDate": "2027-01-02",
+  "entries": [
+    {
+      "date": "2027-01-02",
+      "questionId": "q15",
+      "mode": "stock-fallback",
+      "direction": "多 Agent 协作",
+      "chapterId": "collaboration",
+      "decisionReason": "已评估近 7 天 3 篇候选论文，当前环境未配置 LLM_API_KEY，按规则从存量题库轮换每日一题。",
+      "evaluatedPaperIds": [
+        "2612.41368",
+        "2612.39189",
+        "2612.48821"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "questionId": "pq3",
+      "mode": "paper-extracted",
+      "direction": "Agent Harness 自改进与评测门禁",
+      "chapterId": "business",
+      "paperId": "2612.41450",
+      "paperTitle": "AI 自己改自己的框架，到底能不能真涨分？RSIBench 测了 7 个大模型，结果挺泼冷水的",
+      "decisionReason": "当日双源汇聚的 RSIBench（热度 75.8）给出了冻结权重改写 Agent Harness 时的硬护栏、三道训练门禁与 9/9 vs 软提示倒退对照证据，覆盖了现有 22 题尚未展开的“自改进脚手架防过拟合”方向，故提炼为新题 P03。",
+      "evaluatedPaperIds": [
+        "2612.41450",
+        "2612.42955",
+        "2612.43788"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "questionId": "q20",
+      "mode": "stock-fallback",
+      "direction": "峰值与时效",
+      "chapterId": "scale",
+      "decisionReason": "评估近 7 天候选论文（含控制平面成本优化与噪声校准验证）后，部分机制尚需进一步对照工程场景沉淀，当日优先轮换存量题库中尚未近期练习的峰值调度核心题 Q20。",
+      "evaluatedPaperIds": [
+        "2612.42955",
+        "2612.43788",
+        "2612.42665"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "questionId": "pq2",
+      "mode": "paper-extracted",
+      "direction": "多会话隔离审查与治理",
+      "chapterId": "governance",
+      "paperId": "2612.37939",
+      "paperTitle": "把一个审查员拆成一组，真的更能发现规格违规吗？",
+      "decisionReason": "PartitionedReview 在无 Diff 全库规格审计中量化了唯一责任归属分组与盲审 Critic 误删风险，补充了安全治理层关于“多 Agent 复核不可盲目当硬闸门”的实证视角，故提炼为新题 P02。",
+      "evaluatedPaperIds": [
+        "2612.37939",
+        "2612.41368",
+        "2612.39189"
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "questionId": "pq1",
+      "mode": "paper-extracted",
+      "direction": "记忆架构与程序化门控",
+      "chapterId": "architecture",
+      "paperId": "2612.38570",
+      "paperTitle": "记忆不该只是“参考资料”：MemAP 把经验变成可执行的决策规则",
+      "decisionReason": "MemAP 在 WebArena-Lite 控制实验中给出“同结构信息放上下文 29.1% vs 程序门控 57.9%”的强对照，直接回应长期记忆落地痛点，故提炼为新题 P01。",
+      "evaluatedPaperIds": [
+        "2612.38570",
+        "2612.37536",
+        "2612.34253"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "questionId": "q5",
+      "mode": "stock-fallback",
+      "direction": "推理与工具",
+      "chapterId": "thinking",
+      "decisionReason": "当日无新增满足去重与工程证据门槛的候选论文，按确定性哈希与章节轮换策略从存量题库抽取循环熔断与超时保护核心题 Q05。",
+      "evaluatedPaperIds": [
+        "2612.39766",
+        "2612.41291"
+      ]
+    }
+  ]
+}

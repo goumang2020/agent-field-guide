@@ -1,0 +1,114 @@
+{
+  "id": "2612.42665",
+  "arxivId": "2612.42665",
+  "arxivUrl": "https://arxiv.org/abs/2612.42665",
+  "date": "2026-12-29",
+  "title": "FileMem: Remembering Personal Files at the Right Level of Detail",
+  "englishTitle": "FileMem: Remembering Personal Files at the Right Level of Detail",
+  "authors": [
+    "Hoang-Nhat Nguyen",
+    "Nguyen Bao Anh",
+    "Chen Change Loy"
+  ],
+  "chapterId": "architecture",
+  "topic": "Agent 前沿研究",
+  "tags": [
+    "Agent 前沿研究"
+  ],
+  "depth": "structured",
+  "summary": "提出多保真度个人文件记忆系统 FileMem，通过\"细节层次差距\"诊断、按声明类型校验观察、预算内按需重检源区域并复用观察，在 HippoCamp 事实保持任务上 File F1 达 65.6、准确率 61.4%。",
+  "heatScore": 48.5,
+  "githubStars": 22,
+  "hfUpvotes": 22,
+  "codeRepos": [
+    "https://github.com/synvo-ai/FileMem"
+  ],
+  "projectPages": [
+    "https://mossbee.github.io/projects/FileMem/"
+  ],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.42665.json",
+  "structuredBrief": {
+    "tldr": "提出多保真度个人文件记忆系统 FileMem，通过\"细节层次差距\"诊断、按声明类型校验观察、预算内按需重检源区域并复用观察，在 HippoCamp 事实保持任务上 File F1 达 65.6、准确率 61.4%。",
+    "motivation": "个人文件助手需跨文档、图像、音频、视频取证并作答；可复用的表示虽能降低重复处理开销，但利于检索的表示常缺失回答具体问题所需的细节，形成\"level-of-detail gap\"（细节层次差距）。",
+    "method": "FileMem 以多保真度存储观察（observation）；针对每个待证 claim，先判断观察是否对该 claim 类型\"可用\"（eligibility），再判断其内容是否足以支持该 claim；证据不足时在成本预算下回看相关源区域（source region）提取更细粒度证据，并把可复用的新观察持久化，供后续问题共享。",
+    "result": "在 HippoCamp 事实保持任务上，FileMem 在文件检索与答案准确率上均优于所评估的研究基线：Qwen3.8-27B 骨干下 File F1 65.6、准确率 61.4%；相较 ChatGPT Desktop（GPT-5.2）File F1 几乎翻倍（65.6 vs 35.3），准确率差距 1.4 个百分点（61.4% vs 62.8%）；相较记忆基线，无支撑主张率由 11.7% 降至 4.9%；观察复用使媒体密集型问题序列的查询期感知墙钟时间降低 26.7%。",
+    "conclusion": "以多保真度观察 + 按需重检 + 观察复用，可弥合检索表示与问答细节需求之间的失配，在保持答案质量的同时显著提升文件级检索与推理效率，并降低无证据支撑的作答。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "个人文件助手需跨文档、图像、音频、视频取证并作答；可复用的表示虽能降低重复处理开销，但利于检索的表示常缺失回答具体问题所需的细节，形成\"level-of-detail gap\"（细节层次差距）。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "FileMem 以多保真度存储观察（observation）；针对每个待证 claim，先判断观察是否对该 claim 类型\"可用\"（eligibility），再判断其内容是否足以支持该 claim；证据不足时在成本预算下回看相关源区域（source region）提取更细粒度证据，并把可复用的新观察持久化，供后续问题共享。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "在 HippoCamp 事实保持任务上，FileMem 在文件检索与答案准确率上均优于所评估的研究基线：Qwen3.8-27B 骨干下 File F1 65.6、准确率 61.4%；相较 ChatGPT Desktop（GPT-5.2）File F1 几乎翻倍（65.6 vs 35.3），准确率差距 1.4 个百分点（61.4% vs 62.8%）；相较记忆基线，无支撑主张率由 11.7% 降至 4.9%；观察复用使媒体密集型问题序列的查询期感知墙钟时间降低 26.7%。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "以多保真度观察 + 按需重检 + 观察复用，可弥合检索表示与问答细节需求之间的失配，在保持答案质量的同时显著提升文件级检索与推理效率，并降低无证据支撑的作答。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q3",
+    "q6",
+    "q7",
+    "q8"
+  ]
+}

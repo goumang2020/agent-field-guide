@@ -1,10 +1,11 @@
 import { useRef, useState } from 'react';
-import { Download, Upload } from 'lucide-react';
-import { CHAPTERS, QUESTION_BY_ID, QUESTIONS } from '../data';
+import { Calendar, Download, Sparkles, Upload } from 'lucide-react';
+import { useCatalog } from '../context/CatalogContext';
+import { CHAPTERS } from '../data';
 import { routeToHash } from '../hooks/useHashRoute';
 import type { MasteryStatus, RouteView } from '../types/guide';
 
-type SidebarFilter = 'all' | 'round1' | 'round2' | 'pending';
+type SidebarFilter = 'all' | 'round1' | 'round2' | 'paper' | 'pending';
 
 interface SidebarProps {
   route: RouteView;
@@ -20,7 +21,17 @@ const FILTER_OPTIONS: { value: SidebarFilter; label: string }[] = [
   { value: 'all', label: '全部' },
   { value: 'round1', label: '一面' },
   { value: 'round2', label: '二面' },
+  { value: 'paper', label: '论文' },
   { value: 'pending', label: '待学' },
+];
+
+const MOBILE_NAV: { key: RouteView['page']; label: string; route: RouteView }[] = [
+  { key: 'overview', label: '导读总览', route: { page: 'overview' } },
+  { key: 'daily', label: '每日一题', route: { page: 'daily' } },
+  { key: 'papers', label: '论文解读', route: { page: 'papers' } },
+  { key: 'labs', label: '交互实验室', route: { page: 'labs', labId: 'reasoning' } },
+  { key: 'drill', label: '面试演练', route: { page: 'drill' } },
+  { key: 'sources', label: '原始资料', route: { page: 'sources' } },
 ];
 
 export function Sidebar({
@@ -32,21 +43,26 @@ export function Sidebar({
   onExport,
   onImport,
 }: SidebarProps) {
+  const { allQuestions, questionById, getChapterQuestionIds, latestDaily } = useCatalog();
   const [filter, setFilter] = useState<SidebarFilter>('all');
   const [importMsg, setImportMsg] = useState<string>('');
   const fileRef = useRef<HTMLInputElement>(null);
 
-  const masteredCount = QUESTIONS.filter((q) => mastery[q.id] === 'mastered').length;
-  const pct = Math.round((masteredCount / QUESTIONS.length) * 100);
+  const masteredCount = allQuestions.filter((q) => mastery[q.id] === 'mastered').length;
+  const pct = allQuestions.length > 0 ? Math.round((masteredCount / allQuestions.length) * 100) : 0;
 
   const activeQuestionId = route.page === 'question' ? route.questionId : null;
+  const dailyQuestion = latestDaily ? questionById[latestDaily.questionId] : null;
+  const dailyStatus = dailyQuestion ? (mastery[dailyQuestion.id] ?? 'unseen') : 'unseen';
 
   const visibleGroups = CHAPTERS.map((chapter) => {
-    const items = chapter.ids
-      .map((id) => QUESTION_BY_ID[id])
+    const items = getChapterQuestionIds(chapter.id)
+      .map((id) => questionById[id])
+      .filter((q): q is NonNullable<typeof q> => Boolean(q))
       .filter((q) => {
         if (filter === 'round1') return q.roundGroup === 'round1';
         if (filter === 'round2') return q.roundGroup === 'round2';
+        if (filter === 'paper') return q.roundGroup === 'paper';
         if (filter === 'pending') return mastery[q.id] !== 'mastered';
         return true;
       });
@@ -69,7 +85,27 @@ export function Sidebar({
   return (
     <>
       {open && <div className="scrim" onClick={onClose} aria-hidden="true" />}
-      <aside id="guide-sidebar" className={`sidebar ${open ? 'open' : ''}`} aria-label="22 题章节目录">
+      <aside id="guide-sidebar" className={`sidebar ${open ? 'open' : ''}`} aria-label="章节目录与导航">
+        <div className="sidebar-mobile-nav" aria-label="移动端主导航">
+          {MOBILE_NAV.map((item) => {
+            const active = route.page === item.key;
+            return (
+              <a
+                key={item.key}
+                href={routeToHash(item.route)}
+                className={`sidebar-mobile-link ${active ? 'active' : ''}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(item.route);
+                  onClose();
+                }}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </div>
+
         <div className="sidebar-controls">
           <div className="segmented" role="group" aria-label="筛选题目">
             {FILTER_OPTIONS.map((opt) => (
@@ -83,11 +119,42 @@ export function Sidebar({
               </button>
             ))}
           </div>
+
+          {latestDaily && dailyQuestion && (
+            <a
+              href={routeToHash({ page: 'daily', date: latestDaily.date })}
+              className={`sidebar-daily-pin ${route.page === 'daily' ? 'active' : ''}`}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate({ page: 'daily', date: latestDaily.date });
+                onClose();
+              }}
+            >
+              <div className="sidebar-daily-top">
+                <span className="tabular" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                  <Calendar size={11} />
+                  今日一题 · {latestDaily.date.slice(5)}
+                </span>
+                <span
+                  className={`pill compact-pill ${
+                    latestDaily.mode === 'paper-extracted' ? 'pill-ok' : 'pill-muted'
+                  }`}
+                >
+                  {latestDaily.mode === 'paper-extracted' && <Sparkles size={10} />}
+                  {latestDaily.mode === 'paper-extracted' ? '论文新题' : '存量'}
+                </span>
+              </div>
+              <div className="sidebar-daily-title">
+                <span>{dailyQuestion.title}</span>
+                <span className={`status-dot ${dailyStatus}`} aria-hidden="true" />
+              </div>
+            </a>
+          )}
         </div>
 
         <nav className="sidebar-scroll" aria-label="题目列表">
           {visibleGroups.length === 0 ? (
-            <div className="sidebar-empty">当前筛选条件下没有待学习题目。</div>
+            <div className="sidebar-empty">当前筛选条件下没有匹配题目。</div>
           ) : (
             visibleGroups.map(({ chapter, items }) => (
               <div className="sidebar-group" key={chapter.id}>
@@ -98,6 +165,7 @@ export function Sidebar({
                 {items.map((q) => {
                   const status = mastery[q.id] ?? 'unseen';
                   const active = activeQuestionId === q.id;
+                  const isPaper = q.roundGroup === 'paper';
                   return (
                     <a
                       key={q.id}
@@ -110,7 +178,9 @@ export function Sidebar({
                         onClose();
                       }}
                     >
-                      <span className="sidebar-num tabular">{q.number}</span>
+                      <span className={`sidebar-num tabular ${isPaper ? 'paper-num' : ''}`}>
+                        {q.number}
+                      </span>
                       <span className="sidebar-text">{q.title}</span>
                       <span
                         className={`status-dot ${status}`}
@@ -130,7 +200,7 @@ export function Sidebar({
           <div className="progress-row tabular">
             <span>学习进度</span>
             <span>
-              {masteredCount}/{QUESTIONS.length}（{pct}%）
+              {masteredCount}/{allQuestions.length}（{pct}%）
             </span>
           </div>
           <div className="progress-track" aria-hidden="true">

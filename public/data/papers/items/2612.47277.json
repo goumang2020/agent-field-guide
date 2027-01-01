@@ -1,0 +1,111 @@
+{
+  "id": "2612.47277",
+  "arxivId": "2612.47277",
+  "arxivUrl": "https://arxiv.org/abs/2612.47277",
+  "date": "2026-12-31",
+  "title": "Semantic-Agent: A Framework for Ontology Engineering with LLM-based Agents",
+  "englishTitle": "Semantic-Agent: A Framework for Ontology Engineering with LLM-based Agents",
+  "authors": [
+    "Puyu Wang",
+    "Yishun Lu",
+    "Hang Dong",
+    "Donna Kurtz",
+    "David De Roure"
+  ],
+  "chapterId": "thinking",
+  "topic": "Agent 强化与决策",
+  "tags": [
+    "Agent 强化与决策",
+    "rl_agents",
+    "ai4science"
+  ],
+  "depth": "structured",
+  "summary": "提出开源框架Semantic-Agent，让LLM智能体在共享持久工作区内完成本体工程任务（64个工具、6个智能体、CLI、MCP服务器），支持交互/非交互两种模式；在28类任务的自动功能测试中通过132/139，并在OAEI 2026本体匹配赛道中达到或超过最优系统。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.47277.json",
+  "structuredBrief": {
+    "tldr": "提出开源框架Semantic-Agent，让LLM智能体在共享持久工作区内完成本体工程任务（64个工具、6个智能体、CLI、MCP服务器），支持交互/非交互两种模式；在28类任务的自动功能测试中通过132/139，并在OAEI 2026本体匹配赛道中达到或超过最优系统。",
+    "motivation": "LLM已在本体探索、编辑与匹配等本体工程任务上展现能力，但缺少一个让LLM智能体在共享持久工作空间中统一调用工具、执行多步骤本体工程流程的开源框架，也缺少可复现的端到端验证与真实赛道评测。",
+    "method": "构建开源框架：提供64个工具、命令行接口、预定义工作流与6个智能体；共享持久化工作空间；支持对话式交互界面、Model Context Protocol (MCP) 服务器以对接Claude Code等外部智能体工具实现human-in-the-loop；同时提供非交互模式供外部程序编程调用。验证采用覆盖28项本体工程任务的自动化端到端功能测试套件（合成本体与小型通用本体），以及OAEI 2026两个本体匹配赛道（Anatomy、Digital Humanities）。",
+    "result": "功能测试使用轻量现成模型（文中记作Claude Haiku~5.5）通过132/139次运行。Anatomy赛道F1=0.955，优于OAEI 2026最佳系统的0.951；Digital Humanities赛道8个测试用例上，现成模型平均F1=0.81、开放权重模型平均F1=0.80，显著高于OAEI 2026最佳系统的0.61。",
+    "conclusion": "Semantic-Agent证明基于共享持久工作空间与丰富工具集的LLM智能体框架可有效、可编程地支持多类本体工程任务，并在真实匹配赛道中达到SOTA水平，代码已开源。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "LLM已在本体探索、编辑与匹配等本体工程任务上展现能力，但缺少一个让LLM智能体在共享持久工作空间中统一调用工具、执行多步骤本体工程流程的开源框架，也缺少可复现的端到端验证与真实赛道评测。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "构建开源框架：提供64个工具、命令行接口、预定义工作流与6个智能体；共享持久化工作空间；支持对话式交互界面、Model Context Protocol (MCP) 服务器以对接Claude Code等外部智能体工具实现human-in-the-loop；同时提供非交互模式供外部程序编程调用。验证采用覆盖28项本体工程任务的自动化端到端功能测试套件（合成本体与小型通用本体），以及OAEI 2026两个本体匹配赛道（Anatomy、Digital Humanities）。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "功能测试使用轻量现成模型（文中记作Claude Haiku~5.5）通过132/139次运行。Anatomy赛道F1=0.955，优于OAEI 2026最佳系统的0.951；Digital Humanities赛道8个测试用例上，现成模型平均F1=0.81、开放权重模型平均F1=0.80，显著高于OAEI 2026最佳系统的0.61。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "Semantic-Agent证明基于共享持久工作空间与丰富工具集的LLM智能体框架可有效、可编程地支持多类本体工程任务，并在真实匹配赛道中达到SOTA水平，代码已开源。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q1",
+    "q2",
+    "q4",
+    "q5"
+  ]
+}

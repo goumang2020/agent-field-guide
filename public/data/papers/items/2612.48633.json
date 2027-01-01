@@ -1,0 +1,110 @@
+{
+  "id": "2612.48633",
+  "arxivId": "2612.48633",
+  "arxivUrl": "https://arxiv.org/abs/2612.48633",
+  "date": "2026-12-31",
+  "title": "Youtu-VL-GUI: A Compact GUI-Only Agent Toward High-Performance Computer Use",
+  "englishTitle": "Youtu-VL-GUI: A Compact GUI-Only Agent Toward High-Performance Computer Use",
+  "authors": [
+    "Zhixiang Wei",
+    "Yongxiang Hua",
+    "Yunhang Shen",
+    "Zhangquan Chen",
+    "Mingkong Tang",
+    "Haodong Lin",
+    "Zewen Ding",
+    "Zhouyang Jiang",
+    "Kai Wang",
+    "Deqiang Jiang",
+    "Yinsong Liu",
+    "Xin Li",
+    "Haoyu Cao",
+    "Zhengye Zhang",
+    "Shizhuo Hou",
+    "Cankun Guo",
+    "Jinliang Zeng",
+    "Hongze Shen",
+    "Xinghua Jiang",
+    "Shuangyin Liu",
+    "Kun Yin",
+    "Ke Li",
+    "Di Yin",
+    "Qianyu Li",
+    "Zhongpeng Cai",
+    "Bing Liu",
+    "Yunfei Wu",
+    "Xiaotian Li",
+    "Yanqiu Qu",
+    "Peng Li",
+    "Yi Zhang",
+    "Zhaoxu Zhong",
+    "Shunxing Zhong",
+    "Kaijing Chen",
+    "Huijun Cheng"
+  ],
+  "chapterId": "business",
+  "topic": "每日精选 Agent",
+  "tags": [
+    "Agent 前沿研究",
+    "HF Daily",
+    "每日精选 Agent"
+  ],
+  "depth": "structured",
+  "summary": "提出开源、精简的纯GUI计算机操作智能体Youtu-VL-GUI，仅凭截图+鼠标键盘跨macOS/Windows/Ubuntu操作；通过可程序验证任务、精选轮次SFT、真实桌面RL与前缀树轮次级信用分配，在仅激活少量参数下取得与大规模开源模型相当或领先的GUI-only成绩。",
+  "heatScore": 78.1,
+  "githubStars": 180,
+  "hfUpvotes": 46,
+  "codeRepos": [
+    "https://github.com/TencentCloudADP/youtu-vl"
+  ],
+  "projectPages": [
+    "https://tencentcloudadp.github.io/youtu-vl/"
+  ],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    },
+    {
+      "sourceId": "ai-paper-daily",
+      "sourceName": "AI Paper Daily",
+      "repo": "alloevil/AI-Paper-Daily",
+      "siteUrl": "https://alloevil.github.io/AI-Paper-Daily/2026-12-31.html",
+      "kind": "daily-pick"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.48633.json",
+  "structuredBrief": {
+    "tldr": "提出开源、精简的纯GUI计算机操作智能体Youtu-VL-GUI，仅凭截图+鼠标键盘跨macOS/Windows/Ubuntu操作；通过可程序验证任务、精选轮次SFT、真实桌面RL与前缀树轮次级信用分配，在仅激活少量参数下取得与大规模开源模型相当或领先的GUI-only成绩。",
+    "motivation": "现有计算机使用智能体分两条路线：CLI路线通过shell/脚本/命令行工具操作，GUI路线仅依赖屏幕感知与鼠标键盘。作者选择GUI路线，因为其不超出人机界面本身所能提供的能力，且智能体处于用户可见、可打断、可纠正的共享屏幕之上。但开源模型在纯GUI控制下仍落后于闭源系统，其最好成绩往往依赖shell或应用API，因此\"仅靠屏幕能达到何种水平\"仍是开放问题。",
+    "method": "(1) 构建结果可由程序自动校验的任务；(2) 对验证通过的演示中的选定轮次做监督微调（SFT），并按短上下文到长上下文渐进训练；(3) 在真实桌面环境中用强化学习训练，使用前缀树（prefix tree）实现轮次级别的信用分配；(4) 统一交互循环的harness，使数据采集、训练与评测共享同一套交互流程。",
+    "result": "在三个桌面平台的纯GUI评测中均具竞争力，且激活参数量仅为最强开源智能体的一小部分：macOS上MacAgentBench 75.0%、MacArena 89.6%，为对比开源模型中最优；Ubuntu上OSWorld2.1长时程工作流56.1%，为该对比中最高GUI-only成绩；Windows上Windows Agent Arena 67.5%，与参数量高一个数量级的开源模型相比仍具竞争力。",
+    "conclusion": "精简模型在纯GUI（截图+鼠标键盘）条件下即可达到与大规模开源系统相当甚至更优的计算机使用性能，说明\"仅靠屏幕\"路线可行；统一harness与\"可验证任务+精选轮次SFT+真实环境RL+前缀树信用分配\"的训练范式具有可复用性。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "论文摘要与推荐线索",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "We present Youtu-VL-GUI, an open GUI-only computer-use agent that uses a compact model and controls macOS, Windows, and Ubuntu through screenshots, a mouse, and a keyboard alone. Large language models..."
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q9",
+    "q10",
+    "q11",
+    "q12"
+  ]
+}

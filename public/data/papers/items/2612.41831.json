@@ -1,0 +1,105 @@
+{
+  "id": "2612.41831",
+  "arxivId": "2612.41831",
+  "arxivUrl": "https://arxiv.org/abs/2612.41831",
+  "date": "2026-12-29",
+  "title": "Kanon: Infrastructure-Level Recursive Self-Improvement for LLM Accelerator Kernels",
+  "englishTitle": "Kanon: Infrastructure-Level Recursive Self-Improvement for LLM Accelerator Kernels",
+  "authors": [
+    "InfynAI Kanon Team"
+  ],
+  "chapterId": "scale",
+  "topic": "Agent 前沿研究",
+  "tags": [
+    "Agent 前沿研究",
+    "ml_systems",
+    "foundation_llm"
+  ],
+  "depth": "structured",
+  "summary": "Kanon 是面向昇腾 NPU 的递归自改进算子（kernel）优化系统：以计算-DMA 交错 profiling、AI Core 流水线计数器与主机筛选的树搜索合成/调优原生 Ascend C 调度，并将验证过的优化策略带硬件约束蒸馏为跨算子、跨生成器、跨芯片共享的知识库；同时发布 48 算子、694 用例的 KanonBench 基准与 136 个已验证内核。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.41831.json",
+  "structuredBrief": {
+    "tldr": "Kanon 是面向昇腾 NPU 的递归自改进算子（kernel）优化系统：以计算-DMA 交错 profiling、AI Core 流水线计数器与主机筛选的树搜索合成/调优原生 Ascend C 调度，并将验证过的优化策略带硬件约束蒸馏为跨算子、跨生成器、跨芯片共享的知识库；同时发布 48 算子、694 用例的 KanonBench 基准与 136 个已验证内核。",
+    "motivation": "厂商内核库难以跟上 LLM 架构演进。在 8 个开放权重 LLM/VLM、两代昇腾 NPU 上，51%–61% 的设备计算时间落在线性投影与标准注意力之外，主要是不规则 MoE gather、批量小矩阵三角求解、短因果卷积等。张量编译器与 tile DSL 擅长规则稠密代数，但在动态索引、串行求解器和演进中的 NPU 后端上表现不足；LLM agent 仅靠数小时单芯片黑盒延迟试错，且经验无法跨 NPU 代际迁移。",
+    "method": "(1) 交错式 compute-and-DMA profiling 与 AI Core 流水线计数器驱动的性能归因；(2) 主机端筛选（host-screened）的树搜索，用于合成与调优原生 Ascend C 调度；(3) 将验证通过的策略连同硬件保护条件（hardware guards）蒸馏进知识库，在算子、生成器与芯片之间复用，构成\"递归自改进\"闭环；(4) 构建 KanonBench：来自 17.5B 次生产调用、覆盖两代昇腾的 48 算子 / 694 用例基准，附 136 个经验证的 Ascend C 内核。",
+    "result": "在全部 136 个任务上均超越 stock CANN，在 Ascend 910B2C、910C、950PR 上的负载加权调和加速比分别为 2.35x、2.39x、1.56x。集成进 PyTorch 后端到端推理加速 1.31x–4.26x（14 组配置几何均值 2.22x），首 token 时延最高降低 22.1x，MoE 解码每输出 token 时延最高降低 4.13x。",
+    "conclusion": "面向昇腾 NPU 的 LLM 加速器内核优化应超越规则稠密算子，转向以硬件流水线剖析驱动、由搜索合成原生 Ascend C 调度并沉淀可迁移知识的基础设施级闭环。Kanon 在全部任务上稳定超越厂商库，并在端到端推理、TTFT 与 MoE decode 上获得显著收益；KanonBench 与 136 个已验证内核也为跨代际评估与复用提供基础设施。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "厂商内核库难以跟上 LLM 架构演进。在 8 个开放权重 LLM/VLM、两代昇腾 NPU 上，51%–61% 的设备计算时间落在线性投影与标准注意力之外，主要是不规则 MoE gather、批量小矩阵三角求解、短因果卷积等。张量编译器与 tile DSL 擅长规则稠密代数，但在动态索引、串行求解器和演进中的 NPU 后端上表现不足；LLM agent 仅靠数小时单芯片黑盒延迟试错，且经验无法跨 NPU 代际迁移。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "(1) 交错式 compute-and-DMA profiling 与 AI Core 流水线计数器驱动的性能归因；(2) 主机端筛选（host-screened）的树搜索，用于合成与调优原生 Ascend C 调度；(3) 将验证通过的策略连同硬件保护条件（hardware guards）蒸馏进知识库，在算子、生成器与芯片之间复用，构成\"递归自改进\"闭环；(4) 构建 KanonBench：来自 17.5B 次生产调用、覆盖两代昇腾的 48 算子 / 694 用例基准，附 136 个经验证的 Ascend C 内核。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "在全部 136 个任务上均超越 stock CANN，在 Ascend 910B2C、910C、950PR 上的负载加权调和加速比分别为 2.35x、2.39x、1.56x。集成进 PyTorch 后端到端推理加速 1.31x–4.26x（14 组配置几何均值 2.22x），首 token 时延最高降低 22.1x，MoE 解码每输出 token 时延最高降低 4.13x。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "面向昇腾 NPU 的 LLM 加速器内核优化应超越规则稠密算子，转向以硬件流水线剖析驱动、由搜索合成原生 Ascend C 调度并沉淀可迁移知识的基础设施级闭环。Kanon 在全部任务上稳定超越厂商库，并在端到端推理、TTFT 与 MoE decode 上获得显著收益；KanonBench 与 136 个已验证内核也为跨代际评估与复用提供基础设施。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q20",
+    "q21"
+  ]
+}

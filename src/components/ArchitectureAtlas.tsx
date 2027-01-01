@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, FlaskConical } from 'lucide-react';
-import { CHAPTERS, LAB_BY_ID, QUESTION_BY_ID } from '../data';
+import { useCatalog } from '../context/CatalogContext';
+import { CHAPTERS, LAB_BY_ID } from '../data';
 import { routeToHash } from '../hooks/useHashRoute';
 import type { MasteryStatus, RouteView } from '../types/guide';
 
@@ -10,16 +11,19 @@ interface ArchitectureAtlasProps {
 }
 
 export function ArchitectureAtlas({ mastery, onNavigate }: ArchitectureAtlasProps) {
+  const { getChapterQuestionIds, questionById } = useCatalog();
   const [selectedId, setSelectedId] = useState<string>(CHAPTERS[0].id);
   const active = CHAPTERS.find((c) => c.id === selectedId) ?? CHAPTERS[0];
   const lab = LAB_BY_ID[active.primaryLabId];
+  const activeIds = getChapterQuestionIds(active.id);
 
   return (
     <section className="atlas-shell" aria-label="Agent 工程七层全景架构图">
       <div className="atlas-grid">
         <div className="atlas-layers" role="tablist" aria-label="选择系统层级">
           {CHAPTERS.map((chapter) => {
-            const done = chapter.ids.filter((id) => mastery[id] === 'mastered').length;
+            const ids = getChapterQuestionIds(chapter.id);
+            const done = ids.filter((id) => mastery[id] === 'mastered').length;
             const isSelected = chapter.id === active.id;
             return (
               <button
@@ -33,7 +37,7 @@ export function ArchitectureAtlas({ mastery, onNavigate }: ArchitectureAtlasProp
                 <span className="atlas-layer-tag">{chapter.layerTag}</span>
                 <span className="atlas-layer-name">{chapter.name}</span>
                 <span className="atlas-layer-count tabular">
-                  {done}/{chapter.ids.length}
+                  {done}/{ids.length}
                 </span>
               </button>
             );
@@ -49,8 +53,9 @@ export function ArchitectureAtlas({ mastery, onNavigate }: ArchitectureAtlasProp
               {active.layerConstraint}
             </div>
             <div className="atlas-q-list">
-              {active.ids.map((qId) => {
-                const q = QUESTION_BY_ID[qId];
+              {activeIds.map((qId) => {
+                const q = questionById[qId];
+                if (!q) return null;
                 const status = mastery[qId] ?? 'unseen';
                 return (
                   <a
@@ -63,7 +68,11 @@ export function ArchitectureAtlas({ mastery, onNavigate }: ArchitectureAtlasProp
                     }}
                   >
                     <span>
-                      <span className="atlas-q-num tabular">{q.number}</span>
+                      <span
+                        className={`atlas-q-num tabular ${q.roundGroup === 'paper' ? 'paper-num' : ''}`}
+                      >
+                        {q.number}
+                      </span>
                       {q.title}
                     </span>
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>

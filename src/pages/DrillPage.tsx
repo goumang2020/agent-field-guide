@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Eye, Shuffle, Timer } from 'lucide-react';
 import { MetricsBuilderWidget } from '../components/MetricsBuilderWidget';
-import { QUESTIONS } from '../data';
+import { useCatalog } from '../context/CatalogContext';
 import { routeToHash } from '../hooks/useHashRoute';
 import type { MasteryStatus, RouteView } from '../types/guide';
 
-type ScopeFilter = 'all' | 'round1' | 'round2' | 'pending';
+type ScopeFilter = 'all' | 'round1' | 'round2' | 'paper' | 'pending';
 type TimerOption = 0 | 120 | 300;
 
 interface DrillPageProps {
@@ -15,6 +15,7 @@ interface DrillPageProps {
 }
 
 export function DrillPage({ mastery, onSetMastery, onNavigate }: DrillPageProps) {
+  const { allQuestions } = useCatalog();
   const [scope, setScope] = useState<ScopeFilter>('all');
   const [timerSec, setTimerSec] = useState<TimerOption>(120);
   const [remaining, setRemaining] = useState<number>(120);
@@ -23,13 +24,14 @@ export function DrillPage({ mastery, onSetMastery, onNavigate }: DrillPageProps)
   const [draft, setDraft] = useState('');
 
   const pool = useMemo(() => {
-    return QUESTIONS.filter((q) => {
+    return allQuestions.filter((q) => {
       if (scope === 'round1') return q.roundGroup === 'round1';
       if (scope === 'round2') return q.roundGroup === 'round2';
+      if (scope === 'paper') return q.roundGroup === 'paper';
       if (scope === 'pending') return mastery[q.id] !== 'mastered';
       return true;
     });
-  }, [scope, mastery]);
+  }, [allQuestions, scope, mastery]);
 
   const current = pool.length > 0 ? pool[cursor % pool.length] : null;
 
@@ -79,6 +81,7 @@ export function DrillPage({ mastery, onSetMastery, onNavigate }: DrillPageProps)
               { v: 'all', label: '全部' },
               { v: 'round1', label: '一面' },
               { v: 'round2', label: '二面' },
+              { v: 'paper', label: '论文新题' },
               { v: 'pending', label: '未掌握' },
             ] as const
           ).map((item) => (

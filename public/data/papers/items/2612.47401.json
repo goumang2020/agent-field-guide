@@ -1,0 +1,110 @@
+{
+  "id": "2612.47401",
+  "arxivId": "2612.47401",
+  "arxivUrl": "https://arxiv.org/abs/2612.47401",
+  "date": "2026-12-31",
+  "title": "A Systematic Study of Long-Context Streaming Audiovisual Memory Representations for Embodied Agents",
+  "englishTitle": "A Systematic Study of Long-Context Streaming Audiovisual Memory Representations for Embodied Agents",
+  "authors": [
+    "Haochen Zhang",
+    "Sachit Mahajan",
+    "Omid Alizadeh",
+    "Richard Kim",
+    "Yonatan Bisk",
+    "Luca Carlone"
+  ],
+  "chapterId": "scale",
+  "topic": "Agent 评估与基准",
+  "tags": [
+    "Agent 评估与基准",
+    "embodied_world",
+    "eval_benchmarks"
+  ],
+  "depth": "structured",
+  "summary": "本文提出一个针对具身智能体长时程流式视听记忆表征的系统评测协议，将现有方法归为隐式、原始、结构化与混合四类，用准确率、保持、强化、可塑性等保真度指标及存储/读写延迟等效率指标进行统一比较，揭示保真度与效率之间的权衡，并针对最优方法设计出改进保持能力且保持高效的扩展。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.47401.json",
+  "structuredBrief": {
+    "tldr": "本文提出一个针对具身智能体长时程流式视听记忆表征的系统评测协议，将现有方法归为隐式、原始、结构化与混合四类，用准确率、保持、强化、可塑性等保真度指标及存储/读写延迟等效率指标进行统一比较，揭示保真度与效率之间的权衡，并针对最优方法设计出改进保持能力且保持高效的扩展。",
+    "motivation": "长期运行的具身智能体需要可实时更新、可查询推理的持久记忆，但受限于有限存储、不断增长的多模态上下文与延迟约束，难以规模化部署。现有记忆表征方法虽多，但评测往往只关注一两个指标且多在全上下文非流式设定下进行，缺乏可比性。",
+    "method": "建立系统性评测协议：定义一组必需的KPI并设计对应探针。将流式视听记忆方法划分为隐式（implicit）、原始（raw）、结构化（structured）、混合（hybrid）四类范式，每类选取代表性SOTA方法；从准确率、保持（retention）、强化（reinforcement）、可塑性（plasticity）衡量记忆保真度，从存储、读延迟、写延迟衡量效率；据此定位最优整体方法并分析其记忆保持瓶颈，提出保持扩展模块。",
+    "result": "不同记忆表征在保真度与效率之间存在明显权衡；评测识别出现有技术水平的空白与不足；所设计的扩展在维持高效运行的同时提升了记忆保持能力。",
+    "conclusion": "为具身智能体构建流式视听记忆需要统一、多维的评测协议；所提协议与分类法可作为该领域的对比基准，并推动在保真度—效率权衡下的记忆表征改进。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "长期运行的具身智能体需要可实时更新、可查询推理的持久记忆，但受限于有限存储、不断增长的多模态上下文与延迟约束，难以规模化部署。现有记忆表征方法虽多，但评测往往只关注一两个指标且多在全上下文非流式设定下进行，缺乏可比性。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "建立系统性评测协议：定义一组必需的KPI并设计对应探针。将流式视听记忆方法划分为隐式（implicit）、原始（raw）、结构化（structured）、混合（hybrid）四类范式，每类选取代表性SOTA方法；从准确率、保持（retention）、强化（reinforcement）、可塑性（plasticity）衡量记忆保真度，从存储、读延迟、写延迟衡量效率；据此定位最优整体方法并分析其记忆保持瓶颈，提出保持扩展模块。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "不同记忆表征在保真度与效率之间存在明显权衡；评测识别出现有技术水平的空白与不足；所设计的扩展在维持高效运行的同时提升了记忆保持能力。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "为具身智能体构建流式视听记忆需要统一、多维的评测协议；所提协议与分类法可作为该领域的对比基准，并推动在保真度—效率权衡下的记忆表征改进。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q20",
+    "q21"
+  ]
+}

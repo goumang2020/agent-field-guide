@@ -7,6 +7,30 @@ function parseHash(hash: string): RouteView {
   if (!cleaned || cleaned === 'overview') {
     return { page: 'overview' };
   }
+  if (cleaned === 'daily') {
+    return { page: 'daily' };
+  }
+  if (cleaned.startsWith('daily/')) {
+    const date = cleaned.slice('daily/'.length).trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      return { page: 'daily', date };
+    }
+    return { page: 'daily' };
+  }
+  if (cleaned === 'papers') {
+    return { page: 'papers' };
+  }
+  if (cleaned.startsWith('papers/')) {
+    const rawId = cleaned.slice('papers/'.length).trim();
+    if (rawId) {
+      try {
+        return { page: 'papers', paperId: decodeURIComponent(rawId) };
+      } catch {
+        return { page: 'papers', paperId: rawId };
+      }
+    }
+    return { page: 'papers' };
+  }
   if (cleaned === 'sources') {
     return { page: 'sources' };
   }
@@ -25,11 +49,11 @@ function parseHash(hash: string): RouteView {
   }
   if (cleaned.startsWith('q/')) {
     const qId = cleaned.slice(2);
-    if (qId in QUESTION_BY_ID) {
+    if (qId in QUESTION_BY_ID || /^pq\d+$/i.test(qId)) {
       return { page: 'question', questionId: qId };
     }
   }
-  if (cleaned in QUESTION_BY_ID) {
+  if (cleaned in QUESTION_BY_ID || /^pq\d+$/i.test(cleaned)) {
     return { page: 'question', questionId: cleaned };
   }
   return { page: 'overview' };
@@ -39,6 +63,10 @@ export function routeToHash(route: RouteView): string {
   switch (route.page) {
     case 'overview':
       return '#/overview';
+    case 'daily':
+      return route.date ? `#/daily/${route.date}` : '#/daily';
+    case 'papers':
+      return route.paperId ? `#/papers/${encodeURIComponent(route.paperId)}` : '#/papers';
     case 'question':
       return `#/q/${route.questionId}`;
     case 'labs':
@@ -64,11 +92,10 @@ export function useHashRoute() {
 
   const navigate = useCallback((next: RouteView) => {
     const targetHash = routeToHash(next);
+    setRoute(next);
+    window.scrollTo({ top: 0, behavior: 'instant' });
     if (window.location.hash !== targetHash) {
       window.location.hash = targetHash;
-    } else {
-      setRoute(next);
-      window.scrollTo({ top: 0, behavior: 'instant' });
     }
   }, []);
 

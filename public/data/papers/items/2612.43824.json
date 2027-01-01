@@ -1,0 +1,126 @@
+{
+  "id": "2612.43824",
+  "arxivId": "2612.43824",
+  "arxivUrl": "https://arxiv.org/abs/2612.43824",
+  "date": "2026-12-29",
+  "title": "BlenderWorks: Can Multimodal Agents Do Real Work in Blender?",
+  "englishTitle": "BlenderWorks: Can Multimodal Agents Do Real Work in Blender?",
+  "authors": [
+    "Tianfei Ren",
+    "Minhao Jing",
+    "Haodong Li",
+    "Yiran Zhu",
+    "Zhen Fang",
+    "Bo Zhao",
+    "Xiuyang Wu",
+    "Chenxi Sun",
+    "Hai Huang",
+    "Yan Feng",
+    "Hengyi Wang",
+    "Xinge Peng",
+    "Yongxuan Lv",
+    "Ruibing Wang",
+    "Yuzhu Wang",
+    "Yao Zhang",
+    "Lin Chen",
+    "Zehui Chen",
+    "Jie Huang",
+    "Feng Zhao"
+  ],
+  "chapterId": "architecture",
+  "topic": "Agent 评估与基准",
+  "tags": [
+    "Agent 评估与基准",
+    "multimodal_vlm",
+    "eval_benchmarks"
+  ],
+  "depth": "structured",
+  "summary": "本文提出 BlenderWorks 基准，用 67 个源自工程图纸、技术手册与专利的真实 Blender 任务（Build/Animate/Revise 三类工作流）评测多模态编码智能体的端到端 3D 生产能力，并提出 Bind-then-Probe 两阶段验证协议（Bind 将自定义命名对象与层级映射到语义部件，Probe 执行 505 条可执行检查，覆盖几何、运动学、基线保持与正交形体）。8 个前沿模型中 GPT-6.2 Sol 最优（81.4%），但最强模型完全解出任务不足一半（49.3%），暴露跨视角 3D 一致性、刚体运动与非破坏性编辑上的短板。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.43824.json",
+  "structuredBrief": {
+    "tldr": "本文提出 BlenderWorks 基准，用 67 个源自工程图纸、技术手册与专利的真实 Blender 任务（Build/Animate/Revise 三类工作流）评测多模态编码智能体的端到端 3D 生产能力，并提出 Bind-then-Probe 两阶段验证协议（Bind 将自定义命名对象与层级映射到语义部件，Probe 执行 505 条可执行检查，覆盖几何、运动学、基线保持与正交形体）。8 个前沿模型中 GPT-6.2 Sol 最优（81.4%），但最强模型完全解出任务不足一半（49.3%），暴露跨视角 3D 一致性、刚体运动与非破坏性编辑上的短板。",
+    "motivation": "现有智能体已能生成看似合理的 3D 资产与场景，但“看起来对”不等于“能用”：有利的相机视角会掩盖几何错误、非刚体运动或对完好部件的误改。领域缺少一个以真实工程实践为基准、能对开放式 3D 场景做精确验证的评测标准。",
+    "method": "构建 BlenderWorks 基准，含 67 个任务，源自实测图纸、技术手册与专利，覆盖 Build（从零建模）、Animate（程序化与驱动动画）、Revise（场景诊断与修复）三类工作流。验证方面提出两阶段 Bind-then-Probe 协议：Bind 阶段把自定义命名的对象与层级结构对齐到语义部件，Probe 阶段执行 505 项可执行检查，涵盖 3D 几何、运动学、基线保持与正交视图形态。",
+    "result": "在 8 个前沿模型上评测：GPT-6.2 Sol 以 81.4% 领先，GPT-6.1 Sol 79.6%，Kimi K3.1 Pro 71.5%；但即便最强模型完整解出任务的比例也不足一半（49.3%），主要困难集中在跨视角 3D 一致性、刚体运动与非破坏性编辑。",
+    "conclusion": "通过将“视觉上合理”与“可交付的可用成果”分离，BlenderWorks 为可靠 3D 工程智能体提供了诊断性测试平台，明确了当前多模态智能体在真实生产工作流中的能力边界。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "现有智能体已能生成看似合理的 3D 资产与场景，但“看起来对”不等于“能用”：有利的相机视角会掩盖几何错误、非刚体运动或对完好部件的误改。领域缺少一个以真实工程实践为基准、能对开放式 3D 场景做精确验证的评测标准。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "构建 BlenderWorks 基准，含 67 个任务，源自实测图纸、技术手册与专利，覆盖 Build（从零建模）、Animate（程序化与驱动动画）、Revise（场景诊断与修复）三类工作流。验证方面提出两阶段 Bind-then-Probe 协议：Bind 阶段把自定义命名的对象与层级结构对齐到语义部件，Probe 阶段执行 505 项可执行检查，涵盖 3D 几何、运动学、基线保持与正交视图形态。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "在 8 个前沿模型上评测：GPT-6.2 Sol 以 81.4% 领先，GPT-6.1 Sol 79.6%，Kimi K3.1 Pro 71.5%；但即便最强模型完整解出任务的比例也不足一半（49.3%），主要困难集中在跨视角 3D 一致性、刚体运动与非破坏性编辑。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "通过将“视觉上合理”与“可交付的可用成果”分离，BlenderWorks 为可靠 3D 工程智能体提供了诊断性测试平台，明确了当前多模态智能体在真实生产工作流中的能力边界。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q3",
+    "q6",
+    "q7",
+    "q8"
+  ]
+}

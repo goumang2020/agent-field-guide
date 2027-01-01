@@ -1,0 +1,187 @@
+{
+  "id": "2612.47286",
+  "arxivId": "2612.47286",
+  "arxivUrl": "https://arxiv.org/abs/2612.47286",
+  "date": "2026-12-31",
+  "title": "GameCUA: Evaluating Computer-Use Agents in Live Game Runtimes",
+  "englishTitle": "GameCUA: Evaluating Computer-Use Agents in Live Game Runtimes",
+  "authors": [
+    "Hui Shen",
+    "Sihan Xu",
+    "Zhuhan Bao",
+    "Yunge Wen",
+    "Wenhao Chai",
+    "Zhuoran Yin",
+    "Chenyang Zhao",
+    "Wenjie Qu",
+    "Xianbang Wang",
+    "Yunta Hsieh",
+    "Guobin Zhang",
+    "Xingzhi Li",
+    "Changyi Yang",
+    "Rui Hu",
+    "Shatong Zhu",
+    "Jianing Ma",
+    "Zhihan Liu",
+    "Jiawen Bao",
+    "Danni Luo",
+    "Xuesong Ye",
+    "Mengyao Wen",
+    "Xin Xu",
+    "Qifeng Chen",
+    "Jingxuan Zhang",
+    "Tongfei Wang",
+    "Mengjiao Liu",
+    "Yichi Chen",
+    "Xunuo Xie",
+    "Shenyi Wang",
+    "Xinyu Wang",
+    "Xin Jin",
+    "Yu Zheng",
+    "Ruoyu He",
+    "Zaifu Zhan",
+    "Chenwei Wu",
+    "Minkyoung Cho",
+    "Hei Ting",
+    "Chan",
+    "Zesen Zhao",
+    "Zhengshen He",
+    "Boyuan Zheng",
+    "Muhammad Khaquan",
+    "Omer Tafveez",
+    "Zihan Huang",
+    "Zongnan Bao",
+    "Mingyu Jin",
+    "Wenze Cui",
+    "Yifeng Liu",
+    "Yuqing Jian",
+    "Yangmin Li",
+    "Ping Zhang",
+    "Xutao Ma",
+    "Kejing Xia",
+    "Qiuyi Ding",
+    "Jirong Yang",
+    "Runduo Ma",
+    "Jisen Li",
+    "Simo Zhang",
+    "Ziyu Liu",
+    "Zhen Zhang",
+    "Qiao Xiao",
+    "Zhongwei Wan",
+    "Xin Wang",
+    "Jing Xiong",
+    "Minchen Luo",
+    "Ruoke Zhang",
+    "Hengyuan Zhang",
+    "Xiaoyin Qu",
+    "Yuanshuo Lu",
+    "Xing Wei",
+    "Yuwei Fang",
+    "Chaofan Tao",
+    "Yuxuan Zhang",
+    "Rui Sun",
+    "Yinhong Liu",
+    "Zhongzhu Zhou",
+    "Xi Ye",
+    "Haizhong Zheng",
+    "Qibing Ren",
+    "Mi Zhang",
+    "Ngai Wong",
+    "Julian McAuley",
+    "Zhaoran Wang"
+  ],
+  "chapterId": "scale",
+  "topic": "Agent 强化与决策",
+  "tags": [
+    "Agent 强化与决策",
+    "rl_agents",
+    "eval_benchmarks"
+  ],
+  "depth": "structured",
+  "summary": "GameCUA 是一个持续更新的实时基准，覆盖 15 款商业游戏，用纯截图观测与键鼠输入评测计算机使用智能体；任务从固定存档开始，按里程碑评分标准（由游戏自身存档、统计数据与进度记录验证）在单次 3 小时内计分；实时游戏分 live（思考时游戏继续运行）与 frozen（暂停）两种模式。六个前沿智能体中表现最好的 GPT-6-Astra 在实时游戏上平均 20.9（live）/28.2（frozen）分，回合制游戏 42.0 分，三分之一试验得零分；失败主因为规划（33.0%）与视觉感知（20.4%），live 设置下实时延迟导致 26.5% 失败。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.47286.json",
+  "structuredBrief": {
+    "tldr": "GameCUA 是一个持续更新的实时基准，覆盖 15 款商业游戏，用纯截图观测与键鼠输入评测计算机使用智能体；任务从固定存档开始，按里程碑评分标准（由游戏自身存档、统计数据与进度记录验证）在单次 3 小时内计分；实时游戏分 live（思考时游戏继续运行）与 frozen（暂停）两种模式。六个前沿智能体中表现最好的 GPT-6-Astra 在实时游戏上平均 20.9（live）/28.2（frozen）分，回合制游戏 42.0 分，三分之一试验得零分；失败主因为规划（33.0%）与视觉感知（20.4%），live 设置下实时延迟导致 26.5% 失败。",
+    "motivation": "现有 CUA 评测多基于静态、等待智能体动作的界面，而商业游戏不会暂停：世界在智能体思考期间持续演化，要求在同一持久世界中同时完成感知、长程规划与低层连续控制。因此需要能刻画\"智能体实际推进到何种程度\"的实时动态基准。",
+    "method": "构建 GameCUA：包含 15 款商业游戏的持续更新基准；智能体仅通过屏幕截图观测、以普通键盘/鼠标输入行动；每个任务从固定存档起步，随新游戏发售持续扩充；评分采用里程碑 rubric，并借助游戏自身的存档、统计与进度记录自动核验；规定单次尝试限时 3 小时；实时类游戏设置 live 与 frozen 两种运行模式以解耦\"实时延迟\"因素；在六个前沿智能体上开展系统评测并做失败原因归因分析。",
+    "result": "持续的游戏进度远未解决。最强模型 GPT-6-Astra 在实时游戏中平均得分 20.9（live）与 28.2（frozen），在回合制游戏上为 42.0；全部试验中约三分之一未获得任何可验证分数。暂停在部分游戏中带来增益、在另一些游戏中反而降低表现。失败归因中规划错误占 33.0%、视觉感知错误占 20.4%，live 试验中实时延迟造成 26.5% 的失败。",
+    "conclusion": "GameCUA 揭示了 CUA 在非等待式、实时演化的真实环境中的显著能力缺口，并区分了感知、规划与实时响应延迟三类瓶颈；作为持续更新的活基准，可随新发布的商业游戏扩展，为评估长程、闭环、低层控制的通用计算机使用智能体提供公开可比的评测载体。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "现有 CUA 评测多基于静态、等待智能体动作的界面，而商业游戏不会暂停：世界在智能体思考期间持续演化，要求在同一持久世界中同时完成感知、长程规划与低层连续控制。因此需要能刻画\"智能体实际推进到何种程度\"的实时动态基准。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "构建 GameCUA：包含 15 款商业游戏的持续更新基准；智能体仅通过屏幕截图观测、以普通键盘/鼠标输入行动；每个任务从固定存档起步，随新游戏发售持续扩充；评分采用里程碑 rubric，并借助游戏自身的存档、统计与进度记录自动核验；规定单次尝试限时 3 小时；实时类游戏设置 live 与 frozen 两种运行模式以解耦\"实时延迟\"因素；在六个前沿智能体上开展系统评测并做失败原因归因分析。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "持续的游戏进度远未解决。最强模型 GPT-6-Astra 在实时游戏中平均得分 20.9（live）与 28.2（frozen），在回合制游戏上为 42.0；全部试验中约三分之一未获得任何可验证分数。暂停在部分游戏中带来增益、在另一些游戏中反而降低表现。失败归因中规划错误占 33.0%、视觉感知错误占 20.4%，live 试验中实时延迟造成 26.5% 的失败。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "GameCUA 揭示了 CUA 在非等待式、实时演化的真实环境中的显著能力缺口，并区分了感知、规划与实时响应延迟三类瓶颈；作为持续更新的活基准，可随新发布的商业游戏扩展，为评估长程、闭环、低层控制的通用计算机使用智能体提供公开可比的评测载体。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q20",
+    "q21"
+  ]
+}

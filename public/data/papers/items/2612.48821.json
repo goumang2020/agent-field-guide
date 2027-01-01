@@ -1,0 +1,85 @@
+{
+  "id": "2612.48821",
+  "arxivId": "2612.48821",
+  "arxivUrl": "https://arxiv.org/abs/2612.48821",
+  "date": "2026-12-31",
+  "title": "SkyCUA: Towards Real-Time Computer-Use Agents",
+  "englishTitle": "SkyCUA: Towards Real-Time Computer-Use Agents",
+  "authors": [
+    "Yuhan Guo",
+    "Pengfei Wang",
+    "Qiankun Shi",
+    "Feng Ji",
+    "Wang Qi",
+    "Yidong He",
+    "Sicong Xie",
+    "Guannan Zhang",
+    "Xin Jin",
+    "Wenjun Zeng"
+  ],
+  "chapterId": "collaboration",
+  "topic": "每日精选 Agent",
+  "tags": [
+    "Agent 前沿研究",
+    "HF Daily",
+    "每日精选 Agent"
+  ],
+  "depth": "structured",
+  "summary": "SkyCUA 提出一种双速（快/慢）计算机使用智能体框架：在同一冻结 VLM 主干上，通过可学习的\"thinking slots\"与结构化预测头实现单次前向直接预测点击动作，并将慢速教师模型动作前的隐状态蒸馏进快速动作槽，再用快慢协作机制把困难步骤路由给冻结模型生成短计划。在桌面、网页与移动网页多步任务及实时游戏中显著降低推理时延，多数基准优于原生显式推理。",
+  "heatScore": 90.6,
+  "githubStars": 414,
+  "hfUpvotes": 50,
+  "codeRepos": [
+    "https://github.com/Accio-org/SkyCUA"
+  ],
+  "projectPages": [
+    "https://accio-org.github.io/SkyCUA"
+  ],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    },
+    {
+      "sourceId": "ai-paper-daily",
+      "sourceName": "AI Paper Daily",
+      "repo": "alloevil/AI-Paper-Daily",
+      "siteUrl": "https://alloevil.github.io/AI-Paper-Daily/2026-12-31.html",
+      "kind": "daily-pick"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.48821.json",
+  "structuredBrief": {
+    "tldr": "SkyCUA 提出一种双速（快/慢）计算机使用智能体框架：在同一冻结 VLM 主干上，通过可学习的\"thinking slots\"与结构化预测头实现单次前向直接预测点击动作，并将慢速教师模型动作前的隐状态蒸馏进快速动作槽，再用快慢协作机制把困难步骤路由给冻结模型生成短计划。在桌面、网页与移动网页多步任务及实时游戏中显著降低推理时延，多数基准优于原生显式推理。",
+    "motivation": "现有 GUI/computer-use 智能体依赖 VLM 在每次点击前先生成冗长推理链（reasoning trace），造成逐动作串行延迟，难以满足实时交互（如实时游戏与响应式界面操作）需求；因此需要在基本不牺牲多步任务性能的前提下消除显式推理的时延开销。",
+    "method": "三部分：(1) 在冻结 VLM 主干上引入可学习的 thinking slots 与结构化输出头（动作/槽位解析），使快速策略单次前向即可预测点击；(2) 将慢速教师模型在动作生成前的隐状态蒸馏到快速动作槽，使学生无需生成 rationale 即可获得等效的推理上下文；(3) 快慢协作/路由机制，把困难步骤交给冻结的慢速模型既执行动作又留下一段简短计划，供后续步骤快速复用。",
+    "result": "在响应式任务与实时游戏场景中明显缩短响应时间；在桌面、Web 与移动端 Web 多步基准上一致降低推理时延，并在多数多步基准上超过原生显式推理（native reasoning）的表现。",
+    "conclusion": "将显式推理\"压缩进隐状态\"并结合按需调用慢速模型的路由，可在共享冻结主干下实现近实时 GUI 操作智能体，兼顾时延与任务成功率，是一种无需重训练底座的即插式加速范式。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "论文摘要与推荐线索",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "Computer-use agents rely on vision-language models to map screenshots to actions. Generating a reasoning trace before every click delays execution. We introduce SkyCUA, a dual-speed framework that lea..."
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q14",
+    "q15",
+    "q16",
+    "q17"
+  ]
+}

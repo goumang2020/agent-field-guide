@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Search, X } from 'lucide-react';
-import { LABS, QUESTIONS, SOURCE_LIST } from '../data';
+import { useCatalog } from '../context/CatalogContext';
+import { CHAPTER_BY_ID, LABS, SOURCE_LIST } from '../data';
 import type { ContentBlock, RouteView } from '../types/guide';
 
 interface SearchEntry {
   key: string;
-  category: '题目' | '实验室' | '参考资料';
+  category: '题目' | '论文解读' | '实验室' | '参考资料';
   title: string;
   meta: string;
   text: string;
@@ -54,12 +55,13 @@ interface SearchModalProps {
 }
 
 export function SearchModal({ open, onClose, onNavigate }: SearchModalProps) {
+  const { allQuestions, papers } = useCatalog();
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const index = useMemo<SearchEntry[]>(() => {
-    const qEntries: SearchEntry[] = QUESTIONS.map((q) => ({
+    const qEntries: SearchEntry[] = allQuestions.map((q) => ({
       key: `q-${q.id}`,
       category: '题目',
       title: `${q.number} ${q.title}`,
@@ -69,10 +71,21 @@ export function SearchModal({ open, onClose, onNavigate }: SearchModalProps) {
         q.thesis,
         q.speech,
         q.pitfall,
+        q.direction ?? '',
+        q.sourcePaperTitle ?? '',
         ...q.sections.map((s) => `${s.title} ${flattenBlocks(s.blocks)}`),
         ...q.followups.map((f) => `${f.q} ${f.a}`),
       ].join(' '),
       route: { page: 'question', questionId: q.id },
+    }));
+
+    const pEntries: SearchEntry[] = papers.map((p) => ({
+      key: `p-${p.id}`,
+      category: '论文解读',
+      title: p.title,
+      meta: `${p.date} · ${CHAPTER_BY_ID[p.chapterId]?.name ?? p.topic}`,
+      text: `${p.englishTitle} ${p.arxivId ?? ''} ${p.topic} ${p.summary} ${p.tags.join(' ')}`,
+      route: { page: 'papers', paperId: p.id },
     }));
 
     const lEntries: SearchEntry[] = LABS.map((lab) => ({
@@ -93,8 +106,8 @@ export function SearchModal({ open, onClose, onNavigate }: SearchModalProps) {
       route: { page: 'sources' },
     }));
 
-    return [...qEntries, ...lEntries, ...sEntries];
-  }, []);
+    return [...qEntries, ...pEntries, ...lEntries, ...sEntries];
+  }, [allQuestions, papers]);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -161,7 +174,7 @@ export function SearchModal({ open, onClose, onNavigate }: SearchModalProps) {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="搜索题目、关键词（如 幂等 / CAS / Lost in the Middle）、实验室或论文"
+            placeholder="搜索题目（含论文拓展题）、前沿论文、关键词、实验室或参考资料"
             aria-label="搜索关键词"
           />
           <button type="button" className="icon-btn" aria-label="关闭检索框" onClick={onClose}>

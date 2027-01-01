@@ -1,0 +1,107 @@
+{
+  "id": "2612.41797",
+  "arxivId": "2612.41797",
+  "arxivUrl": "https://arxiv.org/abs/2612.41797",
+  "date": "2026-12-29",
+  "title": "SOLAR-MA: Automated ReAct with Planning-Time Determinism and Bounded Repair",
+  "englishTitle": "SOLAR-MA: Automated ReAct with Planning-Time Determinism and Bounded Repair",
+  "authors": [
+    "Mo Zhang"
+  ],
+  "chapterId": "collaboration",
+  "topic": "Agent 强化与决策",
+  "tags": [
+    "Agent 强化与决策",
+    "rl_agents",
+    "foundation_llm"
+  ],
+  "depth": "structured",
+  "summary": "提出 SOLAR-MA：以确定性计划运行时为中心的多智能体框架，将 LLM 视为\"必要干预\"而非唯一求解器；通过融合式自动化 ReAct 在语义边界生成有界的确定性节点块，配合 Engineer 智能体做分支内修复与工具扩展，在 336 次复合故障基准上计划图主线解出 84/84（ReAct 72/84），token 较传统状态机降低 74.0%；GAIA Level-1 融合自动化 ReAct 解出 36/53，配对子集 29/43 对比 ReAct 的 24/43（McNemar p=0.0625，不显著），平均 token 从 682k 降至 24.6k。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.41797.json",
+  "structuredBrief": {
+    "tldr": "提出 SOLAR-MA：以确定性计划运行时为中心的多智能体框架，将 LLM 视为\"必要干预\"而非唯一求解器；通过融合式自动化 ReAct 在语义边界生成有界的确定性节点块，配合 Engineer 智能体做分支内修复与工具扩展，在 336 次复合故障基准上计划图主线解出 84/84（ReAct 72/84），token 较传统状态机降低 74.0%；GAIA Level-1 融合自动化 ReAct 解出 36/53，配对子集 29/43 对比 ReAct 的 24/43（McNemar p=0.0625，不显著），平均 token 从 682k 降至 24.6k。",
+    "motivation": "长程任务中 LLM 智能体成本高且脆弱，需同时应对瞬时工具故障、能力缺失、输入冲突与多步工具调用。标准 ReAct 每一步观察后都要重新决策，开销大；一次性规划器则在未观察真实工具输出前就锁定长路径，缺乏适应性。因此需要一种把模型作为局部必要干预而非全流程求解器的混合式计划框架。",
+    "method": "SOLAR-MA 由四部分构成：(i) 带显式 tool/rule/merge 节点的确定性计划运行时；(ii) 自动化 ReAct 循环，由一次融合 LLM 调用同时完成语义推理并输出一段有界的确定性节点块，执行至下一语义边界再回到模型；(iii) Engineer 智能体，执行分支范围内（branch-scoped）修复，并在能力缺口时进行经校验的工具生成/扩展；(iv) 不可变的任务级与硬约束，加上无进展检测与 token 预算守卫。基准为可控的 336 次运行复合故障+并行任务测试，以及 GAIA Level-1 评测。",
+    "result": "336 次复合故障基准：计划图主线 84/84，传统状态机 82/84，ReAct 72/84，纯 LLM 0/84；相对传统状态机平均 token 降低 74.0%。GAIA Level-1：融合自动化 ReAct 66... 解出 36/53；在 ReAct 基线因外部搜索 API 配额中止前已完成的 43 题配对子集上，自动化 ReAct 29/43 vs ReAct 24/43（+11.6 个百分点，5 个融合独胜 vs 0 个 ReAct 独胜，双侧精确 McNemar p=0.0625），平均 token 由 682k 降至 24.6k，并消除全部 60 次 LLM 调用上限导致的失败。",
+    "conclusion": "将规划确定性、有界语义介入与分支内修复结合的多智能体架构，可显著提升复合故障下长程任务的鲁棒性与 token 效率（主结果 84/84 对 72/84；token -74.0%）。GAIA 上差异方向一致但统计不显著（p=0.0625），且存在基线部分完成与外部 API 配额等混杂因素；作者承诺补充完整 53 题 ReAct 基线与组件消融。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "长程任务中 LLM 智能体成本高且脆弱，需同时应对瞬时工具故障、能力缺失、输入冲突与多步工具调用。标准 ReAct 每一步观察后都要重新决策，开销大；一次性规划器则在未观察真实工具输出前就锁定长路径，缺乏适应性。因此需要一种把模型作为局部必要干预而非全流程求解器的混合式计划框架。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "SOLAR-MA 由四部分构成：(i) 带显式 tool/rule/merge 节点的确定性计划运行时；(ii) 自动化 ReAct 循环，由一次融合 LLM 调用同时完成语义推理并输出一段有界的确定性节点块，执行至下一语义边界再回到模型；(iii) Engineer 智能体，执行分支范围内（branch-scoped）修复，并在能力缺口时进行经校验的工具生成/扩展；(iv) 不可变的任务级与硬约束，加上无进展检测与 token 预算守卫。基准为可控的 336 次运行复合故障+并行任务测试，以及 GAIA Level-1 评测。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "336 次复合故障基准：计划图主线 84/84，传统状态机 82/84，ReAct 72/84，纯 LLM 0/84；相对传统状态机平均 token 降低 74.0%。GAIA Level-1：融合自动化 ReAct 66... 解出 36/53；在 ReAct 基线因外部搜索 API 配额中止前已完成的 43 题配对子集上，自动化 ReAct 29/43 vs ReAct 24/43（+11.6 个百分点，5 个融合独胜 vs 0 个 ReAct 独胜，双侧精确 McNemar p=0.0625），平均 token 由 682k 降至 24.6k，并消除全部 60 次 LLM 调用上限导致的失败。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "将规划确定性、有界语义介入与分支内修复结合的多智能体架构，可显著提升复合故障下长程任务的鲁棒性与 token 效率（主结果 84/84 对 72/84；token -74.0%）。GAIA 上差异方向一致但统计不显著（p=0.0625），且存在基线部分完成与外部 API 配额等混杂因素；作者承诺补充完整 53 题 ReAct 基线与组件消融。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q14",
+    "q15",
+    "q16",
+    "q17"
+  ]
+}

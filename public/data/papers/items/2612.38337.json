@@ -1,0 +1,130 @@
+{
+  "id": "2612.38337",
+  "arxivId": "2612.38337",
+  "arxivUrl": "https://arxiv.org/abs/2612.38337",
+  "date": "2026-12-24",
+  "title": "KDA: Kernel Design Agents",
+  "englishTitle": "KDA: Kernel Design Agents",
+  "authors": [
+    "Dongyun Zou",
+    "Yixin Dong",
+    "Junxian Guo",
+    "Song Bian",
+    "Hongyi Jin",
+    "Yahui Cui",
+    "Avery Huang",
+    "Mengmeng Sun",
+    "Alan Wang",
+    "Junlin Liu",
+    "Haozheng Fan",
+    "Zihao Ye",
+    "Junru Shao",
+    "Ruyi Xu",
+    "Xingyang Li",
+    "Sihao Liu",
+    "Xiaoyu Zhang",
+    "Lesheng Jin",
+    "Jiacheng Yang",
+    "Tianqi Chen",
+    "Luis Ceze",
+    "Song Han",
+    "Ligeng Zhu"
+  ],
+  "chapterId": "scale",
+  "topic": "Agent 前沿研究",
+  "tags": [
+    "Agent 前沿研究"
+  ],
+  "depth": "structured",
+  "summary": "KDA 用\"任务契约+共享GPU调度+隔离评判\"的自动化工作流，让编码智能体自行设计并优化推理所依赖的GPU kernel，配合面向硬件的技能库，在16个serving kernel上显著省token，并在端到端LLM serving、视频生成等场景取得1.13–1.42x加速且多项竞赛夺冠。",
+  "heatScore": 46.2,
+  "githubStars": 1998,
+  "hfUpvotes": 1,
+  "codeRepos": [
+    "https://github.com/NVlabs/kda"
+  ],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.38337.json",
+  "structuredBrief": {
+    "tldr": "KDA 用\"任务契约+共享GPU调度+隔离评判\"的自动化工作流，让编码智能体自行设计并优化推理所依赖的GPU kernel，配合面向硬件的技能库，在16个serving kernel上显著省token，并在端到端LLM serving、视频生成等场景取得1.13–1.42x加速且多项竞赛夺冠。",
+    "motivation": "\"Token 产出更快的内核、更快的内核产出更多 token\"——作者希望构建一个递归自我改进闭环，让编码智能体优化支撑自身推理的 GPU kernel。核心痛点是三条来自生产级 kernel 工程的经验：(1) 实现本身廉价，但任务定义与评估很宝贵；(2) 人类注意力稀缺，外层 serving 交接与内层优化循环需自动化；(3) 专家硬件/性能剖析知识仍具价值。",
+    "method": "KDA（Kernel Design Agents）：①把真实 workload 转为可执行的 task contract，经共享 GPU 调度器与隔离 judge 执行评估；②用 Humanize 上的 Python workflow 自动化外层 serving 交接与内层优化循环（含 Ralph Loop 工作流）；③以简洁的硬件与 profiling skill 注入专家知识，可跨 GPU 代际迁移；支持多 kernel 并行优化、多模型/多 agent 协同。",
+    "result": "并行优化 4 张 GB300 上的 16 个 serving kernel 时，输出 token 比直接启动子智能体少 24.9%，未缓存输入 token 少 76.5%；5 个 attention 任务无 skill 下 Ralph Loop 较原生 /goal 把几何平均加速提升 13.9%；5 个专有+开源模型在 4 个 attention/MoE 任务上加入 skill 后每任务均得最快 kernel，几何平均最佳加速提升 13.5%；NVIDIA B300 端到端 LLM serving 平均每输出 token 时间较 SGLang 加速 1.13–1.42x，并加速视频生成与科学计算。竞赛与落地：Muse Spark Open Kernel Challenge serving 赛道第一（4.42x SGLang 吞吐），MLSys'26 FlashInfer 竞赛 Full-Agent 三赛道包揽前三；开源侧 SGLang、FlashInfer 等 4 个项目共 53 个 PR 被合入上游。",
+    "conclusion": "围绕\"廉价实现、珍贵定义与评估、稀缺人类注意力、可迁移专家知识\"三原则构建的 KDA 工作流，可在保持较低 token 开销的同时实现 kernel 自动设计与优化，并在端到端推理服务与多项竞赛/上游项目中验证了有效性，为\"智能体优化自身推理栈\"的递归改进闭环提供了可行范式。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "\"Token 产出更快的内核、更快的内核产出更多 token\"——作者希望构建一个递归自我改进闭环，让编码智能体优化支撑自身推理的 GPU kernel。核心痛点是三条来自生产级 kernel 工程的经验：(1) 实现本身廉价，但任务定义与评估很宝贵；(2) 人类注意力稀缺，外层 serving 交接与内层优化循环需自动化；(3) 专家硬件/性能剖析知识仍具价值。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "KDA（Kernel Design Agents）：①把真实 workload 转为可执行的 task contract，经共享 GPU 调度器与隔离 judge 执行评估；②用 Humanize 上的 Python workflow 自动化外层 serving 交接与内层优化循环（含 Ralph Loop 工作流）；③以简洁的硬件与 profiling skill 注入专家知识，可跨 GPU 代际迁移；支持多 kernel 并行优化、多模型/多 agent 协同。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "并行优化 4 张 GB300 上的 16 个 serving kernel 时，输出 token 比直接启动子智能体少 24.9%，未缓存输入 token 少 76.5%；5 个 attention 任务无 skill 下 Ralph Loop 较原生 /goal 把几何平均加速提升 13.9%；5 个专有+开源模型在 4 个 attention/MoE 任务上加入 skill 后每任务均得最快 kernel，几何平均最佳加速提升 13.5%；NVIDIA B300 端到端 LLM serving 平均每输出 token 时间较 SGLang 加速 1.13–1.42x，并加速视频生成与科学计算。竞赛与落地：Muse Spark Open Kernel Challenge serving 赛道第一（4.42x SGLang 吞吐），MLSys'26 FlashInfer 竞赛 Full-Agent 三赛道包揽前三；开源侧 SGLang、FlashInfer 等 4 个项目共 53 个 PR 被合入上游。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "围绕\"廉价实现、珍贵定义与评估、稀缺人类注意力、可迁移专家知识\"三原则构建的 KDA 工作流，可在保持较低 token 开销的同时实现 kernel 自动设计与优化，并在端到端推理服务与多项竞赛/上游项目中验证了有效性，为\"智能体优化自身推理栈\"的递归改进闭环提供了可行范式。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q20",
+    "q21"
+  ]
+}

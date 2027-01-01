@@ -1,0 +1,116 @@
+{
+  "id": "2612.49085",
+  "arxivId": "2612.49085",
+  "arxivUrl": "https://arxiv.org/abs/2612.49085",
+  "date": "2026-12-31",
+  "title": "A Unified 3D Generation Model for the Agent Era",
+  "englishTitle": "A Unified 3D Generation Model for the Agent Era",
+  "authors": [
+    "Jianfeng Xiang",
+    "Sicheng Xu",
+    "Ruicheng Wang",
+    "Zelong Lv",
+    "Yue Dong",
+    "Jiaolong Yang"
+  ],
+  "chapterId": "collaboration",
+  "topic": "Agent 前沿研究",
+  "tags": [
+    "Agent 前沿研究"
+  ],
+  "depth": "structured",
+  "summary": "提出 TRELLIS.3：首个面向智能体工作流的统一 3D 生成基础模型，将粗生成、细节细化、补全、局部编辑、场景扩展、部件合成等各类 3D 操作统一建模为\"指定空间域上的条件几何生成\"，用一个模型配合不同域/分辨率/条件即可覆盖。模型采用无 VAE 的局部-全局 3D Diffusion Transformer，在显式表面位移场上做流匹配，支持开放与非流形拓扑，且不重编码未改动区域避免漂移；在图像到 3D 质量上达到 SOTA，并可由智能体在推理期自由组合出超高分辨率资产生成、大场景生成、参考引导部件分解、多轮编辑与生成式 3D 重建等工作流。",
+  "heatScore": 45.7,
+  "githubStars": 334,
+  "codeRepos": [
+    "https://github.com/microsoft/TRELLIS.3"
+  ],
+  "projectPages": [
+    "https://microsoft.github.io/TRELLIS.3"
+  ],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.49085.json",
+  "structuredBrief": {
+    "tldr": "提出 TRELLIS.3：首个面向智能体工作流的统一 3D 生成基础模型，将粗生成、细节细化、补全、局部编辑、场景扩展、部件合成等各类 3D 操作统一建模为\"指定空间域上的条件几何生成\"，用一个模型配合不同域/分辨率/条件即可覆盖。模型采用无 VAE 的局部-全局 3D Diffusion Transformer，在显式表面位移场上做流匹配，支持开放与非流形拓扑，且不重编码未改动区域避免漂移；在图像到 3D 质量上达到 SOTA，并可由智能体在推理期自由组合出超高分辨率资产生成、大场景生成、参考引导部件分解、多轮编辑与生成式 3D 重建等工作流。",
+    "motivation": "现有 3D 生成系统依赖为预定义工作流各阶段分别训练专用模型（如先生成再分割再编辑），导致智能体难以灵活编排生成-检查-修改的闭环流程，训练与工作流设计高度耦合。作者希望得到单一统一模型，把训练与工作流设计解耦，使智能体在推理时即可组合出任意 3D 操作。",
+    "method": "核心公式化：将各种 3D 操作统一为在指定空间域内的\"条件几何生成\"，条件包括语义参考（图像/文本）、3D 空间线索（如包围盒、部分体素、相机）与干净几何上下文；通过改变域范围、分辨率与条件类型，同一个模型即可执行粗形状生成、表面细化、区域补全、局部编辑、场景扩展、参考引导部件合成。架构上提出 VAE-free 的局部-全局 3D Diffusion Transformer，直接在显式表面位移场（surface-displacement field）上做 flow matching，支持开放/非流形拓扑，并在局部编辑时保持未触及区域不变、避免 VAE 重编码导致的漂移。",
+    "result": "在图像到 3D 生成上达到 SOTA；单一模型经推理期组合即可支持：超高分辨率资产生成、大规模场景生成、参考引导部件分解、多轮交互编辑、生成式 3D 重建等多样工作流，并可由智能体独立或与人类协作完成。",
+    "conclusion": "将多样几何操作统一进单一模型使 3D 生成从\"单次合成\"转向智能体驱动的闭环内容创作，为灵活、可组合的 3D 生成奠定基础模型范式。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "现有 3D 生成系统依赖为预定义工作流各阶段分别训练专用模型（如先生成再分割再编辑），导致智能体难以灵活编排生成-检查-修改的闭环流程，训练与工作流设计高度耦合。作者希望得到单一统一模型，把训练与工作流设计解耦，使智能体在推理时即可组合出任意 3D 操作。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "核心公式化：将各种 3D 操作统一为在指定空间域内的\"条件几何生成\"，条件包括语义参考（图像/文本）、3D 空间线索（如包围盒、部分体素、相机）与干净几何上下文；通过改变域范围、分辨率与条件类型，同一个模型即可执行粗形状生成、表面细化、区域补全、局部编辑、场景扩展、参考引导部件合成。架构上提出 VAE-free 的局部-全局 3D Diffusion Transformer，直接在显式表面位移场（surface-displacement field）上做 flow matching，支持开放/非流形拓扑，并在局部编辑时保持未触及区域不变、避免 VAE 重编码导致的漂移。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "在图像到 3D 生成上达到 SOTA；单一模型经推理期组合即可支持：超高分辨率资产生成、大规模场景生成、参考引导部件分解、多轮交互编辑、生成式 3D 重建等多样工作流，并可由智能体独立或与人类协作完成。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "将多样几何操作统一进单一模型使 3D 生成从\"单次合成\"转向智能体驱动的闭环内容创作，为灵活、可组合的 3D 生成奠定基础模型范式。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q14",
+    "q15",
+    "q16",
+    "q17"
+  ]
+}

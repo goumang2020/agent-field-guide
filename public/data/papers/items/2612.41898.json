@@ -1,0 +1,122 @@
+{
+  "id": "2612.41898",
+  "arxivId": "2612.41898",
+  "arxivUrl": "https://arxiv.org/abs/2612.41898",
+  "date": "2026-12-29",
+  "title": "A language model for eliciting evidence and identifying core concerns in depression counselling",
+  "englishTitle": "A language model for eliciting evidence and identifying core concerns in depression counselling",
+  "authors": [
+    "Jiaxiang Liu",
+    "Dixuan Zhang",
+    "Mengting Jia",
+    "Feng Guo",
+    "Wen Zhang",
+    "Yang Li",
+    "Zijie Meng",
+    "Jiayi Liu",
+    "Yusong Wang",
+    "Xijian Deng",
+    "Shangyang Li",
+    "Jiawei Du",
+    "Zuozhu Liu",
+    "Yonggui Yuan",
+    "Song Tong",
+    "Mingkun Xu"
+  ],
+  "chapterId": "collaboration",
+  "topic": "Agent 前沿研究",
+  "tags": [
+    "Agent 前沿研究",
+    "ai4science",
+    "foundation_llm"
+  ],
+  "depth": "structured",
+  "summary": "提出 MindLoom 心理咨询语言模型，显式选择澄清、暂停、反映或试探性解释等策略，用于主动获取证据并识别来访者核心困扰；经大规模监督+偏好训练及多智能体模拟评估，证据获取与核心困扰识别均显著优于基线。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.41898.json",
+  "structuredBrief": {
+    "tldr": "提出 MindLoom 心理咨询语言模型，显式选择澄清、暂停、反映或试探性解释等策略，用于主动获取证据并识别来访者核心困扰；经大规模监督+偏好训练及多智能体模拟评估，证据获取与核心困扰识别均显著优于基线。",
+    "motivation": "抑郁咨询中来访者往往逐步暴露困难，模型若未意识到\"核心困扰尚不明确\"就难以选出恰当回应；现有方法侧重生成回应而非主动获取、解释证据以理解来访者核心关注。",
+    "method": "构建 MindLoom，输出决策：是否请求澄清、暂停、反映已述内容或给出试探性解释。训练数据为 126,529 条监督样本与 4,347 个偏好对，含在 MindTown 多智能体沙箱中生成的长程对话模拟。",
+    "result": "43 个来访者画像的独立模拟中，高信任阈值下 447 次中有 237 次（53.0%）成功获取事实信息，基座 Qwen3-Omni 为 0 次；489 个对话点上三者参考回复选择准确率相近；核心困扰识别/标注信息不足的准确率为 85.5%（MindLoom）vs 62.0%（GPT-5.4）、63.4%（Gemini 3.8 Flash）；盲评中咨询师与心理学员选择 MindLoom 回复的比例为 58.8% vs 原咨询师 31.2%。",
+    "conclusion": "面向咨询的语言模型应从\"回应生成\"转向\"证据的主动获取与解释\"，以真正理解来访者核心困扰。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "抑郁咨询中来访者往往逐步暴露困难，模型若未意识到\"核心困扰尚不明确\"就难以选出恰当回应；现有方法侧重生成回应而非主动获取、解释证据以理解来访者核心关注。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "构建 MindLoom，输出决策：是否请求澄清、暂停、反映已述内容或给出试探性解释。训练数据为 126,529 条监督样本与 4,347 个偏好对，含在 MindTown 多智能体沙箱中生成的长程对话模拟。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "43 个来访者画像的独立模拟中，高信任阈值下 447 次中有 237 次（53.0%）成功获取事实信息，基座 Qwen3-Omni 为 0 次；489 个对话点上三者参考回复选择准确率相近；核心困扰识别/标注信息不足的准确率为 85.5%（MindLoom）vs 62.0%（GPT-5.4）、63.4%（Gemini 3.8 Flash）；盲评中咨询师与心理学员选择 MindLoom 回复的比例为 58.8% vs 原咨询师 31.2%。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "面向咨询的语言模型应从\"回应生成\"转向\"证据的主动获取与解释\"，以真正理解来访者核心困扰。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q14",
+    "q15",
+    "q16",
+    "q17"
+  ]
+}

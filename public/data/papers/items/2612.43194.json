@@ -1,0 +1,109 @@
+{
+  "id": "2612.43194",
+  "arxivId": "2612.43194",
+  "arxivUrl": "https://arxiv.org/abs/2612.43194",
+  "date": "2026-12-29",
+  "title": "MoMoBench: Benchmarking Agentic 3D Modeling and Motion",
+  "englishTitle": "MoMoBench: Benchmarking Agentic 3D Modeling and Motion",
+  "authors": [
+    "Xiaowen Yang",
+    "Xiangkun Hu",
+    "Zhengfan Wu"
+  ],
+  "chapterId": "business",
+  "topic": "Agent 评估与基准",
+  "tags": [
+    "Agent 评估与基准",
+    "eval_benchmarks",
+    "vision_3d"
+  ],
+  "depth": "structured",
+  "summary": "提出 MoMoBench，一个面向\"从自然语言 brief 生成可动 3D Blender 工程\"的端到端 agent 基准，含 303 条真实生产 brief、101 个类别、14,064 条细粒度 rubric，并用 15 类程序化探针 + 多视角渲染 + 5 票视觉评判的无参考多层验证器进行评测；与 5,292 条人工盲投票的一致率达 81.8%（ROC-AUC 0.911）；15 个前沿模型在 4,545 次交付中 70.7% 未通过缺陷检查。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.43194.json",
+  "structuredBrief": {
+    "tldr": "提出 MoMoBench，一个面向\"从自然语言 brief 生成可动 3D Blender 工程\"的端到端 agent 基准，含 303 条真实生产 brief、101 个类别、14,064 条细粒度 rubric，并用 15 类程序化探针 + 多视角渲染 + 5 票视觉评判的无参考多层验证器进行评测；与 5,292 条人工盲投票的一致率达 81.8%（ROC-AUC 0.911）；15 个前沿模型在 4,545 次交付中 70.7% 未通过缺陷检查。",
+    "motivation": "现有 3D 生成评测多停留在静态建模与渲染结果，缺少对动画与物理运动（rigging、关节机构、shape keys、相机编排、动力学）的评估；静态渲染会掩盖几何、运动学与时间维度的细粒度失败（背面塌陷、运动中穿模、蒙皮撕裂、车轮离轴翻滚、动作截断等），且通常依赖参考 mesh，难以评测真实生产级 Blender 工程。因此需要一个\"仅看交付物\"的原生 .blend 端到端基准与可校准的自动验证器。",
+    "method": "构造 303 条真实生产 brief，宏观均衡覆盖 101 类场景/物体/角色；配套 14,064 条任务专属 rubric（场景结构、外观、运动）。验证器不假设参考网格，直接解析提交的 final.blend 与视频，采用 15 个专用探针进行程序化检测、自适应多视角渲染，以及 5 票多数视觉评判，形成多层交付物验证流程；用 5,292 条人工盲投票（配对视频与 360° 交互模型）做校准。评测侧为 15 个前沿模型配备专用 agent harness，共 4,545 次交付。",
+    "result": "验证器与人类共识达到 81.8% 成对一致率、0.911 ROC-AUC。评测显示 70.7% 的交付未通过缺陷检查，典型失败包括背面塌陷、运动中裁剪/穿模、蒙皮撕裂、车轮离轴翻滚与动作截断；更长的 agent 轨迹很少能修复已损坏场景；几何节点（geometry nodes）与 rigging 是前沿模型的普遍瓶颈。",
+    "conclusion": "MoMoBench 将 3D 生成评测从静态渲染推进到\"建模+动画+物理运动\"的端到端 agentic 设定，其无参考、交付物驱动的多层验证器在无需人工的情况下逼近人类判断，可作为可复现的评测标准；当前前沿 LLM/agent 在可动 3D 工程构建上仍有系统性缺陷，几何节点与绑定为关键短板。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "现有 3D 生成评测多停留在静态建模与渲染结果，缺少对动画与物理运动（rigging、关节机构、shape keys、相机编排、动力学）的评估；静态渲染会掩盖几何、运动学与时间维度的细粒度失败（背面塌陷、运动中穿模、蒙皮撕裂、车轮离轴翻滚、动作截断等），且通常依赖参考 mesh，难以评测真实生产级 Blender 工程。因此需要一个\"仅看交付物\"的原生 .blend 端到端基准与可校准的自动验证器。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "构造 303 条真实生产 brief，宏观均衡覆盖 101 类场景/物体/角色；配套 14,064 条任务专属 rubric（场景结构、外观、运动）。验证器不假设参考网格，直接解析提交的 final.blend 与视频，采用 15 个专用探针进行程序化检测、自适应多视角渲染，以及 5 票多数视觉评判，形成多层交付物验证流程；用 5,292 条人工盲投票（配对视频与 360° 交互模型）做校准。评测侧为 15 个前沿模型配备专用 agent harness，共 4,545 次交付。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "验证器与人类共识达到 81.8% 成对一致率、0.911 ROC-AUC。评测显示 70.7% 的交付未通过缺陷检查，典型失败包括背面塌陷、运动中裁剪/穿模、蒙皮撕裂、车轮离轴翻滚与动作截断；更长的 agent 轨迹很少能修复已损坏场景；几何节点（geometry nodes）与 rigging 是前沿模型的普遍瓶颈。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "MoMoBench 将 3D 生成评测从静态渲染推进到\"建模+动画+物理运动\"的端到端 agentic 设定，其无参考、交付物驱动的多层验证器在无需人工的情况下逼近人类判断，可作为可复现的评测标准；当前前沿 LLM/agent 在可动 3D 工程构建上仍有系统性缺陷，几何节点与绑定为关键短板。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q9",
+    "q10",
+    "q11",
+    "q12"
+  ]
+}

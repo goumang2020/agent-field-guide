@@ -1,0 +1,121 @@
+{
+  "id": "2612.41332",
+  "arxivId": "2612.41332",
+  "arxivUrl": "https://arxiv.org/abs/2612.41332",
+  "date": "2026-12-25",
+  "title": "CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows",
+  "englishTitle": "CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows",
+  "authors": [
+    "Yuchi Wang",
+    "Xinyu Fang",
+    "Rongyao Fang",
+    "Tiancheng Gu",
+    "Weihao Yu",
+    "Xilin Wei",
+    "Yizhou Wang",
+    "Dayiheng Liu",
+    "Hongsheng Li",
+    "Shuai Bai"
+  ],
+  "chapterId": "architecture",
+  "topic": "Agent 前沿研究",
+  "tags": [
+    "Agent 前沿研究"
+  ],
+  "depth": "structured",
+  "summary": "提出 CADFlow——一个面向专业 CAD 工作流的多模态智能体基准，含 130 个覆盖五大领域的真实工程任务，结合程序化约束检查与独立智能体评审进行评测；12 个前沿模型最高仅得 71.93/100，多数低于 50，暴露长程工作流一致性与装配/制造要求上的明显短板。",
+  "heatScore": 46.8,
+  "githubStars": 16,
+  "hfUpvotes": 13,
+  "codeRepos": [
+    "https://github.com/wangyuchi369/CADFlow_Bench"
+  ],
+  "projectPages": [
+    "https://cadflowbench.github.io/"
+  ],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.41332.json",
+  "structuredBrief": {
+    "tldr": "提出 CADFlow——一个面向专业 CAD 工作流的多模态智能体基准，含 130 个覆盖五大领域的真实工程任务，结合程序化约束检查与独立智能体评审进行评测；12 个前沿模型最高仅得 71.93/100，多数低于 50，暴露长程工作流一致性与装配/制造要求上的明显短板。",
+    "motivation": "多模态大模型正被当作专业工作智能体部署，但\"能力提升\"是否转化为\"可靠完成专家级工作流\"仍缺实证。CAD 是典型生产力场景：既需要视觉-空间推理与长程工具使用，又提供显式约束以便可靠评测。现有 CAD 基准多聚焦简单零件与孤立操作，缺乏完整专业工作流覆盖。",
+    "method": "构建 CADFlow 基准：130 个专业 CAD 任务，横跨机械设计、建筑、电路与 PCB 等五个领域；每个任务提供详细工程说明（engineering brief）与异构材料（图纸、规格书、已有原生 CAD 工程文件），要求智能体在原生 CAD 环境中协调多个相互依赖的操作，交付连贯设计方案。评测采用混合范式：对显式约束做程序化检查（programmatic checks），并配合独立智能体检查（agent-as-judge），分别对功能正确性、工程质量和视觉质量评分。",
+    "result": "在 12 个前沿 (M)LLM 上评测，最强智能体仅 71.93/100，多数低于 50。模型通常能构造看似合理的基础几何体，但难以在长程工作流中保持整体一致性，也难以满足专业装配与制造要求。",
+    "conclusion": "当前多模态智能体在专业 CAD 生产力任务上尚未达到专家可靠性水平；CADFlow 为评估长程、约束驱动的专业工作流提供了可复用的评测框架与诊断维度，指出一致性维护与工程/制造规范遵从是主要瓶颈。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "多模态大模型正被当作专业工作智能体部署，但\"能力提升\"是否转化为\"可靠完成专家级工作流\"仍缺实证。CAD 是典型生产力场景：既需要视觉-空间推理与长程工具使用，又提供显式约束以便可靠评测。现有 CAD 基准多聚焦简单零件与孤立操作，缺乏完整专业工作流覆盖。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "构建 CADFlow 基准：130 个专业 CAD 任务，横跨机械设计、建筑、电路与 PCB 等五个领域；每个任务提供详细工程说明（engineering brief）与异构材料（图纸、规格书、已有原生 CAD 工程文件），要求智能体在原生 CAD 环境中协调多个相互依赖的操作，交付连贯设计方案。评测采用混合范式：对显式约束做程序化检查（programmatic checks），并配合独立智能体检查（agent-as-judge），分别对功能正确性、工程质量和视觉质量评分。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "在 12 个前沿 (M)LLM 上评测，最强智能体仅 71.93/100，多数低于 50。模型通常能构造看似合理的基础几何体，但难以在长程工作流中保持整体一致性，也难以满足专业装配与制造要求。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "当前多模态智能体在专业 CAD 生产力任务上尚未达到专家可靠性水平；CADFlow 为评估长程、约束驱动的专业工作流提供了可复用的评测框架与诊断维度，指出一致性维护与工程/制造规范遵从是主要瓶颈。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q3",
+    "q6",
+    "q7",
+    "q8"
+  ]
+}

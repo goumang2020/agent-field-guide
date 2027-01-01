@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ExternalLink } from 'lucide-react';
+import { useCatalog } from '../context/CatalogContext';
 import { getQuestionsBySource, SOURCE_LIST } from '../data';
 import { routeToHash } from '../hooks/useHashRoute';
 import type { RouteView, SourceType } from '../types/guide';
@@ -13,6 +14,7 @@ interface SourcesPageProps {
 }
 
 export function SourcesPage({ onNavigate }: SourcesPageProps) {
+  const { sourceStats } = useCatalog();
   const [filter, setFilter] = useState<TypeFilter>('全部');
 
   const items = SOURCE_LIST.filter((s) => filter === '全部' || s.type === filter);
@@ -85,6 +87,39 @@ export function SourcesPage({ onNavigate }: SourcesPageProps) {
           );
         })}
       </div>
+
+      {sourceStats.length > 0 && (
+        <section className="section-block">
+          <div className="section-bar">
+            <h2 className="section-heading">动态论文解读上游开源项目</h2>
+            <span className="meta-line">自动抓取并保留原文链接与归因</span>
+          </div>
+          <div className="sources-grid">
+            {sourceStats.map((st) => (
+              <article className="source-item" key={st.sourceId}>
+                <div>
+                  <div className="source-item-meta tabular">
+                    GitHub Pages / 最近收录 {st.count} 篇
+                  </div>
+                  <h3 className="sub-heading" style={{ marginTop: 4 }}>
+                    <a href={st.siteUrl} target="_blank" rel="noopener noreferrer">
+                      {st.sourceName} <ExternalLink size={13} style={{ verticalAlign: 'middle' }} />
+                    </a>
+                  </h3>
+                  <p className="prose" style={{ marginTop: 6, fontSize: 'var(--text-sm)' }}>
+                    仓库：<code>{st.repo}</code>；内容与观点归原作者及上游社区维护者所有。
+                  </p>
+                </div>
+                <div className="route-links">
+                  <a href={`https://github.com/${st.repo}`} target="_blank" rel="noopener noreferrer">
+                    查看 GitHub 仓库 <ExternalLink size={12} style={{ verticalAlign: 'middle' }} />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

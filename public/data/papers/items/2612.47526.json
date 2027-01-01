@@ -1,0 +1,114 @@
+{
+  "id": "2612.47526",
+  "arxivId": "2612.47526",
+  "arxivUrl": "https://arxiv.org/abs/2612.47526",
+  "date": "2026-12-31",
+  "title": "TraceVista: Understanding Agent Trajectories through Hierarchical Cognitive Compression",
+  "englishTitle": "TraceVista: Understanding Agent Trajectories through Hierarchical Cognitive Compression",
+  "authors": [
+    "Wanqi Yang",
+    "Xia Chen",
+    "Mei Xie",
+    "Yutao Bai",
+    "Qilong Huang",
+    "Junqi Chen",
+    "André Borrmann",
+    "Shiwei Liu"
+  ],
+  "chapterId": "architecture",
+  "topic": "Agent 强化与决策",
+  "tags": [
+    "Agent 强化与决策",
+    "rl_agents",
+    "safety_interp"
+  ],
+  "depth": "structured",
+  "summary": "提出\"分层认知压缩\"方法并实现交互式可视化系统 TraceVista,将冗长的智能体执行日志组织为多粒度、可逐级展开且带证据引用的层级摘要,支持用户以更少阅读量判断是否信任一次智能体运行以及应核查哪些步骤。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.47526.json",
+  "structuredBrief": {
+    "tldr": "提出\"分层认知压缩\"方法并实现交互式可视化系统 TraceVista,将冗长的智能体执行日志组织为多粒度、可逐级展开且带证据引用的层级摘要,支持用户以更少阅读量判断是否信任一次智能体运行以及应核查哪些步骤。",
+    "motivation": "语言智能体承担的任务日益复杂,人的角色从执行转向理解、审查与引导。但线性记录(推理、工具调用、输出)难以让人重建智能体的决策过程;在交付压力下,理解缺口会累积成\"认知债务\"。因此需要降低某一检查层级上的信息呈现量,同时保留回溯原始证据的能力。",
+    "method": "提出 hierarchical cognitive compression:将长执行记录组织为相互关联的概念化表示,用户可渐进式展开。据此实现 TraceVista 系统:把异构日志整理为与原始记录相连的层级摘要,通过可缩放可视化提供四个粒度层级,并支持执行顺序视图与版本树视图之间切换;用户可就任意节点或整条轨迹向大模型提问,并沿引用回溯到原始证据。",
+    "result": "TraceVista 使用户无需通读完整日志即可判断是否信任某次智能体运行,并定位需要重点核查的步骤;支持层级探索与基于证据的对话(grounded dialogue),在摘要层与证据层之间保持可追溯连接。",
+    "conclusion": "分层认知压缩为智能体轨迹不断变长情形下的人类监督提供了可行途径,是人在回路审查与调试的有效支撑方式。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "语言智能体承担的任务日益复杂,人的角色从执行转向理解、审查与引导。但线性记录(推理、工具调用、输出)难以让人重建智能体的决策过程;在交付压力下,理解缺口会累积成\"认知债务\"。因此需要降低某一检查层级上的信息呈现量,同时保留回溯原始证据的能力。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "提出 hierarchical cognitive compression:将长执行记录组织为相互关联的概念化表示,用户可渐进式展开。据此实现 TraceVista 系统:把异构日志整理为与原始记录相连的层级摘要,通过可缩放可视化提供四个粒度层级,并支持执行顺序视图与版本树视图之间切换;用户可就任意节点或整条轨迹向大模型提问,并沿引用回溯到原始证据。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "TraceVista 使用户无需通读完整日志即可判断是否信任某次智能体运行,并定位需要重点核查的步骤;支持层级探索与基于证据的对话(grounded dialogue),在摘要层与证据层之间保持可追溯连接。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "分层认知压缩为智能体轨迹不断变长情形下的人类监督提供了可行途径,是人在回路审查与调试的有效支撑方式。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q3",
+    "q6",
+    "q7",
+    "q8"
+  ]
+}

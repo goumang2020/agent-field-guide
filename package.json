@@ -9,7 +9,11 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4173",
     "typecheck": "tsc --noEmit",
-    "verify": "node scripts/verify-guide.mjs"
+    "verify": "node scripts/verify-guide.mjs",
+    "sync:papers": "node scripts/papers/fetch-sources.mjs",
+    "sync:daily": "node scripts/papers/daily-question.mjs",
+    "sync": "node scripts/sync-all.mjs",
+    "test:pipeline": "node --test scripts/papers/__tests__/pipeline.test.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.475.0",

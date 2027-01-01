@@ -1,0 +1,108 @@
+{
+  "id": "2612.47513",
+  "arxivId": "2612.47513",
+  "arxivUrl": "https://arxiv.org/abs/2612.47513",
+  "date": "2026-12-31",
+  "title": "xSleep-RAG: Retrieval-Augmented Generation for Explainable Sleep Foundation Models",
+  "englishTitle": "xSleep-RAG: Retrieval-Augmented Generation for Explainable Sleep Foundation Models",
+  "authors": [
+    "Young-Seok Kweon",
+    "Gi-Hwan Shin"
+  ],
+  "chapterId": "architecture",
+  "topic": "Agent 前沿研究",
+  "tags": [
+    "Agent 前沿研究",
+    "ai4science",
+    "foundation_llm"
+  ],
+  "depth": "structured",
+  "summary": "xSleep-RAG 将睡眠基础模型输出的疾病风险分数与 PubMed 文献检索结合，通过查询解析、实体链接、向量检索与重排序，再由 LLM 生成带引用的定性风险陈述与临床解释，实现可解释的睡眠疾病风险预测。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.47513.json",
+  "structuredBrief": {
+    "tldr": "xSleep-RAG 将睡眠基础模型输出的疾病风险分数与 PubMed 文献检索结合，通过查询解析、实体链接、向量检索与重排序，再由 LLM 生成带引用的定性风险陈述与临床解释，实现可解释的睡眠疾病风险预测。",
+    "motivation": "睡眠基础模型基于整夜多导睡眠图（PSG）预测多种疾病风险，群体层面性能强，但个体风险分数缺乏临床背景与证据支撑，难以被临床医生理解和信任，因此需要为预测结果附加可核查的文献证据与解释。",
+    "method": "框架输入 PSG 记录及受试者年龄、性别，为每种疾病输出独立风险分数。用户询问某疾病六年风险时，系统先做疾病名称抽取（disease extraction），并以 embedding 检索+重排序（reranking）匹配到对应模型输出分数；随后检索 PubMed 中关于睡眠与该疾病的文献并按相关性排序；最后由语言模型结合选定分数与检索摘要，生成定性风险陈述和独立的、带引用的临床解释。",
+    "result": "在 Sleep Heart Health Study 数据集上，疾病抽取准确率 98.92%，在抽取正确的查询中医学术语实体链接准确率 100%；使用排名前 5 的文献时，引用召回率 79.40%、引用精确率 60.92%、引用 F1 68.94%。",
+    "conclusion": "xSleep-RAG 通过引用支持文献的解释，为基于睡眠的疾病预测补充临床背景，提升个体预测的可解释性与可信度；主要瓶颈在于引用精确率，即检索文献与个体分数的相关性对齐仍有提升空间。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "睡眠基础模型基于整夜多导睡眠图（PSG）预测多种疾病风险，群体层面性能强，但个体风险分数缺乏临床背景与证据支撑，难以被临床医生理解和信任，因此需要为预测结果附加可核查的文献证据与解释。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "框架输入 PSG 记录及受试者年龄、性别，为每种疾病输出独立风险分数。用户询问某疾病六年风险时，系统先做疾病名称抽取（disease extraction），并以 embedding 检索+重排序（reranking）匹配到对应模型输出分数；随后检索 PubMed 中关于睡眠与该疾病的文献并按相关性排序；最后由语言模型结合选定分数与检索摘要，生成定性风险陈述和独立的、带引用的临床解释。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "在 Sleep Heart Health Study 数据集上，疾病抽取准确率 98.92%，在抽取正确的查询中医学术语实体链接准确率 100%；使用排名前 5 的文献时，引用召回率 79.40%、引用精确率 60.92%、引用 F1 68.94%。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "xSleep-RAG 通过引用支持文献的解释，为基于睡眠的疾病预测补充临床背景，提升个体预测的可解释性与可信度；主要瓶颈在于引用精确率，即检索文献与个体分数的相关性对齐仍有提升空间。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q3",
+    "q6",
+    "q7",
+    "q8"
+  ]
+}

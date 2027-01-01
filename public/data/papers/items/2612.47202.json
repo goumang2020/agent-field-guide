@@ -1,0 +1,110 @@
+{
+  "id": "2612.47202",
+  "arxivId": "2612.47202",
+  "arxivUrl": "https://arxiv.org/abs/2612.47202",
+  "date": "2026-12-31",
+  "title": "Benchmarks, Skills and Workflows: Agentic AI for Materials Simulations",
+  "englishTitle": "Benchmarks, Skills and Workflows: Agentic AI for Materials Simulations",
+  "authors": [
+    "Guoyuan Liu",
+    "Aleksandr Poliukhin",
+    "Junfeng Qiao",
+    "Nicola Marzari"
+  ],
+  "chapterId": "architecture",
+  "topic": "Agent 强化与决策",
+  "tags": [
+    "Agent 强化与决策",
+    "ai4science",
+    "rl_agents"
+  ],
+  "depth": "structured",
+  "summary": "该文评估AI智能体在计算凝聚态物理与材料模拟中的能力，提出一个测试电子能带结构与声子频率计算准确性与效率的专用基准，并提供领域技能与可执行工作流配方，发现智能体已能高精度估算诸多性质，但计算效率仍需提升。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.47202.json",
+  "structuredBrief": {
+    "tldr": "该文评估AI智能体在计算凝聚态物理与材料模拟中的能力，提出一个测试电子能带结构与声子频率计算准确性与效率的专用基准，并提供领域技能与可执行工作流配方，发现智能体已能高精度估算诸多性质，但计算效率仍需提升。",
+    "motivation": "AI智能体已能自主完成软件工程乃至前沿数学任务，但面向第一性原理材料性质预测与自主材料发现的工作流中，究竟需要哪些能力尚缺乏系统评估；现有缺少针对常规与进阶模拟任务的专用基准，智能体也难以在无额外强化学习的情况下自行选择模拟参数并协调多步流程。",
+    "method": "（1）梳理计算凝聚态物理/材料科学中智能体所需的关键能力；（2）构建专用基准，以准确性（如能带结构、声子频率的计算精度）与计算效率为指标，覆盖常规与进阶模拟任务；（3）提供领域特定的\"技能\"与来自传统工作流引擎的可执行配方，使智能体能选择模拟参数、组织多步计算而无需额外RL训练。",
+    "result": "智能体已能对许多材料性质给出高准确度估算；但在这些计算的效率方面仍存在明显不足，尚难以胜任前沿材料模拟的大规模应用。",
+    "conclusion": "推动自主材料发现需三方面协同：面向真实模拟任务的专门基准、可复用的领域技能与可执行工作流配方、以及在准确度与效率两个维度上对智能体进行系统评测；当前瓶颈主要在于计算效率而非精度。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "AI智能体已能自主完成软件工程乃至前沿数学任务，但面向第一性原理材料性质预测与自主材料发现的工作流中，究竟需要哪些能力尚缺乏系统评估；现有缺少针对常规与进阶模拟任务的专用基准，智能体也难以在无额外强化学习的情况下自行选择模拟参数并协调多步流程。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "（1）梳理计算凝聚态物理/材料科学中智能体所需的关键能力；（2）构建专用基准，以准确性（如能带结构、声子频率的计算精度）与计算效率为指标，覆盖常规与进阶模拟任务；（3）提供领域特定的\"技能\"与来自传统工作流引擎的可执行配方，使智能体能选择模拟参数、组织多步计算而无需额外RL训练。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "智能体已能对许多材料性质给出高准确度估算；但在这些计算的效率方面仍存在明显不足，尚难以胜任前沿材料模拟的大规模应用。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "推动自主材料发现需三方面协同：面向真实模拟任务的专门基准、可复用的领域技能与可执行工作流配方、以及在准确度与效率两个维度上对智能体进行系统评测；当前瓶颈主要在于计算效率而非精度。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q3",
+    "q6",
+    "q7",
+    "q8"
+  ]
+}

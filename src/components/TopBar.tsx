@@ -7,6 +7,7 @@ interface TopBarProps {
   theme: ThemeMode;
   masteredCount: number;
   totalCount: number;
+  dailyUnread: boolean;
   menuOpen: boolean;
   onToggleMenu: () => void;
   onToggleTheme: () => void;
@@ -14,8 +15,14 @@ interface TopBarProps {
   onNavigate: (route: RouteView) => void;
 }
 
-const NAV_ITEMS: { key: 'overview' | 'labs' | 'drill' | 'sources'; label: string; route: RouteView }[] = [
+const NAV_ITEMS: {
+  key: 'overview' | 'daily' | 'papers' | 'labs' | 'drill' | 'sources';
+  label: string;
+  route: RouteView;
+}[] = [
   { key: 'overview', label: '导读总览', route: { page: 'overview' } },
+  { key: 'daily', label: '每日一题', route: { page: 'daily' } },
+  { key: 'papers', label: '论文解读', route: { page: 'papers' } },
   { key: 'labs', label: '交互实验室', route: { page: 'labs', labId: 'reasoning' } },
   { key: 'drill', label: '面试演练', route: { page: 'drill' } },
   { key: 'sources', label: '原始资料', route: { page: 'sources' } },
@@ -26,6 +33,7 @@ export function TopBar({
   theme,
   masteredCount,
   totalCount,
+  dailyUnread,
   menuOpen,
   onToggleMenu,
   onToggleTheme,
@@ -76,6 +84,9 @@ export function TopBar({
               }}
             >
               {item.label}
+              {item.key === 'daily' && dailyUnread && (
+                <span className="nav-unread-dot" aria-label="今日一题未掌握" />
+              )}
             </a>
           );
         })}

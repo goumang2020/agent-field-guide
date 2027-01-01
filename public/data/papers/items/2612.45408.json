@@ -1,0 +1,140 @@
+{
+  "id": "2612.45408",
+  "arxivId": "2612.45408",
+  "arxivUrl": "https://arxiv.org/abs/2612.45408",
+  "date": "2026-12-30",
+  "title": "GWM-Elysium-v1: Towards Agent-Driven World Models for Real-Time Omni Streaming Interaction",
+  "englishTitle": "GWM-Elysium-v1: Towards Agent-Driven World Models for Real-Time Omni Streaming Interaction",
+  "authors": [
+    "Dianyi Wang",
+    "Leheyi De",
+    "Shu Yao",
+    "Wenhan Wang",
+    "Wenhao Fan",
+    "Xiangzhao Hao",
+    "Xiaotian Yang",
+    "Zhiyue Zhao",
+    "Zhongyao Wang",
+    "Zongbao Zhang",
+    "Bo Peng",
+    "Chaofan Ma",
+    "Gengxiong Zhuang",
+    "Ji Zhao",
+    "Junshu Pan",
+    "Qian Yu",
+    "Xianghao Yu",
+    "Xuehai Bai",
+    "Yan Hu",
+    "Yuanyang Yin",
+    "Yuhan Zhang",
+    "Ziyang Chu",
+    "Zongyang Qiu",
+    "Huipeng Deng",
+    "Bin Fu",
+    "Qiaosheng Zhang",
+    "Kaipeng Zhang",
+    "Tong Wu",
+    "Yu Qiao"
+  ],
+  "chapterId": "collaboration",
+  "topic": "Agent 前沿研究",
+  "tags": [
+    "Agent 前沿研究"
+  ],
+  "depth": "structured",
+  "summary": "提出 GWM-Elysium-v1，一个\"智能体驱动\"的实时全模态流式交互世界模型：通过 Omni Planner（高层规划）与 Omni Streaming Renderer（细粒度音视频生成）围绕统一的有状态多模态参考序列协同设计，实现意图到连续生成的闭环；并将双向基座转为少步可控因果流式渲染器，配合分段对齐打分与切换前帧上下文，把多轮交互接缝断裂率从17.5%降至0.6%，在多项基准上超越专用编辑器与商业模型。",
+  "heatScore": 62.9,
+  "githubStars": 94,
+  "hfUpvotes": 341,
+  "codeRepos": [
+    "https://github.com/OpenGWM/GWM-Elysium"
+  ],
+  "projectPages": [
+    "https://opengwm.github.io/GWM-Elysium-v1"
+  ],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.45408.json",
+  "structuredBrief": {
+    "tldr": "提出 GWM-Elysium-v1，一个\"智能体驱动\"的实时全模态流式交互世界模型：通过 Omni Planner（高层规划）与 Omni Streaming Renderer（细粒度音视频生成）围绕统一的有状态多模态参考序列协同设计，实现意图到连续生成的闭环；并将双向基座转为少步可控因果流式渲染器，配合分段对齐打分与切换前帧上下文，把多轮交互接缝断裂率从17.5%降至0.6%，在多项基准上超越专用编辑器与商业模型。",
+    "motivation": "传统生成式世界模型多为离线合成（offline synthesis），难以支撑实时交互所需的\"世界如何演化\"的推理与高保真音视频渲染，且多轮交互中的一致性与连续性难以维持。作者希望弥合智能规划（agent planning）与连续生成之间的鸿沟，使世界模型具备实时交互能力。",
+    "method": "核心是可保留世界状态的\"状态化多模态参考序列\"（stateful multimodal reference sequence）与统一控制协议，连接高层意图与细粒度生成；Omni Planner 负责规划，Omni Streaming Renderer 负责流式生成，二者联合设计。技术上把双向基座模型改造为少步（few-step）、可控的因果全模态流式渲染器，并在七个任务间共享。此外引入分段对齐打分（segment-aligned scoring）与切换前帧上下文以抑制拼接不连续；并集成实时服务与空间渲染，支持几何一致的空间流式交互。",
+    "result": "在全部五个基准上优于其双向基座模型，超过专用编辑器与渲染器；在 RefVIE-Bench、WorldDraft 以及 SolarRenderer-Bench 的泛化划分上取得最佳排名，领先于多家头部商业模型；238 个多轮会话中接缝断裂率由 17.5% 降至 0.6%。",
+    "conclusion": "验证了\"智能体驱动的全模态流式生成\"可作为交互式世界建模的统一基础，适用于直播创作、对话化身、空间探索、具身玩乐与沉浸式交互体验等场景。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "传统生成式世界模型多为离线合成（offline synthesis），难以支撑实时交互所需的\"世界如何演化\"的推理与高保真音视频渲染，且多轮交互中的一致性与连续性难以维持。作者希望弥合智能规划（agent planning）与连续生成之间的鸿沟，使世界模型具备实时交互能力。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "核心是可保留世界状态的\"状态化多模态参考序列\"（stateful multimodal reference sequence）与统一控制协议，连接高层意图与细粒度生成；Omni Planner 负责规划，Omni Streaming Renderer 负责流式生成，二者联合设计。技术上把双向基座模型改造为少步（few-step）、可控的因果全模态流式渲染器，并在七个任务间共享。此外引入分段对齐打分（segment-aligned scoring）与切换前帧上下文以抑制拼接不连续；并集成实时服务与空间渲染，支持几何一致的空间流式交互。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "在全部五个基准上优于其双向基座模型，超过专用编辑器与渲染器；在 RefVIE-Bench、WorldDraft 以及 SolarRenderer-Bench 的泛化划分上取得最佳排名，领先于多家头部商业模型；238 个多轮会话中接缝断裂率由 17.5% 降至 0.6%。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "验证了\"智能体驱动的全模态流式生成\"可作为交互式世界建模的统一基础，适用于直播创作、对话化身、空间探索、具身玩乐与沉浸式交互体验等场景。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q14",
+    "q15",
+    "q16",
+    "q17"
+  ]
+}

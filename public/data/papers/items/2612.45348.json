@@ -1,0 +1,122 @@
+{
+  "id": "2612.45348",
+  "arxivId": "2612.45348",
+  "arxivUrl": "https://arxiv.org/abs/2612.45348",
+  "date": "2026-12-29",
+  "title": "CodeWorld-Bench: Evaluating Code-to-Video Pipelines from Scene Construction to Video Synthesis",
+  "englishTitle": "CodeWorld-Bench: Evaluating Code-to-Video Pipelines from Scene Construction to Video Synthesis",
+  "authors": [
+    "Yunqiao Yang",
+    "Yuhao Liu",
+    "Jiale Yuan",
+    "Rongjin Guo",
+    "Dong Liang",
+    "Yanghao Wang",
+    "Ka Chun Leung",
+    "Yiling Kuang",
+    "Hongrui Wang",
+    "Rui Liu",
+    "Hongsheng Li"
+  ],
+  "chapterId": "business",
+  "topic": "Agent 前沿研究",
+  "tags": [
+    "Agent 前沿研究"
+  ],
+  "depth": "structured",
+  "summary": "提出 CodeWorld-Bench，一个面向“代码到视频”全流程的基准，覆盖 6 类任务，同时评测编码智能体构建场景程序的能力与视频生成器对指南的遵循度，并揭示生成器会忠实复现计划中的错误。",
+  "heatScore": 53.7,
+  "githubStars": 23,
+  "hfUpvotes": 19,
+  "codeRepos": [
+    "https://github.com/YiMu-VidGen/CodeWorld-Bench"
+  ],
+  "projectPages": [
+    "https://yimu-vidgen.github.io/CodeWorld-Bench/"
+  ],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.45348.json",
+  "structuredBrief": {
+    "tldr": "提出 CodeWorld-Bench，一个面向“代码到视频”全流程的基准，覆盖 6 类任务，同时评测编码智能体构建场景程序的能力与视频生成器对指南的遵循度，并揭示生成器会忠实复现计划中的错误。",
+    "motivation": "现有 code-to-video 评测只提供参考动画/程序，假定计划已给定，无法衡量“写场景程序”这一本身就是任务一部分的环节；缺少端到端评测“场景构建 → 视频合成”全流程的基准，也无法检验生成器是否真假不分地照搬程序中的错误。",
+    "method": "构建 CodeWorld-Bench：为 6 个任务族的预期镜头配对真实录像与可编辑参考程序；每个程序渲染统一 guide 以在同一镜头下横向比较生成器。通过重放程序检测所请求动作是否发生、相机在各采样时刻捕获内容，并将最终视频分开评估任务完成度与对 guide 的保真度。评测 12 种编码智能体配置与 10 个视频生成器；另设程序编辑对照实验：在每个参考程序中改动一个事件而保持请求不变，用于探测生成器是否复制计划错误。",
+    "result": "在 6 个支持直接生成的生成器上，使用无纹理的智能体自建 guide 可将平均任务得分提高 25.17/100，约为使用参考 guide 增益的三分之二；在 10 个被编辑程序 × 4 个生成器的设置中，31/40 的视频检测出指定违规，而 40 个对照视频中为 0。",
+    "conclusion": "评测应覆盖代码计划与视频合成两个阶段；智能体自建 guide 能显著提升生成质量，但生成器会忠实继承计划缺陷，说明程序级错误检测与中间表示评测是必要环节。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "现有 code-to-video 评测只提供参考动画/程序，假定计划已给定，无法衡量“写场景程序”这一本身就是任务一部分的环节；缺少端到端评测“场景构建 → 视频合成”全流程的基准，也无法检验生成器是否真假不分地照搬程序中的错误。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "构建 CodeWorld-Bench：为 6 个任务族的预期镜头配对真实录像与可编辑参考程序；每个程序渲染统一 guide 以在同一镜头下横向比较生成器。通过重放程序检测所请求动作是否发生、相机在各采样时刻捕获内容，并将最终视频分开评估任务完成度与对 guide 的保真度。评测 12 种编码智能体配置与 10 个视频生成器；另设程序编辑对照实验：在每个参考程序中改动一个事件而保持请求不变，用于探测生成器是否复制计划错误。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "在 6 个支持直接生成的生成器上，使用无纹理的智能体自建 guide 可将平均任务得分提高 25.17/100，约为使用参考 guide 增益的三分之二；在 10 个被编辑程序 × 4 个生成器的设置中，31/40 的视频检测出指定违规，而 40 个对照视频中为 0。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "评测应覆盖代码计划与视频合成两个阶段；智能体自建 guide 能显著提升生成质量，但生成器会忠实继承计划缺陷，说明程序级错误检测与中间表示评测是必要环节。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q9",
+    "q10",
+    "q11",
+    "q12"
+  ]
+}

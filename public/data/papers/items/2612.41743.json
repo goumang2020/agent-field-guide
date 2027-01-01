@@ -1,0 +1,109 @@
+{
+  "id": "2612.41743",
+  "arxivId": "2612.41743",
+  "arxivUrl": "https://arxiv.org/abs/2612.41743",
+  "date": "2026-12-29",
+  "title": "Right Format, Wrong Value: Diagnosing Argument Failures in LLM Tool Use",
+  "englishTitle": "Right Format, Wrong Value: Diagnosing Argument Failures in LLM Tool Use",
+  "authors": [
+    "Akiharu Esashi",
+    "Pawissanutt Lertpongrujikorn",
+    "Mohsen Amini Salehi"
+  ],
+  "chapterId": "thinking",
+  "topic": "Agent 前沿研究",
+  "tags": [
+    "Agent 前沿研究",
+    "foundation_llm",
+    "safety_interp"
+  ],
+  "depth": "structured",
+  "summary": "该论文对LLM工具调用中的参数（argument）级失败进行诊断，区分\"格式/模式违规\"与\"值错误\"，发现模式约束几乎消除结构错误后，参数值错误成为主导残留失败（83%可诊断的模式合法失败含错误值）；并提出参数级归因框架，评估可预测性与激活引导（steering）能否真正修复值错误。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.41743.json",
+  "structuredBrief": {
+    "tldr": "该论文对LLM工具调用中的参数（argument）级失败进行诊断，区分\"格式/模式违规\"与\"值错误\"，发现模式约束几乎消除结构错误后，参数值错误成为主导残留失败（83%可诊断的模式合法失败含错误值）；并提出参数级归因框架，评估可预测性与激活引导（steering）能否真正修复值错误。",
+    "motivation": "工具调用成功执行并不等于满足用户意图：聚合的工具调用准确率掩盖了失败来源是模式（schema）违规还是参数值错误，导致改进方法（如格式约束、激活引导）的实际修复对象不明。",
+    "method": "构建参数级（argument-level）诊断框架，将失败分解为结构/模式违规与参数值错误；在25个模型上比较启用模式约束前后的失败分布；对8个模型做参数级归因统计；并以Llama-3.1-8B-Instruct为案例，检验生成前值正确性是否可预测（探针/归因分析）以及激活引导是否可修复值错误，并区分类型修复与值修复的贡献。",
+    "result": "模式约束消除了几乎所有结构失败，但参数错误依然大量存在；8个模型上的参数级归因显示83%的可诊断模式合法失败包含错误值；值正确性可在生成前预测，但该信号跨参数结构泛化性差；激活引导虽提升总体参数准确率，但净增益来自类型修复，值错误无改善。",
+    "conclusion": "参数值错误是模式合法情形下的主导残留失败，必须采用参数级归因以区分结构性改进与语义修复；该诊断框架可定位主导参数错误类型，并为可靠工具使用的方法设计提供指导。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "工具调用成功执行并不等于满足用户意图：聚合的工具调用准确率掩盖了失败来源是模式（schema）违规还是参数值错误，导致改进方法（如格式约束、激活引导）的实际修复对象不明。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "构建参数级（argument-level）诊断框架，将失败分解为结构/模式违规与参数值错误；在25个模型上比较启用模式约束前后的失败分布；对8个模型做参数级归因统计；并以Llama-3.1-8B-Instruct为案例，检验生成前值正确性是否可预测（探针/归因分析）以及激活引导是否可修复值错误，并区分类型修复与值修复的贡献。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "模式约束消除了几乎所有结构失败，但参数错误依然大量存在；8个模型上的参数级归因显示83%的可诊断模式合法失败包含错误值；值正确性可在生成前预测，但该信号跨参数结构泛化性差；激活引导虽提升总体参数准确率，但净增益来自类型修复，值错误无改善。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "参数值错误是模式合法情形下的主导残留失败，必须采用参数级归因以区分结构性改进与语义修复；该诊断框架可定位主导参数错误类型，并为可靠工具使用的方法设计提供指导。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q1",
+    "q2",
+    "q4",
+    "q5"
+  ]
+}

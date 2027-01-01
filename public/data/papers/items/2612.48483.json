@@ -1,0 +1,112 @@
+{
+  "id": "2612.48483",
+  "arxivId": "2612.48483",
+  "arxivUrl": "https://arxiv.org/abs/2612.48483",
+  "date": "2026-12-31",
+  "title": "Who Pays for a Tie? The Tie-Pattern Law of Harmonic Energy in Priority Coordination",
+  "englishTitle": "Who Pays for a Tie? The Tie-Pattern Law of Harmonic Energy in Priority Coordination",
+  "authors": [
+    "Zhihao Lin",
+    "Lin Wu",
+    "Xinyu Wang",
+    "Yijun Lu",
+    "Chongfeng Wei",
+    "Yoshinobu Kawahara"
+  ],
+  "chapterId": "architecture",
+  "topic": "Agent 强化与决策",
+  "tags": [
+    "Agent 强化与决策",
+    "ml_theory",
+    "rl_agents"
+  ],
+  "depth": "structured",
+  "summary": "证明优先权协调博弈中调和能量的\"平局模式定律\"：随机优先权下，每个智能体的期望调和能量在给定平局结构时是平局对的仿射函数；冲突对内平局计费 (K-2)/6，对共同冲突的第三方各计 (K-1)/6。任何成对平局规则下调和能量是平局概率的显式二次型，由对每个冲突抛公平硬币唯一最小化；随机化平局规则使 log-linear learning 收敛，固定序则游走；定价不改变调和能量但可消除所有纯均衡。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.48483.json",
+  "structuredBrief": {
+    "tldr": "证明优先权协调博弈中调和能量的\"平局模式定律\"：随机优先权下，每个智能体的期望调和能量在给定平局结构时是平局对的仿射函数；冲突对内平局计费 (K-2)/6，对共同冲突的第三方各计 (K-1)/6。任何成对平局规则下调和能量是平局概率的显式二次型，由对每个冲突抛公平硬币唯一最小化；随机化平局规则使 log-linear learning 收敛，固定序则游走；定价不改变调和能量但可消除所有纯均衡。",
+    "motivation": "Hodge 分解已有闭式结论可说明线性秩序博弈中调和部分\"占多少\"，但未刻画调和部分\"位于何处\"、以及哪种设计杠杆（平局规则、定价）能移动它。需要区分哪些是秩序竞争内生的、哪些可由平局机制重新分配、哪些可由定价改变。",
+    "method": "在冲突图上的线性秩序博弈中，对每轮均匀随机优先权与均匀随机平局顺序，导出给定平局结构下各智能体期望调和能量的仿射表达式（平局模式定律），并逐对分解计费；将成对平局规则写入平局概率，得到调和能量的显式二次型并做最小化分析；分析固定序下的位置依赖；考察定价对纯均衡存在性的影响及 log-linear learning 的收敛性；用八车交叉口验证抽象边界。",
+    "result": "平局被计入对冲突内每对 (K-2)/6，计入与双方均冲突的每个第三方 (K-1)/6；固定顺序下计费依赖各智能体位置。二次型在每个冲突上取公平抛硬币时达到全局最小。每个随机化平局规则使 log-linear learning 收敛（固定序下则游走）。定价不改变调和能量，却可移除所有纯均衡。八车交叉口实例中四个 level-k 规则不改变任何冲突处的相对序，只改变各车的减速量，界定了抽象适用边界。",
+    "conclusion": "把秩序竞争的内生不效率与可被平局机制再分配的调和不效率、以及定价可改变的部分明确区分；公平随机的成对平局是最优调和能量分配，同时保证学习收敛，而定价对调和能量无效但会影响均衡存在性。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "Hodge 分解已有闭式结论可说明线性秩序博弈中调和部分\"占多少\"，但未刻画调和部分\"位于何处\"、以及哪种设计杠杆（平局规则、定价）能移动它。需要区分哪些是秩序竞争内生的、哪些可由平局机制重新分配、哪些可由定价改变。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "在冲突图上的线性秩序博弈中，对每轮均匀随机优先权与均匀随机平局顺序，导出给定平局结构下各智能体期望调和能量的仿射表达式（平局模式定律），并逐对分解计费；将成对平局规则写入平局概率，得到调和能量的显式二次型并做最小化分析；分析固定序下的位置依赖；考察定价对纯均衡存在性的影响及 log-linear learning 的收敛性；用八车交叉口验证抽象边界。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "平局被计入对冲突内每对 (K-2)/6，计入与双方均冲突的每个第三方 (K-1)/6；固定顺序下计费依赖各智能体位置。二次型在每个冲突上取公平抛硬币时达到全局最小。每个随机化平局规则使 log-linear learning 收敛（固定序下则游走）。定价不改变调和能量，却可移除所有纯均衡。八车交叉口实例中四个 level-k 规则不改变任何冲突处的相对序，只改变各车的减速量，界定了抽象适用边界。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "把秩序竞争的内生不效率与可被平局机制再分配的调和不效率、以及定价可改变的部分明确区分；公平随机的成对平局是最优调和能量分配，同时保证学习收敛，而定价对调和能量无效但会影响均衡存在性。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q3",
+    "q6",
+    "q7",
+    "q8"
+  ]
+}

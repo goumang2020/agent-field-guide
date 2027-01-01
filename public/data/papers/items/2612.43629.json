@@ -1,0 +1,117 @@
+{
+  "id": "2612.43629",
+  "arxivId": "2612.43629",
+  "arxivUrl": "https://arxiv.org/abs/2612.43629",
+  "date": "2026-12-29",
+  "title": "WorldClaw 2.0: Agentic Generation of Interactive 3D Worlds",
+  "englishTitle": "WorldClaw 2.0: Agentic Generation of Interactive 3D Worlds",
+  "authors": [
+    "Jinpeng Li",
+    "Yuxin Wen",
+    "Keyang Ye",
+    "Hanze Jia",
+    "Yang Li",
+    "Chunchao Guo",
+    "Yonglong Tian"
+  ],
+  "chapterId": "collaboration",
+  "topic": "Agent 前沿研究",
+  "tags": [
+    "Agent 前沿研究"
+  ],
+  "depth": "structured",
+  "summary": "WorldClaw 2.0 是一个多智能体框架，可从文本、参考图像或粗粒度3D几何生成并可迭代修改交互式3D世界：先由 Hy4 制定世界脚本、构建地形并填充资产，再由 GPT-6.3 Astra / Claude Opus 5.5 基于渲染视图精修；同时为可动部件定义关节、为角色生成适配动作，并用 MuJoCo 进行离线校验与实时物理交互。",
+  "heatScore": 52.2,
+  "githubStars": 1514,
+  "codeRepos": [
+    "https://github.com/Tencent-Hunyuan/Hunyuan3D-WorldClaw"
+  ],
+  "projectPages": [
+    "https://tencent-hunyuan.github.io/Hunyuan3D-WorldClaw"
+  ],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.43629.json",
+  "structuredBrief": {
+    "tldr": "WorldClaw 2.0 是一个多智能体框架，可从文本、参考图像或粗粒度3D几何生成并可迭代修改交互式3D世界：先由 Hy4 制定世界脚本、构建地形并填充资产，再由 GPT-6.3 Astra / Claude Opus 5.5 基于渲染视图精修；同时为可动部件定义关节、为角色生成适配动作，并用 MuJoCo 进行离线校验与实时物理交互。",
+    "motivation": "交互式3D世界的创作不仅需要场景布局，还需要物体的可动部件与角色运动以支撑活动。现有生成方法多停留在静态、不可编辑的外观层面，缺乏空间一致性、个体可编辑性与可交互物理属性。",
+    "method": "多智能体流程：(1) Hy4 生成共享世界脚本，构建地形并混合使用生成、检索与程序化建模填充资产；(2) 视觉语言模型（GPT-6.3 Astra / Claude Opus 5.5）依据渲染视图迭代精修场景；(3) 通过关节定义实现可动部件；(4) 为人体、动物、机械类角色适配并生成动作；(5) 使用 MuJoCo 做离线仿真验证与实时探索交互。",
+    "result": "在多样化提示与视觉风格下，可生成空间连贯的环境；细节资产保持单独可编辑，角色能够移动与交互，物体可响应接触与外力。",
+    "conclusion": "将多智能体LLM/VLM规划、资产生成检索与物理仿真（MuJoCo）耦合，可实现可编辑、可交互、物理真实的程序化/生成式3D世界构建。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "交互式3D世界的创作不仅需要场景布局，还需要物体的可动部件与角色运动以支撑活动。现有生成方法多停留在静态、不可编辑的外观层面，缺乏空间一致性、个体可编辑性与可交互物理属性。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "多智能体流程：(1) Hy4 生成共享世界脚本，构建地形并混合使用生成、检索与程序化建模填充资产；(2) 视觉语言模型（GPT-6.3 Astra / Claude Opus 5.5）依据渲染视图迭代精修场景；(3) 通过关节定义实现可动部件；(4) 为人体、动物、机械类角色适配并生成动作；(5) 使用 MuJoCo 做离线仿真验证与实时探索交互。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "在多样化提示与视觉风格下，可生成空间连贯的环境；细节资产保持单独可编辑，角色能够移动与交互，物体可响应接触与外力。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "将多智能体LLM/VLM规划、资产生成检索与物理仿真（MuJoCo）耦合，可实现可编辑、可交互、物理真实的程序化/生成式3D世界构建。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q14",
+    "q15",
+    "q16",
+    "q17"
+  ]
+}

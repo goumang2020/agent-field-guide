@@ -1,0 +1,123 @@
+{
+  "id": "2612.36899",
+  "arxivId": "2612.36899",
+  "arxivUrl": "https://arxiv.org/abs/2612.36899",
+  "date": "2026-12-23",
+  "title": "WorkX: A Privacy-first and Cost-efficient AI Assistant",
+  "englishTitle": "WorkX: A Privacy-first and Cost-efficient AI Assistant",
+  "authors": [
+    "DreamX Team",
+    "Yong Wang",
+    "Xiangxiang Chu",
+    "Ziyu Ma",
+    "Bin He",
+    "Xuecai Hu",
+    "Renda Li",
+    "Yiming Hu",
+    "Hailang Huang",
+    "Fei Wei",
+    "Guangchao Guo",
+    "Zhihao Chen",
+    "Yongjia Yu",
+    "Tongwen Huang"
+  ],
+  "chapterId": "scale",
+  "topic": "Agent 前沿研究",
+  "tags": [
+    "Agent 前沿研究"
+  ],
+  "depth": "structured",
+  "summary": "WorkX 是一个本地-云端混合推理的桌面智能体：每轮根据推理复杂度与工具调用需求选模型，在共享执行历史上维护模型专属工作上下文以支持增量更新，并配合混合精度量化、投机解码、层次化状态缓存与自适应热控提升端侧效率；相比纯云方案，云 token 消耗降 42.61%、API 成本降 38.05%，综合得分从 95.53 降至 86.44，端侧解码加速 2.83x/3.40x。",
+  "heatScore": 53.8,
+  "githubStars": 95,
+  "hfUpvotes": 103,
+  "codeRepos": [
+    "https://github.com/AMAP-ML/WorkX"
+  ],
+  "projectPages": [
+    "https://workx-app.pages.dev/"
+  ],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.36899.json",
+  "structuredBrief": {
+    "tldr": "WorkX 是一个本地-云端混合推理的桌面智能体：每轮根据推理复杂度与工具调用需求选模型，在共享执行历史上维护模型专属工作上下文以支持增量更新，并配合混合精度量化、投机解码、层次化状态缓存与自适应热控提升端侧效率；相比纯云方案，云 token 消耗降 42.61%、API 成本降 38.05%，综合得分从 95.53 降至 86.44，端侧解码加速 2.83x/3.40x。",
+    "motivation": "桌面智能体广泛依赖云端推理，带来数据隐私与推理成本问题；纯端侧模型难以胜任复杂长程任务，因此需要本地与云端能力的互补协作，并应对消费级设备的算力与散热约束。",
+    "method": "(1) 路由机制：每轮依据推理复杂度与预期工具使用选择本地或云端模型；(2) 上下文管理：在共享执行历史之上维护模型专属工作上下文（model-specific working contexts），支持模型切换时的增量上下文更新与不同 token 预算下的适配；(3) 客户端以共享历史为基础提供工具调用与生成产物的统一视图，支持用户实时干预；(4) 端侧加速组合：混合精度量化、投机解码、层次化状态缓存、自适应热控。",
+    "result": "在 9 个模拟多轮对话上对比混合推理与纯云端推理：云端 token 消耗减少 42.61%，估算 API 费用降低 38.05%，平均综合得分由 95.53 降至 86.44；独立端侧测试中，相对 BF16 基线，LFM3-1.7B 解码加速 2.83x，MiniCPM-V-4.7-35B-A3B 加速 3.40x。",
+    "conclusion": "本地-云端协作可在可控的任务性能损失下显著降低桌面智能体的成本与隐私暴露，并通过系统级优化在消费级硬件上实现可用推理速度；该工作验证了混合推理范式在桌面智能体中的可行性与效率-性能权衡空间。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "桌面智能体广泛依赖云端推理，带来数据隐私与推理成本问题；纯端侧模型难以胜任复杂长程任务，因此需要本地与云端能力的互补协作，并应对消费级设备的算力与散热约束。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "(1) 路由机制：每轮依据推理复杂度与预期工具使用选择本地或云端模型；(2) 上下文管理：在共享执行历史之上维护模型专属工作上下文（model-specific working contexts），支持模型切换时的增量上下文更新与不同 token 预算下的适配；(3) 客户端以共享历史为基础提供工具调用与生成产物的统一视图，支持用户实时干预；(4) 端侧加速组合：混合精度量化、投机解码、层次化状态缓存、自适应热控。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "在 9 个模拟多轮对话上对比混合推理与纯云端推理：云端 token 消耗减少 42.61%，估算 API 费用降低 38.05%，平均综合得分由 95.53 降至 86.44；独立端侧测试中，相对 BF16 基线，LFM3-1.7B 解码加速 2.83x，MiniCPM-V-4.7-35B-A3B 加速 3.40x。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "本地-云端协作可在可控的任务性能损失下显著降低桌面智能体的成本与隐私暴露，并通过系统级优化在消费级硬件上实现可用推理速度；该工作验证了混合推理范式在桌面智能体中的可行性与效率-性能权衡空间。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q20",
+    "q21"
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "id": "2612.41569",
+  "arxivId": "2612.41569",
+  "arxivUrl": "https://arxiv.org/abs/2612.41569",
+  "date": "2026-12-29",
+  "title": "MemLoop: Agentic Long-Video Understanding with Active Multimodal Memory",
+  "englishTitle": "MemLoop: Agentic Long-Video Understanding with Active Multimodal Memory",
+  "authors": [
+    "Yifan Jiang",
+    "Jayakrishnan Unnikrishnan",
+    "Rohit Gupta",
+    "Zhimin Chen",
+    "Bhagyashree Puranik",
+    "Rui Zhao"
+  ],
+  "chapterId": "architecture",
+  "topic": "Agent 强化与决策",
+  "tags": [
+    "Agent 强化与决策",
+    "multimodal_vlm",
+    "rl_agents"
+  ],
+  "depth": "structured",
+  "summary": "MemLoop 提出\"采样帧—写入多模态活跃记忆\"的双轮循环智能体框架，仅在上下文中保留压缩记忆而非全部采样帧，从而以极小上下文增长覆盖更长视频；配套 MemLoop-Traj-60K 冷启动 SFT、MemLoop-97K 强化学习数据及 Loop-Aligned GRPO (LA-GRPO)，在四个长视频基准上平均提升 Qwen2.5-VL-7B/Qwen3-VL-8B 12.0%/10.2%，达到智能体方法 SOTA 并超越 10 倍参数量模型。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.41569.json",
+  "structuredBrief": {
+    "tldr": "MemLoop 提出\"采样帧—写入多模态活跃记忆\"的双轮循环智能体框架，仅在上下文中保留压缩记忆而非全部采样帧，从而以极小上下文增长覆盖更长视频；配套 MemLoop-Traj-60K 冷启动 SFT、MemLoop-97K 强化学习数据及 Loop-Aligned GRPO (LA-GRPO)，在四个长视频基准上平均提升 Qwen2.5-VL-7B/Qwen3-VL-8B 12.0%/10.2%，达到智能体方法 SOTA 并超越 10 倍参数量模型。",
+    "motivation": "长视频理解中证据分散且存在长程时序依赖，受限于模型上下文长度。现有智能体范式存在两难：文本检索式先离线把视频转成文本再检索，容易丢失视觉证据；帧检索式在推理过程中调用工具采样关键帧，但同样上下文预算下覆盖的视频范围远小于前者。因此需要一种兼顾\"视觉保真\"与\"长时程覆盖\"的框架。",
+    "method": "提出 MemLoop 框架：循环执行两轮——采样轮（基于当前问题/记忆采样与问题相关的视频帧）与记忆轮（把视觉证据写入可主动更新的外部多模态记忆）。跨循环仅保留记忆、清空已采样帧，实现覆盖度扩展而上下文几乎不增长。训练方面构建数据合成流水线生成 MemLoop-Traj-60K（SFT 冷启动）与 MemLoop-97K（RL 训练）；提出 Loop-Aligned GRPO（LA-GRPO），按循环索引对 rollout 的各循环分组以实现更细粒度信用分配，并对逐步接近证据的循环给予奖励。",
+    "result": "在四个长视频理解基准上，MemLoop 使 Qwen2.5-VL-7B 与 Qwen3-VL-8B 平均提升 12.0% 与 10.2%，在所有基准的智能体模型中取得 SOTA，甚至超过参数量大 10 倍的模型。消融验证了 LA-GRPO 与双轮循环框架设计的有效性，并表明在长视频上 MemLoop 访问的视觉信息量超过其上下文所能容纳的上限。",
+    "conclusion": "以\"外部活跃多模态记忆 + 双轮循环\"替代长上下文堆叠，是解决长视频理解中证据覆盖与上下文预算矛盾的有效路径；配以轨迹级数据合成与循环对齐的 GRPO 信用分配，可在中小规模 VLM 上取得显著且可泛化的性能增益。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "长视频理解中证据分散且存在长程时序依赖，受限于模型上下文长度。现有智能体范式存在两难：文本检索式先离线把视频转成文本再检索，容易丢失视觉证据；帧检索式在推理过程中调用工具采样关键帧，但同样上下文预算下覆盖的视频范围远小于前者。因此需要一种兼顾\"视觉保真\"与\"长时程覆盖\"的框架。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "提出 MemLoop 框架：循环执行两轮——采样轮（基于当前问题/记忆采样与问题相关的视频帧）与记忆轮（把视觉证据写入可主动更新的外部多模态记忆）。跨循环仅保留记忆、清空已采样帧，实现覆盖度扩展而上下文几乎不增长。训练方面构建数据合成流水线生成 MemLoop-Traj-60K（SFT 冷启动）与 MemLoop-97K（RL 训练）；提出 Loop-Aligned GRPO（LA-GRPO），按循环索引对 rollout 的各循环分组以实现更细粒度信用分配，并对逐步接近证据的循环给予奖励。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "在四个长视频理解基准上，MemLoop 使 Qwen2.5-VL-7B 与 Qwen3-VL-8B 平均提升 12.0% 与 10.2%，在所有基准的智能体模型中取得 SOTA，甚至超过参数量大 10 倍的模型。消融验证了 LA-GRPO 与双轮循环框架设计的有效性，并表明在长视频上 MemLoop 访问的视觉信息量超过其上下文所能容纳的上限。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "以\"外部活跃多模态记忆 + 双轮循环\"替代长上下文堆叠，是解决长视频理解中证据覆盖与上下文预算矛盾的有效路径；配以轨迹级数据合成与循环对齐的 GRPO 信用分配，可在中小规模 VLM 上取得显著且可泛化的性能增益。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q3",
+    "q6",
+    "q7",
+    "q8"
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "id": "2612.45391",
+  "arxivId": "2612.45391",
+  "arxivUrl": "https://arxiv.org/abs/2612.45391",
+  "date": "2026-12-29",
+  "title": "Reelvolve: Recursively Self-Evolving Code-Video Agents",
+  "englishTitle": "Reelvolve: Recursively Self-Evolving Code-Video Agents",
+  "authors": [
+    "Merrick Lei",
+    "Yujia Zhang",
+    "Longbin Ji",
+    "Kaifei Wang",
+    "Xiaodi Li",
+    "Le Wang",
+    "Quande Liu",
+    "Xi Chen"
+  ],
+  "chapterId": "business",
+  "topic": "Agent 前沿研究",
+  "tags": [
+    "Agent 前沿研究"
+  ],
+  "depth": "structured",
+  "summary": "提出 Reelvolve：让\"代码—视频\"混合智能体通过递归自我进化，把代码从\"描述创意\"扩展为\"做受控实验并沉淀可复用生产策略\"，从而自适应地决定代码与视频模型之间的控制分工，缓解欠跟随/过跟随问题；并构建 CVRSI-Bench 评测递归自我改进。",
+  "heatScore": 55,
+  "githubStars": 23,
+  "hfUpvotes": 76,
+  "codeRepos": [
+    "https://github.com/merrick-lei/reelvolve"
+  ],
+  "projectPages": [
+    "https://reelvolve.github.io/"
+  ],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.45391.json",
+  "structuredBrief": {
+    "tldr": "提出 Reelvolve：让\"代码—视频\"混合智能体通过递归自我进化，把代码从\"描述创意\"扩展为\"做受控实验并沉淀可复用生产策略\"，从而自适应地决定代码与视频模型之间的控制分工，缓解欠跟随/过跟随问题；并构建 CVRSI-Bench 评测递归自我改进。",
+    "motivation": "代码-视频智能体用 3D 程序编排场景并渲染代理视频（proxy video）来引导视频生成模型，但二者协作存在双重困境：视频既可能偏离代码指定的交互时序（under-following），又可能忠实复刻代理视频的粗糙外观（over-following）。因此\"代码应当显式控制什么、控制到什么程度、如何把约束传给视频模型\"难以通过人工设计的通用策略确定。作者希望让这种控制权划分随经验自动演化。",
+    "method": "Reelvolve 框架：1）把代码的角色从\"表达单个场景的创作意图\"扩展为\"支持对视频生成的受控实验，并编码可跨任务共享、可进化的生产策略\"；2）在分层程序进化空间中，智能体依据自身实验证据选择修订粒度——精炼行为指令、开发可复用工具、或重构工作流，以同时改进场景构建与视频条件化；3）采用程序与知识的双重继承机制，保留已验证的生产能力与探索中获得的经验洞察；4）提出 CVRSI-Bench 用于评测代码-视频智能体的递归自我改进能力。",
+    "result": "进化后 Reelvolve 同时提升时空控制与视频质量；总体得分相较初始智能体分别提升 7.1%（MiniMax H3）与 6.0%（Seedance 2.5）。",
+    "conclusion": "验证了\"代码-视频智能体的递归自我进化\"路线可行：通过程序级受控实验与可进化生产策略，可自适应地学习代码与视频模型之间的控制分工，并在新基准 CVRSI-Bench 上获得稳定增益，为智能体自我改进与视频生成可控性提供了统一的框架与评测手段。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "代码-视频智能体用 3D 程序编排场景并渲染代理视频（proxy video）来引导视频生成模型，但二者协作存在双重困境：视频既可能偏离代码指定的交互时序（under-following），又可能忠实复刻代理视频的粗糙外观（over-following）。因此\"代码应当显式控制什么、控制到什么程度、如何把约束传给视频模型\"难以通过人工设计的通用策略确定。作者希望让这种控制权划分随经验自动演化。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "Reelvolve 框架：1）把代码的角色从\"表达单个场景的创作意图\"扩展为\"支持对视频生成的受控实验，并编码可跨任务共享、可进化的生产策略\"；2）在分层程序进化空间中，智能体依据自身实验证据选择修订粒度——精炼行为指令、开发可复用工具、或重构工作流，以同时改进场景构建与视频条件化；3）采用程序与知识的双重继承机制，保留已验证的生产能力与探索中获得的经验洞察；4）提出 CVRSI-Bench 用于评测代码-视频智能体的递归自我改进能力。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "进化后 Reelvolve 同时提升时空控制与视频质量；总体得分相较初始智能体分别提升 7.1%（MiniMax H3）与 6.0%（Seedance 2.5）。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "验证了\"代码-视频智能体的递归自我进化\"路线可行：通过程序级受控实验与可进化生产策略，可自适应地学习代码与视频模型之间的控制分工，并在新基准 CVRSI-Bench 上获得稳定增益，为智能体自我改进与视频生成可控性提供了统一的框架与评测手段。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q9",
+    "q10",
+    "q11",
+    "q12"
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "id": "2612.39200",
+  "arxivId": "2612.39200",
+  "arxivUrl": "https://arxiv.org/abs/2612.39200",
+  "date": "2026-12-24",
+  "title": "See2Work: Benchmarking Working Agents in Realistic Visual Workspaces",
+  "englishTitle": "See2Work: Benchmarking Working Agents in Realistic Visual Workspaces",
+  "authors": [
+    "Zhen Fang",
+    "Xinyu Liu",
+    "Zhiming Zhang",
+    "Yiran Zhu",
+    "Qisheng Su",
+    "Haodong Li",
+    "Yongxuan Lv",
+    "Ziyan Liu",
+    "Kou Shi",
+    "Yixuan Ye",
+    "Zehui Chen",
+    "Lin Chen"
+  ],
+  "chapterId": "business",
+  "topic": "Agent 前沿研究",
+  "tags": [
+    "Agent 前沿研究"
+  ],
+  "depth": "structured",
+  "summary": "提出 See2Work 基准，含 9 个职业领域、24 个场景的 120 个视觉工作任务，评测工作型智能体从图像/视频证据到专业交付物的端到端能力。9 组模型-框架配置的 rubric 通过率为 46.3%–68.9%，但仅 2.5%–11.7% 的任务满足全部标准，显示\"部分完成\"与\"完整专业交付\"间存在显著差距。",
+  "heatScore": 42.5,
+  "githubStars": 10,
+  "hfUpvotes": 23,
+  "codeRepos": [
+    "https://github.com/CostaliyA/See2Work"
+  ],
+  "projectPages": [
+    "https://see2work.github.io/"
+  ],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.39200.json",
+  "structuredBrief": {
+    "tldr": "提出 See2Work 基准，含 9 个职业领域、24 个场景的 120 个视觉工作任务，评测工作型智能体从图像/视频证据到专业交付物的端到端能力。9 组模型-框架配置的 rubric 通过率为 46.3%–68.9%，但仅 2.5%–11.7% 的任务满足全部标准，显示\"部分完成\"与\"完整专业交付\"间存在显著差距。",
+    "motivation": "现有智能体评测多聚焦单轮输入理解或文本流畅度，无法衡量真实工作场景所需的多材料整合、跨阶段决策延续以及满足专业规范的结构化交付物生成能力；因此需要一个以职业需求为起点、以可用工作产物为评估对象的视觉工作智能体基准。",
+    "method": "构建流程自职业需求出发：搭建真实工作区 → 检视材料内容并建立证据图谱（evidence maps）→ 由证据图谱支撑任务设计、公开查询与评分 rubric，并对证据、任务分配及评估标准做人工审核。每个任务附带与其工作流匹配的 production skill。评测面向最终产物，采用有效性检查、内容评估与双智能体功能验证，判定不一致时由更强模型独立裁决。",
+    "result": "覆盖 9 个职业领域、24 个场景的 120 个视觉任务；9 组模型-框架配置 rubric 通过率区间为 46.3%–68.9%，但全部标准均满足的任务比例仅 2.5%–11.7%。",
+    "conclusion": "当前智能体在专业工作交付上仍以\"部分满足\"为主，端到端完整交付能力不足；See2Work 以证据图谱锚定评分、以产物为中心评测，为衡量并提升真实工作场景下的视觉智能体提供了可复用的评测范式。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "现有智能体评测多聚焦单轮输入理解或文本流畅度，无法衡量真实工作场景所需的多材料整合、跨阶段决策延续以及满足专业规范的结构化交付物生成能力；因此需要一个以职业需求为起点、以可用工作产物为评估对象的视觉工作智能体基准。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "构建流程自职业需求出发：搭建真实工作区 → 检视材料内容并建立证据图谱（evidence maps）→ 由证据图谱支撑任务设计、公开查询与评分 rubric，并对证据、任务分配及评估标准做人工审核。每个任务附带与其工作流匹配的 production skill。评测面向最终产物，采用有效性检查、内容评估与双智能体功能验证，判定不一致时由更强模型独立裁决。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "覆盖 9 个职业领域、24 个场景的 120 个视觉任务；9 组模型-框架配置 rubric 通过率区间为 46.3%–68.9%，但全部标准均满足的任务比例仅 2.5%–11.7%。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "当前智能体在专业工作交付上仍以\"部分满足\"为主，端到端完整交付能力不足；See2Work 以证据图谱锚定评分、以产物为中心评测，为衡量并提升真实工作场景下的视觉智能体提供了可复用的评测范式。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q9",
+    "q10",
+    "q11",
+    "q12"
+  ]
+}

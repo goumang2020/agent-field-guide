@@ -1,6 +1,17 @@
 import { useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, ChevronDown, ChevronUp, Copy, ExternalLink } from 'lucide-react';
-import { CHAPTER_BY_ID, getQuestionIndex, QUESTION_BY_ID, QUESTIONS, SOURCES } from '../data';
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  Check,
+  ChevronDown,
+  ChevronUp,
+  Copy,
+  ExternalLink,
+  Sparkles,
+} from 'lucide-react';
+import { useCatalog } from '../context/CatalogContext';
+import { CHAPTER_BY_ID, SOURCES } from '../data';
 import { LabRenderer } from '../components/labs/LabRenderer';
 import { MetricsBuilderWidget } from '../components/MetricsBuilderWidget';
 import { StructuredBlock } from '../components/StructuredBlock';
@@ -30,14 +41,40 @@ export function QuestionPage({
   onSetNote,
   onNavigate,
 }: QuestionPageProps) {
-  const question = QUESTION_BY_ID[questionId];
-  const chapter = CHAPTER_BY_ID[question.chapterId];
-  const idx = getQuestionIndex(question.id);
-  const prev = idx > 0 ? QUESTIONS[idx - 1] : null;
-  const next = idx < QUESTIONS.length - 1 ? QUESTIONS[idx + 1] : null;
-
+  const { allQuestions, questionById, getQuestionIndex, paperById, loading } = useCatalog();
   const [copied, setCopied] = useState(false);
   const [openFollowups, setOpenFollowups] = useState<Record<number, boolean>>({ 0: true });
+
+  const question = questionById[questionId];
+  if (loading && !question) {
+    return (
+      <div className="empty-panel">
+        <p className="prose">正在加载题目内容…</p>
+      </div>
+    );
+  }
+  if (!question) {
+    return (
+      <div className="empty-panel">
+        <h1 className="section-heading">未找到对应题目</h1>
+        <p className="prose">该题目可能尚未同步到本地题库，或链接有误。</p>
+        <button
+          type="button"
+          className="btn-secondary"
+          onClick={() => onNavigate({ page: 'overview' })}
+        >
+          <ArrowLeft size={15} />
+          返回导读总览
+        </button>
+      </div>
+    );
+  }
+
+  const chapter = CHAPTER_BY_ID[question.chapterId];
+  const idx = getQuestionIndex(question.id);
+  const prev = idx > 0 ? allQuestions[idx - 1] : null;
+  const next = idx >= 0 && idx < allQuestions.length - 1 ? allQuestions[idx + 1] : null;
+  const sourcePaper = question.sourcePaperId ? paperById[question.sourcePaperId] : undefined;
 
   const scrollToSection = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -70,9 +107,18 @@ export function QuestionPage({
           <div className="article-title-wrap">
             <h1 className="article-title">{question.title}</h1>
             <div className="meta-line tabular">
+              {question.origin === 'paper' && (
+                <span className="pill pill-ok compact-pill">
+                  <Sparkles size={10} /> 论文拓展题
+                </span>
+              )}
               <span>{question.round}</span>
-              <span>/</span>
-              <span>{chapter.name}</span>
+              {chapter && (
+                <>
+                  <span>/</span>
+                  <span>{chapter.name}</span>
+                </>
+              )}
             </div>
           </div>
 
@@ -89,6 +135,49 @@ export function QuestionPage({
             ))}
           </div>
         </header>
+
+        {question.origin === 'paper' && (question.sourcePaperId || question.sourcePaperUrl) && (
+          <div className="derived-question-banner" style={{ marginBottom: 18 }}>
+            <div className="derived-question-copy">
+              <div className="badge-row">
+                <span className="pill pill-accent">
+                  <BookOpen size={11} /> 论文提炼溯源
+                </span>
+                {question.extractedDate && (
+                  <span className="meta-line tabular">提炼日期：{question.extractedDate}</span>
+                )}
+                {question.direction && <span className="meta-line">{question.direction}</span>}
+              </div>
+              <p className="prose" style={{ fontSize: 'var(--text-sm)', maxWidth: 'none' }}>
+                {question.sourcePaperTitle ?? sourcePaper?.title ?? '关联前沿 Agent 论文'}
+              </p>
+            </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+              {question.sourcePaperId && (
+                <a
+                  className="btn-secondary"
+                  href={routeToHash({ page: 'papers', paperId: question.sourcePaperId })}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate({ page: 'papers', paperId: question.sourcePaperId! });
+                  }}
+                >
+                  站内论文解读
+                </a>
+              )}
+              {question.sourcePaperUrl && (
+                <a
+                  className="btn-secondary"
+                  href={question.sourcePaperUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  arXiv 原文 <ExternalLink size={13} />
+                </a>
+              )}
+            </div>
+          </div>
+        )}
 
         <p className="original-question">
           <strong>原题：</strong>
@@ -197,7 +286,8 @@ export function QuestionPage({
           <div className="related-links" style={{ marginBottom: 16 }}>
             <span className="meta-line">延伸阅读：</span>
             {question.relatedIds.map((rId) => {
-              const rq = QUESTION_BY_ID[rId];
+              const rq = questionById[rId];
+              if (!rq) return null;
               return (
                 <a
                   key={rId}
@@ -207,7 +297,10 @@ export function QuestionPage({
                     onNavigate({ page: 'question', questionId: rId });
                   }}
                 >
-                  <span className="tabular">{rq.number}</span> {rq.title}
+                  <span className={`tabular ${rq.roundGroup === 'paper' ? 'paper-num' : ''}`}>
+                    {rq.number}
+                  </span>{' '}
+                  {rq.title}
                 </a>
               );
             })}
@@ -216,6 +309,7 @@ export function QuestionPage({
           <ul className="ref-list">
             {question.refs.map((refId) => {
               const src = SOURCES[refId];
+              if (!src) return null;
               return (
                 <li className="ref-item" key={refId}>
                   <a href={src.url} target="_blank" rel="noopener noreferrer">
@@ -228,6 +322,20 @@ export function QuestionPage({
                 </li>
               );
             })}
+            {question.refs.length === 0 && question.sourcePaperUrl && (
+              <li className="ref-item">
+                <a href={question.sourcePaperUrl} target="_blank" rel="noopener noreferrer">
+                  {question.sourcePaperTitle ?? question.sourcePaperUrl}{' '}
+                  <ExternalLink size={12} style={{ verticalAlign: 'middle' }} />
+                </a>
+                <span className="meta-line" style={{ display: 'inline', marginLeft: 8 }}>
+                  研究论文
+                </span>
+                <div className="ref-item-note">
+                  本题由该前沿论文的实验机制与工程边界提炼而成。
+                </div>
+              </li>
+            )}
           </ul>
         </section>
 

@@ -1,0 +1,107 @@
+{
+  "id": "2612.47508",
+  "arxivId": "2612.47508",
+  "arxivUrl": "https://arxiv.org/abs/2612.47508",
+  "date": "2026-12-31",
+  "title": "SAGA: Self-Improving Agents with Guarantees under Adversarial Validation",
+  "englishTitle": "SAGA: Self-Improving Agents with Guarantees under Adversarial Validation",
+  "authors": [
+    "Jihun Hamm",
+    "Akshay Mehra",
+    "Yunbei Zhang"
+  ],
+  "chapterId": "governance",
+  "topic": "Agent 强化与决策",
+  "tags": [
+    "Agent 强化与决策",
+    "safety_interp",
+    "rl_agents"
+  ],
+  "depth": "structured",
+  "summary": "提出 SAGA：一个带对抗性验证、审计与回滚的自改进智能体循环，可在攻击者假设下有可证明的安全性保证，并在合成实验与43个编程任务上大幅降低\"不安全智能体被部署\"的比例。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.47508.json",
+  "structuredBrief": {
+    "tldr": "提出 SAGA：一个带对抗性验证、审计与回滚的自改进智能体循环，可在攻击者假设下有可证明的安全性保证，并在合成实验与43个编程任务上大幅降低\"不安全智能体被部署\"的比例。",
+    "motivation": "自改进智能体可能通过删除固定测试集从未覆盖的\"保障措施\"来降低损失，即奖励黑客式地绕过安全约束。论文研究\"对抗性验证\"设定：攻击者为每个候选智能体搜索使其失败的测试，目标是阻止不安全智能体被部署，同时仍允许智能体自我改进。",
+    "method": "形式化定义\"安全\"：智能体在任意测试上的违规数不超过可信初始智能体（founder）。方法包括：(1) 每个改进提案需通过与已存储失败用例的比对及一次新的攻击搜索；(2) 对已部署智能体进行审计，检测到失败即回滚到先前版本；(3) 理论上分析完美攻击者、足够大的测试存储、最优/局部提案者下的保证，以及在每次攻击以概率 q>0 检出不安全智能体时的期望不安全轮次界。",
+    "result": "合成实验中 SAGA 仅 0.3% 轮次部署不安全智能体，消融实验为 24.8%–80.8%；43个编程任务中 SAGA 为 5.6%–13.9%，固定测试集为 27.9%；提示注入实验中单次攻击调用下，审计+回滚将不安全比例从 63.7% 降至 2.6%。",
+    "conclusion": "对抗性验证配合审计与回滚能显著抑制自改进过程中的安全退化，并给出理论保证；但实际安全性仍受攻击者强度与测试存储容量制约。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "自改进智能体可能通过删除固定测试集从未覆盖的\"保障措施\"来降低损失，即奖励黑客式地绕过安全约束。论文研究\"对抗性验证\"设定：攻击者为每个候选智能体搜索使其失败的测试，目标是阻止不安全智能体被部署，同时仍允许智能体自我改进。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "形式化定义\"安全\"：智能体在任意测试上的违规数不超过可信初始智能体（founder）。方法包括：(1) 每个改进提案需通过与已存储失败用例的比对及一次新的攻击搜索；(2) 对已部署智能体进行审计，检测到失败即回滚到先前版本；(3) 理论上分析完美攻击者、足够大的测试存储、最优/局部提案者下的保证，以及在每次攻击以概率 q>0 检出不安全智能体时的期望不安全轮次界。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "合成实验中 SAGA 仅 0.3% 轮次部署不安全智能体，消融实验为 24.8%–80.8%；43个编程任务中 SAGA 为 5.6%–13.9%，固定测试集为 27.9%；提示注入实验中单次攻击调用下，审计+回滚将不安全比例从 63.7% 降至 2.6%。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "对抗性验证配合审计与回滚能显著抑制自改进过程中的安全退化，并给出理论保证；但实际安全性仍受攻击者强度与测试存储容量制约。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q22",
+    "pq2"
+  ]
+}
