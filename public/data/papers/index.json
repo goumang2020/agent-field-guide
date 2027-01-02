@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T00:24:49.495Z",
+  "updatedAt": "2027-01-02T06:55:13.426Z",
   "sourceStats": [
     {
       "sourceId": "mulan-analysis",
@@ -7,7 +7,7 @@
       "siteUrl": "https://shibing624.github.io/ai-paper-analysis/",
       "repo": "shibing624/ai-paper-analysis",
       "count": 30,
-      "lastFetchedAt": "2027-01-02T00:22:07.549Z",
+      "lastFetchedAt": "2027-01-02T06:55:13.426Z",
       "status": "ok"
     },
     {
@@ -16,7 +16,7 @@
       "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
       "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
       "count": 40,
-      "lastFetchedAt": "2027-01-02T00:22:07.549Z",
+      "lastFetchedAt": "2027-01-02T06:55:13.426Z",
       "status": "ok"
     },
     {
@@ -24,8 +24,8 @@
       "sourceName": "AI Paper Daily",
       "siteUrl": "https://alloevil.github.io/AI-Paper-Daily/",
       "repo": "alloevil/AI-Paper-Daily",
-      "count": 12,
-      "lastFetchedAt": "2027-01-02T00:22:07.549Z",
+      "count": 10,
+      "lastFetchedAt": "2027-01-02T06:55:13.426Z",
       "status": "ok"
     }
   ],
@@ -82,7 +82,7 @@
         "Mir Arshad Ali Talpur"
       ],
       "chapterId": "scale",
-      "topic": "每日精选 Agent",
+      "topic": "Agent 前沿研究",
       "tags": [
         "Agent 前沿研究",
         "safety_interp",

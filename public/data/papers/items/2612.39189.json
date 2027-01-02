@@ -25,6 +25,7 @@
     }
   ],
   "detailPath": "data/papers/items/2612.39189.json",
+  "derivedQuestionId": "pq4",
   "blocks": [
     {
       "kind": "paragraph",
@@ -1194,11 +1195,9 @@
     }
   ],
   "relatedQuestionIds": [
-    "pq4",
-    "q2",
-    "q4",
-    "q5",
-    "q19"
-  ],
-  "derivedQuestionId": "pq4"
+    "q3",
+    "q6",
+    "q7",
+    "q8"
+  ]
 }

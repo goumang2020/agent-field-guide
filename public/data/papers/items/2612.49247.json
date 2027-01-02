@@ -9,7 +9,7 @@
     "Mir Arshad Ali Talpur"
   ],
   "chapterId": "scale",
-  "topic": "每日精选 Agent",
+  "topic": "Agent 前沿研究",
   "tags": [
     "Agent 前沿研究",
     "safety_interp",
@@ -51,7 +51,7 @@
     {
       "kind": "heading",
       "level": 2,
-      "text": "论文摘要与推荐线索",
+      "text": "研究动机",
       "id": "psec-0"
     },
     {
@@ -59,7 +59,52 @@
       "runs": [
         {
           "type": "text",
-          "text": "Organisations that run AI agents in regulated work must keep automatic records of what the agents did (EU AI Act Art. 12), protect them against tampering and deletion (DORA), erase personal data on re..."
+          "text": "受监管组织运行 AI 智能体时必须同时满足自动化记录（AI Act Art.12）、防篡改与防删除（DORA）、按需删除个人数据（GDPR Art.17）、人类控制（AI Act Art.14）与固定时限事故上报等义务；现有可观测性平台（Arize Phoenix、Langfuse）既不报告被编辑或删除的轨迹，也不提供独立验证记录的手段，缺乏可验证的合规审计能力。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "对 ZizkaDB 的每个核心特性做义务映射与11项实验：(1) 17类数据库写方篡改的分类检测矩阵；(2) 删除后在行、索引、向量、缓存、日志与后续导出中的清除验证，并量化文件残留、WAL 与旧备份中的字节存留；(3) 因果链与历史状态精确重建；(4) 智能体挂起后50次试验无后续动作、中位5ms内停止，身份提供商撤销后8ms内访问终止；(5) 千万事件离线验证的效率与内存占用测量；并披露两个任何检查都无法捕获的攻击。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "服务器自身校验检出7/17类篡改，离线验证器检出9类，审计方保留导出时验证器可检出15类；删除在逻辑层全面生效但字节仍残留于数据库文件（需 VACUUM FULL）、WAL 与旧备份；挂起50次试验均未继续行动，中位停止时间5ms，撤销后8ms内断权；千万事件离线验证耗时189s、内存58MB；共发现5个缺陷且发表于前已修复，包括 DORA 最终报告事故时钟在8.2%情形下超时、以及验证器无法发现伪装为已删除的事件；Phoenix 与 Langfuse 既未报告被编辑/删除的轨迹，也无法独立校验记录。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "智能体原生合规数据库可将法定记录、可验证删除、人类控制与事故上报落地为可测量、可独立审计的工程保证；但需明确披露不可检测攻击面与物理层删除残留边界，并配套审计方保留导出与独立验证器。全部脚本与原始结果开源，便于复现与后续监管对齐。"
         }
       ]
     }
