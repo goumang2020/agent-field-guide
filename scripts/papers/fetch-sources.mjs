@@ -1,3 +1,4 @@
+import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -23,6 +24,51 @@ const DW_HEAT_LIMIT = 25;
 const DW_DAILY_LIMIT = 15;
 const ALLOEVIL_DAYS_LIMIT = 3;
 
+let cachedGhToken = null;
+function getGhAuthToken() {
+  if (cachedGhToken !== null) return cachedGhToken;
+  if (process.env.GH_TOKEN) return (cachedGhToken = process.env.GH_TOKEN);
+  if (process.env.GITHUB_TOKEN) return (cachedGhToken = process.env.GITHUB_TOKEN);
+  try {
+    cachedGhToken = execSync('gh auth token', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  } catch {
+    cachedGhToken = '';
+  }
+  return cachedGhToken;
+}
+
+async function fetchGithubApiFallback(url, fetchImpl = fetch) {
+  const token = getGhAuthToken();
+  const rawMatch = url.match(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^/]+)\/(.+)$/);
+  if (rawMatch) {
+    const [, owner, repo, ref, rawPath] = rawMatch;
+    const decodedPath = decodeURIComponent(rawPath);
+    const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${decodedPath}?ref=${encodeURIComponent(ref)}`;
+    const headers = {
+      'User-Agent': USER_AGENT,
+      'Accept': 'application/vnd.github.raw',
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    };
+    const res = await fetchImpl(apiUrl, { headers });
+    if (!res.ok) throw new Error(`GitHub API HTTP ${res.status} for ${apiUrl}`);
+    return await res.text();
+  }
+  if (url === UPSTREAM_SOURCES.alloevil.siteUrl || url.startsWith('https://alloevil.github.io/')) {
+    const apiUrl = `https://api.github.com/repos/${UPSTREAM_SOURCES.alloevil.repo}/contents/docs`;
+    const headers = {
+      'User-Agent': USER_AGENT,
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    };
+    const res = await fetchImpl(apiUrl, { headers });
+    if (!res.ok) throw new Error(`GitHub API HTTP ${res.status} for ${apiUrl}`);
+    const files = await res.json();
+    if (Array.isArray(files)) {
+      return files.map((f) => `<a href="${f.name.replace(/\.md$/, '.html')}">`).join('\n');
+    }
+  }
+  throw new Error(`No GitHub API fallback for ${url}`);
+}
+
 async function fetchWithRetry(url, { timeoutMs = 15000, retries = 2, fetchImpl = fetch } = {}) {
   let lastErr;
   for (let attempt = 0; attempt <= retries; attempt += 1) {
@@ -39,6 +85,11 @@ async function fetchWithRetry(url, { timeoutMs = 15000, retries = 2, fetchImpl =
       return await res.text();
     } catch (err) {
       lastErr = err;
+      try {
+        return await fetchGithubApiFallback(url, fetchImpl);
+      } catch {
+        // fallback failed, continue retry
+      }
       if (attempt < retries) {
         await new Promise((r) => setTimeout(r, 400 * (attempt + 1)));
       }

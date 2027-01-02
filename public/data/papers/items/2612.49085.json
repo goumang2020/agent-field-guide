@@ -20,8 +20,8 @@
   ],
   "depth": "structured",
   "summary": "提出 TRELLIS.3：首个面向智能体工作流的统一 3D 生成基础模型，将粗生成、细节细化、补全、局部编辑、场景扩展、部件合成等各类 3D 操作统一建模为\"指定空间域上的条件几何生成\"，用一个模型配合不同域/分辨率/条件即可覆盖。模型采用无 VAE 的局部-全局 3D Diffusion Transformer，在显式表面位移场上做流匹配，支持开放与非流形拓扑，且不重编码未改动区域避免漂移；在图像到 3D 质量上达到 SOTA，并可由智能体在推理期自由组合出超高分辨率资产生成、大场景生成、参考引导部件分解、多轮编辑与生成式 3D 重建等工作流。",
-  "heatScore": 45.7,
-  "githubStars": 334,
+  "heatScore": 56.7,
+  "githubStars": 903,
   "codeRepos": [
     "https://github.com/microsoft/TRELLIS.3"
   ],

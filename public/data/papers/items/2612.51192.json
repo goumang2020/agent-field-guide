@@ -1,0 +1,53 @@
+{
+  "id": "2612.51192",
+  "arxivId": "2612.51192",
+  "arxivUrl": "https://arxiv.org/abs/2612.51192",
+  "date": "2027-01-01",
+  "title": "DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models",
+  "englishTitle": "DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models",
+  "authors": [],
+  "chapterId": "business",
+  "topic": "每日精选 Agent",
+  "tags": [
+    "HF Daily",
+    "每日精选 Agent"
+  ],
+  "depth": "structured",
+  "summary": "We aim to unlock the full potential of world-action models (WAMs) in transferring their rich video knowledge of physical interactions and language grounding to robotic actions, particularly for genera...",
+  "hfUpvotes": 24,
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "ai-paper-daily",
+      "sourceName": "AI Paper Daily",
+      "repo": "alloevil/AI-Paper-Daily",
+      "siteUrl": "https://alloevil.github.io/AI-Paper-Daily/2027-01-01.html",
+      "kind": "daily-pick"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.51192.json",
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "论文摘要与推荐线索",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "We aim to unlock the full potential of world-action models (WAMs) in transferring their rich video knowledge of physical interactions and language grounding to robotic actions, particularly for genera..."
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q9",
+    "q10",
+    "q11",
+    "q12"
+  ]
+}

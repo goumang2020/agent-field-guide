@@ -1,0 +1,114 @@
+{
+  "id": "2612.49894",
+  "arxivId": "2612.49894",
+  "arxivUrl": "https://arxiv.org/abs/2612.49894",
+  "date": "2027-01-01",
+  "title": "The First Tap Is Personal: Stage-Aware Personalization for Small Mobile GUI Agents",
+  "englishTitle": "The First Tap Is Personal: Stage-Aware Personalization for Small Mobile GUI Agents",
+  "authors": [
+    "Jiaxing Zhao",
+    "Qian Zha",
+    "Jifeng Hu",
+    "Shaoteng Liu",
+    "Hanwen Wang",
+    "Yuzhen Lei",
+    "Shuangxue Liu",
+    "Haoran Zhang",
+    "Hongbin Xie",
+    "Xuan Song"
+  ],
+  "chapterId": "service",
+  "topic": "Agent 强化与决策",
+  "tags": [
+    "Agent 强化与决策",
+    "rl_agents",
+    "embodied_world"
+  ],
+  "depth": "structured",
+  "summary": "该文分析移动GUI智能体个性化瓶颈集中于第0步，提出MiniMe：用 hindsight relabeling 一并构造\"模糊请求\"训练共享权重、以及\"显式证据\"由阶段门控策略仅在 step-0 读取；在 AndroidIntent 上以724 prompt tokens/步达50.95 user-macro CSR，优于12个同骨干基线。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.49894.json",
+  "structuredBrief": {
+    "tldr": "该文分析移动GUI智能体个性化瓶颈集中于第0步，提出MiniMe：用 hindsight relabeling 一并构造\"模糊请求\"训练共享权重、以及\"显式证据\"由阶段门控策略仅在 step-0 读取；在 AndroidIntent 上以724 prompt tokens/步达50.95 user-macro CSR，优于12个同骨干基线。",
+    "motivation": "个人移动智能体面对\"看下信息流\"\"放最新一集\"这类含义依赖个人习惯的模糊指令。现有做法要么每步注入用户历史（数千tokens开销），要么将历史编码进用户专属权重（常无法还原用户真实意图）。作者通过真实用户日志分析发现：4B智能体的个性化差距几乎完全集中在 step-0，一旦请求被消解，有无个人上下文表现相当。",
+    "method": "MiniMe 将日志中\"个人相关\"与\"共享\"信息解耦：单次 hindsight relabeling 把每个 episode 同时转成（1）模糊请求，用于训练共享权重在歧义下行动；（2）显式证据，仅由 stage-gated policy 在 step-0 读取。个人历史不进上下文、不进权重，仅以门控方式在首步被显式使用。",
+    "result": "AndroidIntent 上达到 50.95 user-macro 累计成功率（CSR），每步仅724 prompt tokens；超越全部12个同骨干基线，包括需要4.3倍上下文的检索方法；在相同检索下接近或匹配云端前沿模型。每步推理比检索快5.4倍；4-bit量化下几乎无损（51.30 vs 量化检索的44.88）；可迁移至 Qwen3-VL-8B、Qwen2.5-VL-3B、InternVL3.5-4B；首步准确率可零重训迁移到第二个基准；用他人历史替换当前用户历史会消除增益，验证个性化确为用户相关。",
+    "conclusion": "个性化应被\"阶段化\"处理——把个人上下文限制在请求消解的首步，而非全轨迹注入或用户级参数化，可在小模型上以极低上下文成本获得强个性化效果，且可与量化、跨模型迁移兼容。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "个人移动智能体面对\"看下信息流\"\"放最新一集\"这类含义依赖个人习惯的模糊指令。现有做法要么每步注入用户历史（数千tokens开销），要么将历史编码进用户专属权重（常无法还原用户真实意图）。作者通过真实用户日志分析发现：4B智能体的个性化差距几乎完全集中在 step-0，一旦请求被消解，有无个人上下文表现相当。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "MiniMe 将日志中\"个人相关\"与\"共享\"信息解耦：单次 hindsight relabeling 把每个 episode 同时转成（1）模糊请求，用于训练共享权重在歧义下行动；（2）显式证据，仅由 stage-gated policy 在 step-0 读取。个人历史不进上下文、不进权重，仅以门控方式在首步被显式使用。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "AndroidIntent 上达到 50.95 user-macro 累计成功率（CSR），每步仅724 prompt tokens；超越全部12个同骨干基线，包括需要4.3倍上下文的检索方法；在相同检索下接近或匹配云端前沿模型。每步推理比检索快5.4倍；4-bit量化下几乎无损（51.30 vs 量化检索的44.88）；可迁移至 Qwen3-VL-8B、Qwen2.5-VL-3B、InternVL3.5-4B；首步准确率可零重训迁移到第二个基准；用他人历史替换当前用户历史会消除增益，验证个性化确为用户相关。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "个性化应被\"阶段化\"处理——把个人上下文限制在请求消解的首步，而非全轨迹注入或用户级参数化，可在小模型上以极低上下文成本获得强个性化效果，且可与量化、跨模型迁移兼容。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q18",
+    "q19"
+  ]
+}

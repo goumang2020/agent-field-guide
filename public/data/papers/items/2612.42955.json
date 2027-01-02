@@ -24,8 +24,8 @@
   ],
   "depth": "structured",
   "summary": "提出\"智能控制平面\"(Intelligence Control Plane)框架，以\"完成任务的美元与焦耳成本\"而非单次查询指标，评估由模型、服务中间件与硬件共同构成的智能系统；在四个 agentic 基准上跨18个模型层级实测，发现 local-first escalation 策略在 TerminalBench V2.1 上以最高75%任务留存本地、仅7.6%外发闭源提供商，达到86.3%成功率且成本比锚点低53倍；并指出最优系统取决于精度目标与算力是自有还是租赁，应按策略而非固定配置部署。",
-  "heatScore": 88.2,
-  "githubStars": 25233,
+  "heatScore": 90.4,
+  "githubStars": 25368,
   "codeRepos": [
     "https://github.com/open-jarvis/OpenJarvis",
     "https://github.com/HazyResearch/intelligence-per-watt",

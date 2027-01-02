@@ -1,0 +1,109 @@
+{
+  "id": "2612.49467",
+  "arxivId": "2612.49467",
+  "arxivUrl": "https://arxiv.org/abs/2612.49467",
+  "date": "2027-01-01",
+  "title": "How Little Does a Frozen Video Generator Need to Reconstruct a Real Video? An Agentic Method for Video Inversion",
+  "englishTitle": "How Little Does a Frozen Video Generator Need to Reconstruct a Real Video? An Agentic Method for Video Inversion",
+  "authors": [
+    "Anne Harrington",
+    "A. Sophia Koepke",
+    "Alexei A. Efros"
+  ],
+  "chapterId": "architecture",
+  "topic": "Agent 强化与决策",
+  "tags": [
+    "Agent 强化与决策",
+    "generative_media",
+    "rl_agents"
+  ],
+  "depth": "structured",
+  "summary": "本文提出一种智能体式（agentic）方法，用冻结的视频生成模型反演/重建真实视频：智能体提出文本提示、选定帧和草图等条件信号，并通过比较生成视频与真实视频迭代修正这些条件。实验表明文本提示可恢复粗略场景结构，加入一帧显著提升外观，逐帧紧凑草图更好捕捉运动；条件足够紧凑，可作为有损视频压缩方案，低码率下与标准编解码器在人类评判下质量相当且无模糊伪影。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.49467.json",
+  "structuredBrief": {
+    "tldr": "本文提出一种智能体式（agentic）方法，用冻结的视频生成模型反演/重建真实视频：智能体提出文本提示、选定帧和草图等条件信号，并通过比较生成视频与真实视频迭代修正这些条件。实验表明文本提示可恢复粗略场景结构，加入一帧显著提升外观，逐帧紧凑草图更好捕捉运动；条件足够紧凑，可作为有损视频压缩方案，低码率下与标准编解码器在人类评判下质量相当且无模糊伪影。",
+    "motivation": "探索冻结视频生成模型中\"内含\"了多少视觉世界知识；同时为视频反演（video inversion）提供一种无需微调模型、仅靠少量条件信号即可重建真实视频的通用办法，并验证其压缩潜力。",
+    "method": "面向冻结的视频生成模型，构建一个智能体：给定输入视频，智能体提出条件信号（文本提示、一个视频帧、草图），再通过生成视频与真实视频的对比迭代地修改条件，形成闭环优化。",
+    "result": "1) 仅文本提示即可恢复粗粒度场景结构；2) 加入选定帧对外观提升最大；3) 每帧加入紧凑草图能更准确捕捉运动；4) 在 Physics-IQ 基准上可复现物理实验的结果；5) 条件足够紧凑，可当作有损视频压缩方案，低码率下人类主观质量与标准编解码器相当且无模糊伪影。",
+    "conclusion": "大量视觉世界信息已蕴含于视频生成模型中，智能体只需少量条件信号即可将其\"引出\"；该条件化也可作为有损视频压缩思路。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "探索冻结视频生成模型中\"内含\"了多少视觉世界知识；同时为视频反演（video inversion）提供一种无需微调模型、仅靠少量条件信号即可重建真实视频的通用办法，并验证其压缩潜力。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "面向冻结的视频生成模型，构建一个智能体：给定输入视频，智能体提出条件信号（文本提示、一个视频帧、草图），再通过生成视频与真实视频的对比迭代地修改条件，形成闭环优化。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "1) 仅文本提示即可恢复粗粒度场景结构；2) 加入选定帧对外观提升最大；3) 每帧加入紧凑草图能更准确捕捉运动；4) 在 Physics-IQ 基准上可复现物理实验的结果；5) 条件足够紧凑，可当作有损视频压缩方案，低码率下人类主观质量与标准编解码器相当且无模糊伪影。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "大量视觉世界信息已蕴含于视频生成模型中，智能体只需少量条件信号即可将其\"引出\"；该条件化也可作为有损视频压缩思路。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q3",
+    "q6",
+    "q7",
+    "q8"
+  ]
+}

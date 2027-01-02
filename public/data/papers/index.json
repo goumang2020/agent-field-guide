@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T16:55:51.108Z",
+  "updatedAt": "2027-01-02T00:24:49.495Z",
   "sourceStats": [
     {
       "sourceId": "mulan-analysis",
@@ -7,7 +7,7 @@
       "siteUrl": "https://shibing624.github.io/ai-paper-analysis/",
       "repo": "shibing624/ai-paper-analysis",
       "count": 30,
-      "lastFetchedAt": "2027-01-01T16:55:51.108Z",
+      "lastFetchedAt": "2027-01-02T00:22:07.549Z",
       "status": "ok"
     },
     {
@@ -16,7 +16,7 @@
       "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
       "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
       "count": 40,
-      "lastFetchedAt": "2027-01-01T16:55:51.108Z",
+      "lastFetchedAt": "2027-01-02T00:22:07.549Z",
       "status": "ok"
     },
     {
@@ -24,12 +24,688 @@
       "sourceName": "AI Paper Daily",
       "siteUrl": "https://alloevil.github.io/AI-Paper-Daily/",
       "repo": "alloevil/AI-Paper-Daily",
-      "count": 10,
-      "lastFetchedAt": "2027-01-01T16:55:51.108Z",
+      "count": 12,
+      "lastFetchedAt": "2027-01-02T00:22:07.549Z",
       "status": "ok"
     }
   ],
   "papers": [
+    {
+      "id": "2612.49532",
+      "arxivId": "2612.49532",
+      "arxivUrl": "https://arxiv.org/abs/2612.49532",
+      "date": "2027-01-01",
+      "title": "Newtonometry: Benchmarking AI Agents on Applied Science",
+      "englishTitle": "Newtonometry: Benchmarking AI Agents on Applied Science",
+      "authors": [
+        "Suhaas Garre",
+        "Sushant Mehta",
+        "Edwin Chen"
+      ],
+      "chapterId": "business",
+      "topic": "Agent 前沿研究",
+      "tags": [
+        "Agent 前沿研究"
+      ],
+      "depth": "structured",
+      "summary": "提出 Newtonometry：41 个由一线科学家与工程师撰写的应用科学任务基准（覆盖工程、化学到经济学），每个任务包含请求 + 一个文件文件夹（数据、图纸、代码、邮件），多数文件夹中存在错误或误导性内容。采用 agentic judge 对照作者 rubric 评分，需满足≥95% 标准才算通过。36 个模型配置中最高分 GPT 6.3 Astra 通过率 40.7%，中位数 5.3%，10 个任务无人通过。公开 2 个任务中，领先模型通常能察觉数据问题但仍继续使用。",
+      "heatScore": 45.4,
+      "githubStars": 29,
+      "codeRepos": [
+        "https://github.com/surge-ai/dayjob",
+        "https://github.com/surge-ai/chartography",
+        "https://github.com/surge-ai/complex-constraints",
+        "https://github.com/surge-ai/gdp-pdf"
+      ],
+      "projectPages": [
+        "https://surgehq.ai/benchmarks/newtonometry"
+      ],
+      "sources": [
+        {
+          "sourceId": "daily-arxiv-enhanced",
+          "sourceName": "Daily arXiv AI Enhanced",
+          "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+          "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+          "kind": "structured-summary"
+        }
+      ],
+      "detailPath": "data/papers/items/2612.49532.json"
+    },
+    {
+      "id": "2612.49247",
+      "arxivId": "2612.49247",
+      "arxivUrl": "https://arxiv.org/abs/2612.49247",
+      "date": "2027-01-01",
+      "title": "An Agent-Native Compliance Database: Verifiable Records, Erasure and Oversight for AI Agents under the EU AI Act, DORA and GDPR",
+      "englishTitle": "An Agent-Native Compliance Database: Verifiable Records, Erasure and Oversight for AI Agents under the EU AI Act, DORA and GDPR",
+      "authors": [
+        "Mir Arshad Ali Talpur"
+      ],
+      "chapterId": "scale",
+      "topic": "每日精选 Agent",
+      "tags": [
+        "Agent 前沿研究",
+        "safety_interp",
+        "ml_systems",
+        "HF Daily",
+        "每日精选 Agent"
+      ],
+      "depth": "structured",
+      "summary": "该论文系统评估了智能体原生合规数据库 ZizkaDB 面向 EU AI Act 第12/14条、DORA 与 GDPR 第17条的核心特性：自动化记录与防篡改/防删除、可验证删除、因果链重建、人在回路暂停与事故时钟上报；给出17类写入篡改检测（服务器7种、离线验证器9种、审计方持有导出后15种）、删除彻底性与残留位置量化、1千万事件离线验证（189秒、58MB）等11项实验，并对比 Phoenix、Langfuse 等可观测平台缺乏独立可验证性。",
+      "codeRepos": [
+        "https://github.com/ZIZKA-AI-SL/zizkadb-research/tree/main/paper2"
+      ],
+      "projectPages": [],
+      "sources": [
+        {
+          "sourceId": "daily-arxiv-enhanced",
+          "sourceName": "Daily arXiv AI Enhanced",
+          "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+          "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+          "kind": "structured-summary"
+        },
+        {
+          "sourceId": "ai-paper-daily",
+          "sourceName": "AI Paper Daily",
+          "repo": "alloevil/AI-Paper-Daily",
+          "siteUrl": "https://alloevil.github.io/AI-Paper-Daily/2027-01-01.html",
+          "kind": "daily-pick"
+        }
+      ],
+      "detailPath": "data/papers/items/2612.49247.json"
+    },
+    {
+      "id": "2612.49257",
+      "arxivId": "2612.49257",
+      "arxivUrl": "https://arxiv.org/abs/2612.49257",
+      "date": "2027-01-01",
+      "title": "Akili: Recognition of Prior Exposure Under Bounded Language Model Memory",
+      "englishTitle": "Akili: Recognition of Prior Exposure Under Bounded Language Model Memory",
+      "authors": [
+        "Eden Gilbert Kiseka",
+        "John Paul Rugaba",
+        "Rogers Mukiibi"
+      ],
+      "chapterId": "architecture",
+      "topic": "Agent 前沿研究",
+      "tags": [
+        "Agent 前沿研究",
+        "safety_interp",
+        "foundation_llm"
+      ],
+      "depth": "structured",
+      "summary": "该文将\"先前暴露\"形式化为地址在上下文中的成员性判定，并与值的精确召回分离；推导了理想化地址的存储比较与误否认下检索的盈亏平衡条件；合成英语事实实验显示线性探针可在精确召回失败后区分\"已提供/未提供\"，但在受限注意力下性能随长度衰减。",
+      "codeRepos": [],
+      "projectPages": [],
+      "sources": [
+        {
+          "sourceId": "daily-arxiv-enhanced",
+          "sourceName": "Daily arXiv AI Enhanced",
+          "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+          "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+          "kind": "structured-summary"
+        }
+      ],
+      "detailPath": "data/papers/items/2612.49257.json"
+    },
+    {
+      "id": "2612.49238",
+      "arxivId": "2612.49238",
+      "arxivUrl": "https://arxiv.org/abs/2612.49238",
+      "date": "2027-01-01",
+      "title": "Frozen Reflexes and Episodic Subgoals: Zero-Shot Hierarchical Control with a Compact JEPA",
+      "englishTitle": "Frozen Reflexes and Episodic Subgoals: Zero-Shot Hierarchical Control with a Compact JEPA",
+      "authors": [
+        "Olivier Sagit"
+      ],
+      "chapterId": "architecture",
+      "topic": "Agent 强化与决策",
+      "tags": [
+        "Agent 强化与决策",
+        "rl_agents",
+        "embodied_world"
+      ],
+      "depth": "structured",
+      "summary": "提出 OS-JEPA：在 MiniGrid 空房间中训练的解耦式模块化智能体，将无奖励 JEPA 世界模型、冻结的仿真反射规则（ACS2-ego）与情景图子目标规划分离，控制时不需要预测器；在 8 个非 FourRooms 任务上 100% 成功，FourRooms 达 64.0%（符号）/66.8%（RGB），PPO 与 LeJEPA+PPO 基线为 0%，表明\"精确的潜变量预测\"与\"有效控制\"是两种可分离属性。",
+      "codeRepos": [],
+      "projectPages": [],
+      "sources": [
+        {
+          "sourceId": "daily-arxiv-enhanced",
+          "sourceName": "Daily arXiv AI Enhanced",
+          "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+          "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+          "kind": "structured-summary"
+        }
+      ],
+      "detailPath": "data/papers/items/2612.49238.json"
+    },
+    {
+      "id": "2612.49288",
+      "arxivId": "2612.49288",
+      "arxivUrl": "https://arxiv.org/abs/2612.49288",
+      "date": "2027-01-01",
+      "title": "MatDuet: Agentic Procedural Material Extraction from Generative Video Models",
+      "englishTitle": "MatDuet: Agentic Procedural Material Extraction from Generative Video Models",
+      "authors": [
+        "Chong Zeng",
+        "Xuanda Yang",
+        "Lvmin Zhang",
+        "Miloš Hašan",
+        "Maneesh Agrawala"
+      ],
+      "chapterId": "service",
+      "topic": "Agent 强化与决策",
+      "tags": [
+        "Agent 强化与决策",
+        "generative_media",
+        "rl_agents"
+      ],
+      "depth": "structured",
+      "summary": "MatDuet 用微调视频生成模型充当\"虚拟变角反射计\"，把材质图像或文本提示转成 81 帧光照/视角序列，再由编码智能体迭代编写 Blender 程序、微分渲染器拟合连续参数，最终产出分辨率无关、可编辑的程序化着色器代码，LPIPS 相对最强基线降低 9.3–26.1%。",
+      "codeRepos": [],
+      "projectPages": [],
+      "sources": [
+        {
+          "sourceId": "daily-arxiv-enhanced",
+          "sourceName": "Daily arXiv AI Enhanced",
+          "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+          "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+          "kind": "structured-summary"
+        }
+      ],
+      "detailPath": "data/papers/items/2612.49288.json"
+    },
+    {
+      "id": "2612.49295",
+      "arxivId": "2612.49295",
+      "arxivUrl": "https://arxiv.org/abs/2612.49295",
+      "date": "2027-01-01",
+      "title": "Model-dependent effects of scientific investigation protocols on large language model agents evaluating fungal electrical patterns",
+      "englishTitle": "Model-dependent effects of scientific investigation protocols on large language model agents evaluating fungal electrical patterns",
+      "authors": [
+        "Jaeseok Kim",
+        "Anand Kumar Mishra"
+      ],
+      "chapterId": "thinking",
+      "topic": "Agent 强化与决策",
+      "tags": [
+        "Agent 强化与决策",
+        "rl_agents",
+        "eval_benchmarks"
+      ],
+      "depth": "structured",
+      "summary": "构建207个真菌电信号判别案例、6种预计算检测工具，在\"普通\"与\"科学\"两种调查协议下评测10个开放权重LLM智能体（4140次运行）。结构化科学协议显著提升较强模型（Qwen3.5-9B/27B）的证据一致性与充分性、减少提前终止，但弱模型（Qwen3.5-2B）出现证据充分性下降与执行失败增加，说明一致性、证据充分性与执行可靠性需分开评估。",
+      "codeRepos": [],
+      "projectPages": [],
+      "sources": [
+        {
+          "sourceId": "daily-arxiv-enhanced",
+          "sourceName": "Daily arXiv AI Enhanced",
+          "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+          "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+          "kind": "structured-summary"
+        }
+      ],
+      "detailPath": "data/papers/items/2612.49295.json"
+    },
+    {
+      "id": "2612.49276",
+      "arxivId": "2612.49276",
+      "arxivUrl": "https://arxiv.org/abs/2612.49276",
+      "date": "2027-01-01",
+      "title": "Scaling Predictive Coding to Large Language Models",
+      "englishTitle": "Scaling Predictive Coding to Large Language Models",
+      "authors": [
+        "Matteo Forasassi",
+        "Chang Qi",
+        "Tommaso Salvatori"
+      ],
+      "chapterId": "scale",
+      "topic": "Agent 前沿研究",
+      "tags": [
+        "Agent 前沿研究",
+        "ml_systems",
+        "foundation_llm"
+      ],
+      "depth": "structured",
+      "summary": "该论文通过三项改进（逐层预测误差加权、heavy-ball 动量加速弛豫收敛、将每层对扰动的响应与激活分开存储）使预测编码（PC）的训练过程在实用时间内收敛，首次将 PC 扩展到大规模 Transformer：在 1B token 上预训练 Qwen3-0.6B 达到与反向传播相当的困惑度，并在 ImageNet 上训练 ViT 达到相同精度，同时验证了其对异步更新、器件失配、饱和与 3-bit 权重的鲁棒性。",
+      "codeRepos": [],
+      "projectPages": [],
+      "sources": [
+        {
+          "sourceId": "daily-arxiv-enhanced",
+          "sourceName": "Daily arXiv AI Enhanced",
+          "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+          "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+          "kind": "structured-summary"
+        }
+      ],
+      "detailPath": "data/papers/items/2612.49276.json"
+    },
+    {
+      "id": "2612.49335",
+      "arxivId": "2612.49335",
+      "arxivUrl": "https://arxiv.org/abs/2612.49335",
+      "date": "2027-01-01",
+      "title": "Assayer: Aggressive Compilation, Conservative Release for Tool-Using LLM Agents on Edge Devices",
+      "englishTitle": "Assayer: Aggressive Compilation, Conservative Release for Tool-Using LLM Agents on Edge Devices",
+      "authors": [
+        "Agastya Seth",
+        "Yash Tomar",
+        "Sehej Jain"
+      ],
+      "chapterId": "scale",
+      "topic": "Agent 评估与基准",
+      "tags": [
+        "Agent 评估与基准",
+        "ml_systems",
+        "eval_benchmarks"
+      ],
+      "depth": "structured",
+      "summary": "提出 Assayer：一个面向边缘端工具调用型 LLM Agent 的\"激进编译 + 保守发布\"编译器，包含覆盖六层的编译 pass 与基于新鲜留出场景的统计发布门（任务成功率非劣性检验、禁止写入零容忍护栏、设备预算与来源审计）。在 10 次预注册门控运行（8,980 回合）中，需改变计算内容的 pass 才能真正兼顾质量与速度：MoE 3B 激活的 plan-workflow 构建达 99.7% 成功率且中位延迟 0.21×，蒸馏 0.8B 学生达 100% 且 0.10×。门控驳回了 3 次\"速度与精度双赢\"的运行，并指出逐样本负翻转准则不适用于随机性 Agent。",
+      "codeRepos": [],
+      "projectPages": [],
+      "sources": [
+        {
+          "sourceId": "daily-arxiv-enhanced",
+          "sourceName": "Daily arXiv AI Enhanced",
+          "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+          "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+          "kind": "structured-summary"
+        }
+      ],
+      "detailPath": "data/papers/items/2612.49335.json"
+    },
+    {
+      "id": "2612.49404",
+      "arxivId": "2612.49404",
+      "arxivUrl": "https://arxiv.org/abs/2612.49404",
+      "date": "2027-01-01",
+      "title": "FullStackArena: Evaluating Browser Agents in Dynamic and Temporally Evolving Full-Stack Environments",
+      "englishTitle": "FullStackArena: Evaluating Browser Agents in Dynamic and Temporally Evolving Full-Stack Environments",
+      "authors": [
+        "Jiaheng Lu",
+        "Xian Wang",
+        "Chuyue Wang",
+        "Shrishti Roy",
+        "Colin Zhao",
+        "Sidharth Sankhe",
+        "Xuting Liu",
+        "Spyros Pavlatos",
+        "Linh Phan",
+        "Vincent Liu"
+      ],
+      "chapterId": "scale",
+      "topic": "Agent 强化与决策",
+      "tags": [
+        "Agent 强化与决策",
+        "eval_benchmarks",
+        "rl_agents"
+      ],
+      "depth": "structured",
+      "summary": "提出 FullStackArena 浏览器智能体评测基准，用 6 个自托管、确定性、含时间演化的完整全栈网站（竞价、股票交易、打车、地图、社交、视频）与 781 个任务，考察智能体在异步请求、持久连接与实时状态更新的部分可观测环境中的表现；4 个基线模型平均仅 16–18% 通过率。",
+      "codeRepos": [],
+      "projectPages": [],
+      "sources": [
+        {
+          "sourceId": "daily-arxiv-enhanced",
+          "sourceName": "Daily arXiv AI Enhanced",
+          "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+          "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+          "kind": "structured-summary"
+        }
+      ],
+      "detailPath": "data/papers/items/2612.49404.json"
+    },
+    {
+      "id": "2612.49467",
+      "arxivId": "2612.49467",
+      "arxivUrl": "https://arxiv.org/abs/2612.49467",
+      "date": "2027-01-01",
+      "title": "How Little Does a Frozen Video Generator Need to Reconstruct a Real Video? An Agentic Method for Video Inversion",
+      "englishTitle": "How Little Does a Frozen Video Generator Need to Reconstruct a Real Video? An Agentic Method for Video Inversion",
+      "authors": [
+        "Anne Harrington",
+        "A. Sophia Koepke",
+        "Alexei A. Efros"
+      ],
+      "chapterId": "architecture",
+      "topic": "Agent 强化与决策",
+      "tags": [
+        "Agent 强化与决策",
+        "generative_media",
+        "rl_agents"
+      ],
+      "depth": "structured",
+      "summary": "本文提出一种智能体式（agentic）方法，用冻结的视频生成模型反演/重建真实视频：智能体提出文本提示、选定帧和草图等条件信号，并通过比较生成视频与真实视频迭代修正这些条件。实验表明文本提示可恢复粗略场景结构，加入一帧显著提升外观，逐帧紧凑草图更好捕捉运动；条件足够紧凑，可作为有损视频压缩方案，低码率下与标准编解码器在人类评判下质量相当且无模糊伪影。",
+      "codeRepos": [],
+      "projectPages": [],
+      "sources": [
+        {
+          "sourceId": "daily-arxiv-enhanced",
+          "sourceName": "Daily arXiv AI Enhanced",
+          "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+          "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+          "kind": "structured-summary"
+        }
+      ],
+      "detailPath": "data/papers/items/2612.49467.json"
+    },
+    {
+      "id": "2612.49421",
+      "arxivId": "2612.49421",
+      "arxivUrl": "https://arxiv.org/abs/2612.49421",
+      "date": "2027-01-01",
+      "title": "SAGEflex: A Platform for Scalable Agent-based Grid-Edge Flexibility",
+      "englishTitle": "SAGEflex: A Platform for Scalable Agent-based Grid-Edge Flexibility",
+      "authors": [
+        "Yihong Zhou",
+        "Dylan Cope",
+        "Hongtai Zeng",
+        "Abhishek Dasgupta",
+        "James Briant",
+        "Jakob Foerster",
+        "Thomas Morstyn"
+      ],
+      "chapterId": "architecture",
+      "topic": "Agent 强化与决策",
+      "tags": [
+        "Agent 强化与决策",
+        "ml_systems",
+        "rl_agents"
+      ],
+      "depth": "structured",
+      "summary": "SAGEflex 是基于开源 JAX 的加速器无关仿真-学习联合平台，可扩展到数十万节点电网与百万级智能体，为电网边缘灵活性协调提供高效离线训练基础设施。",
+      "codeRepos": [],
+      "projectPages": [],
+      "sources": [
+        {
+          "sourceId": "daily-arxiv-enhanced",
+          "sourceName": "Daily arXiv AI Enhanced",
+          "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+          "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+          "kind": "structured-summary"
+        }
+      ],
+      "detailPath": "data/papers/items/2612.49421.json"
+    },
+    {
+      "id": "2612.49652",
+      "arxivId": "2612.49652",
+      "arxivUrl": "https://arxiv.org/abs/2612.49652",
+      "date": "2027-01-01",
+      "title": "Progress-Aware Action Generation and Selection for Web Agents",
+      "englishTitle": "Progress-Aware Action Generation and Selection for Web Agents",
+      "authors": [
+        "Joonhyun Jeong",
+        "Gilhyun Nam",
+        "Yeonsung Jung",
+        "Eunho Yang"
+      ],
+      "chapterId": "business",
+      "topic": "Agent 强化与决策",
+      "tags": [
+        "Agent 强化与决策",
+        "rl_agents",
+        "foundation_llm"
+      ],
+      "depth": "structured",
+      "summary": "该文提出 MAPLE，一种为网页智能体提供任务进度感知的即插即用式方法，通过元计划（meta-plan）引导的动作生成与动作选择，使智能体显式追踪已完成/待完成子任务，显著降低跳步、振荡等失败模式，并在多个网页基准上超过此前 SOTA 框架。",
+      "codeRepos": [],
+      "projectPages": [],
+      "sources": [
+        {
+          "sourceId": "daily-arxiv-enhanced",
+          "sourceName": "Daily arXiv AI Enhanced",
+          "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+          "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+          "kind": "structured-summary"
+        }
+      ],
+      "detailPath": "data/papers/items/2612.49652.json"
+    },
+    {
+      "id": "2612.49782",
+      "arxivId": "2612.49782",
+      "arxivUrl": "https://arxiv.org/abs/2612.49782",
+      "date": "2027-01-01",
+      "title": "Decision instability beyond retrieval metrics in consolidated agent memory",
+      "englishTitle": "Decision instability beyond retrieval metrics in consolidated agent memory",
+      "authors": [
+        "Unmesa Ray",
+        "JeeWoong Park"
+      ],
+      "chapterId": "architecture",
+      "topic": "Agent 强化与决策",
+      "tags": [
+        "Agent 强化与决策",
+        "rl_agents",
+        "eval_benchmarks"
+      ],
+      "depth": "structured",
+      "summary": "该论文指出：智能体记忆整合后即便检索指标（Hit@3）与任务准确率基本不变，个体决策仍会出现超出重复采样波动的不稳定性，因此需要决策级评估而非仅看检索指标。",
+      "codeRepos": [],
+      "projectPages": [],
+      "sources": [
+        {
+          "sourceId": "daily-arxiv-enhanced",
+          "sourceName": "Daily arXiv AI Enhanced",
+          "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+          "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+          "kind": "structured-summary"
+        }
+      ],
+      "detailPath": "data/papers/items/2612.49782.json"
+    },
+    {
+      "id": "2612.49604",
+      "arxivId": "2612.49604",
+      "arxivUrl": "https://arxiv.org/abs/2612.49604",
+      "date": "2027-01-01",
+      "title": "Information-Constrained Memory Evolution for Self-Improving Language Agents",
+      "englishTitle": "Information-Constrained Memory Evolution for Self-Improving Language Agents",
+      "authors": [
+        "Yiyi Lu",
+        "Jiayi Qiu",
+        "Wanru Shao",
+        "Ruihan Zhu",
+        "Saisai Hu",
+        "Xander Zhang"
+      ],
+      "chapterId": "architecture",
+      "topic": "Agent 强化与决策",
+      "tags": [
+        "Agent 强化与决策",
+        "rl_agents",
+        "foundation_llm"
+      ],
+      "depth": "structured",
+      "summary": "ICME在固定作答模型与检索器的前提下，通过对整库记忆编辑效果做评估、并限制编辑器从重复使用的反馈任务中获取的信息量（有限比特反馈信道），学习可泛化的记忆编辑，在ALFWorld上较Auto-Dreamer提升3.9个百分点，ScienceWorld提升5.9个百分点，并给出反馈容量与记忆库性能高估上界之间的理论联系。",
+      "codeRepos": [],
+      "projectPages": [],
+      "sources": [
+        {
+          "sourceId": "daily-arxiv-enhanced",
+          "sourceName": "Daily arXiv AI Enhanced",
+          "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+          "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+          "kind": "structured-summary"
+        }
+      ],
+      "detailPath": "data/papers/items/2612.49604.json"
+    },
+    {
+      "id": "2612.49894",
+      "arxivId": "2612.49894",
+      "arxivUrl": "https://arxiv.org/abs/2612.49894",
+      "date": "2027-01-01",
+      "title": "The First Tap Is Personal: Stage-Aware Personalization for Small Mobile GUI Agents",
+      "englishTitle": "The First Tap Is Personal: Stage-Aware Personalization for Small Mobile GUI Agents",
+      "authors": [
+        "Jiaxing Zhao",
+        "Qian Zha",
+        "Jifeng Hu",
+        "Shaoteng Liu",
+        "Hanwen Wang",
+        "Yuzhen Lei",
+        "Shuangxue Liu",
+        "Haoran Zhang",
+        "Hongbin Xie",
+        "Xuan Song"
+      ],
+      "chapterId": "service",
+      "topic": "Agent 强化与决策",
+      "tags": [
+        "Agent 强化与决策",
+        "rl_agents",
+        "embodied_world"
+      ],
+      "depth": "structured",
+      "summary": "该文分析移动GUI智能体个性化瓶颈集中于第0步，提出MiniMe：用 hindsight relabeling 一并构造\"模糊请求\"训练共享权重、以及\"显式证据\"由阶段门控策略仅在 step-0 读取；在 AndroidIntent 上以724 prompt tokens/步达50.95 user-macro CSR，优于12个同骨干基线。",
+      "codeRepos": [],
+      "projectPages": [],
+      "sources": [
+        {
+          "sourceId": "daily-arxiv-enhanced",
+          "sourceName": "Daily arXiv AI Enhanced",
+          "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+          "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+          "kind": "structured-summary"
+        }
+      ],
+      "detailPath": "data/papers/items/2612.49894.json"
+    },
+    {
+      "id": "2612.49854",
+      "arxivId": "2612.49854",
+      "arxivUrl": "https://arxiv.org/abs/2612.49854",
+      "date": "2027-01-01",
+      "title": "SingGuard-RSI: A Unified Policy-Adaptive Decision Guardrail with Co-Evolving Harness",
+      "englishTitle": "SingGuard-RSI: A Unified Policy-Adaptive Decision Guardrail with Co-Evolving Harness",
+      "authors": [
+        "Sibo Yi",
+        "Yuxiao Xiang",
+        "Huili Wang",
+        "Jianan Ma",
+        "Ruixiao Lin",
+        "Zhehao Zhou",
+        "Xinhao Deng",
+        "Jun Lan",
+        "Shiwen Cui",
+        "Changhua Meng",
+        "Weiqiang Wang"
+      ],
+      "chapterId": "collaboration",
+      "topic": "Agent 强化与决策",
+      "tags": [
+        "Agent 强化与决策",
+        "safety_interp",
+        "rl_agents"
+      ],
+      "depth": "structured",
+      "summary": "提出 SingGuard-RSI，一个统一的内容与智能体安全护栏系统：由 4B 策略自适应决策模型（SingGuard-RSI-Base）与协同演化 harness 组成，harness 为每条轨迹选取适用的格式化安全策略，模型并行校验并即时给出裁决；通过\"快速演化（冻结模型、搜索策略池）+ 慢速演化（冻结 harness、微调模型）\"的递归自改进闭环迭代提升。在 7 个 agent 安全基准上 macro Unsafe F1 79.58%、5 个内容安全基准 86.60%，单策略校验 P50 延迟 181.96 ms（较对比方法提速 1.5x–39.0x），DPA-Bench 组合得分 97.18%；五轮协同演化后 agent 安全提升至 81.08%、内容安全提升至 89.62%，全面超越基线。",
+      "codeRepos": [],
+      "projectPages": [],
+      "sources": [
+        {
+          "sourceId": "daily-arxiv-enhanced",
+          "sourceName": "Daily arXiv AI Enhanced",
+          "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+          "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+          "kind": "structured-summary"
+        }
+      ],
+      "detailPath": "data/papers/items/2612.49854.json"
+    },
+    {
+      "id": "2612.51192",
+      "arxivId": "2612.51192",
+      "arxivUrl": "https://arxiv.org/abs/2612.51192",
+      "date": "2027-01-01",
+      "title": "DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models",
+      "englishTitle": "DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models",
+      "authors": [],
+      "chapterId": "business",
+      "topic": "每日精选 Agent",
+      "tags": [
+        "HF Daily",
+        "每日精选 Agent"
+      ],
+      "depth": "structured",
+      "summary": "We aim to unlock the full potential of world-action models (WAMs) in transferring their rich video knowledge of physical interactions and language grounding to robotic actions, particularly for genera...",
+      "hfUpvotes": 24,
+      "codeRepos": [],
+      "projectPages": [],
+      "sources": [
+        {
+          "sourceId": "ai-paper-daily",
+          "sourceName": "AI Paper Daily",
+          "repo": "alloevil/AI-Paper-Daily",
+          "siteUrl": "https://alloevil.github.io/AI-Paper-Daily/2027-01-01.html",
+          "kind": "daily-pick"
+        }
+      ],
+      "detailPath": "data/papers/items/2612.51192.json"
+    },
+    {
+      "id": "2612.51150",
+      "arxivId": "2612.51150",
+      "arxivUrl": "https://arxiv.org/abs/2612.51150",
+      "date": "2027-01-01",
+      "title": "Can We Catch Silent Handoff Failures in Agent Teams Before Code Exists? A Metamorphic Testing Approach",
+      "englishTitle": "Can We Catch Silent Handoff Failures in Agent Teams Before Code Exists? A Metamorphic Testing Approach",
+      "authors": [],
+      "chapterId": "collaboration",
+      "topic": "每日精选 Agent",
+      "tags": [
+        "HF Daily",
+        "每日精选 Agent"
+      ],
+      "depth": "structured",
+      "summary": "With the rapid development of multi-agent systems (MAS) powered by large language models (LLMs), autonomous agent teams are increasingly deployed for automated software development and data integratio...",
+      "codeRepos": [],
+      "projectPages": [],
+      "sources": [
+        {
+          "sourceId": "ai-paper-daily",
+          "sourceName": "AI Paper Daily",
+          "repo": "alloevil/AI-Paper-Daily",
+          "siteUrl": "https://alloevil.github.io/AI-Paper-Daily/2027-01-01.html",
+          "kind": "daily-pick"
+        }
+      ],
+      "detailPath": "data/papers/items/2612.51150.json"
+    },
+    {
+      "id": "2612.50992",
+      "arxivId": "2612.50992",
+      "arxivUrl": "https://arxiv.org/abs/2612.50992",
+      "date": "2027-01-01",
+      "title": "OmniPlex-RL: Context Compaction for Native Omni-Modal Agentic Reinforcement Learning",
+      "englishTitle": "OmniPlex-RL: Context Compaction for Native Omni-Modal Agentic Reinforcement Learning",
+      "authors": [],
+      "chapterId": "architecture",
+      "topic": "每日精选 Agent",
+      "tags": [
+        "HF Daily",
+        "每日精选 Agent"
+      ],
+      "depth": "structured",
+      "summary": "Omni-modal agents answer questions from text corpora, knowledge bases, long documents and audio-video streams, reading their evidence natively as pixels, pages, frames and sound. Existing methods impr...",
+      "codeRepos": [],
+      "projectPages": [],
+      "sources": [
+        {
+          "sourceId": "ai-paper-daily",
+          "sourceName": "AI Paper Daily",
+          "repo": "alloevil/AI-Paper-Daily",
+          "siteUrl": "https://alloevil.github.io/AI-Paper-Daily/2027-01-01.html",
+          "kind": "daily-pick"
+        }
+      ],
+      "detailPath": "data/papers/items/2612.50992.json"
+    },
     {
       "id": "2612.48821",
       "arxivId": "2612.48821",
@@ -58,9 +734,9 @@
       ],
       "depth": "structured",
       "summary": "SkyCUA 提出一种双速（快/慢）计算机使用智能体框架：在同一冻结 VLM 主干上，通过可学习的\"thinking slots\"与结构化预测头实现单次前向直接预测点击动作，并将慢速教师模型动作前的隐状态蒸馏进快速动作槽，再用快慢协作机制把困难步骤路由给冻结模型生成短计划。在桌面、网页与移动网页多步任务及实时游戏中显著降低推理时延，多数基准优于原生显式推理。",
-      "heatScore": 90.6,
-      "githubStars": 414,
-      "hfUpvotes": 50,
+      "heatScore": 97.3,
+      "githubStars": 986,
+      "hfUpvotes": 73,
       "codeRepos": [
         "https://github.com/Accio-org/SkyCUA"
       ],
@@ -138,8 +814,8 @@
       ],
       "depth": "structured",
       "summary": "提出开源、精简的纯GUI计算机操作智能体Youtu-VL-GUI，仅凭截图+鼠标键盘跨macOS/Windows/Ubuntu操作；通过可程序验证任务、精选轮次SFT、真实桌面RL与前缀树轮次级信用分配，在仅激活少量参数下取得与大规模开源模型相当或领先的GUI-only成绩。",
-      "heatScore": 78.1,
-      "githubStars": 180,
+      "heatScore": 78.2,
+      "githubStars": 184,
       "hfUpvotes": 46,
       "codeRepos": [
         "https://github.com/TencentCloudADP/youtu-vl"
@@ -187,8 +863,8 @@
       ],
       "depth": "structured",
       "summary": "提出 TRELLIS.3：首个面向智能体工作流的统一 3D 生成基础模型，将粗生成、细节细化、补全、局部编辑、场景扩展、部件合成等各类 3D 操作统一建模为\"指定空间域上的条件几何生成\"，用一个模型配合不同域/分辨率/条件即可覆盖。模型采用无 VAE 的局部-全局 3D Diffusion Transformer，在显式表面位移场上做流匹配，支持开放与非流形拓扑，且不重编码未改动区域避免漂移；在图像到 3D 质量上达到 SOTA，并可由智能体在推理期自由组合出超高分辨率资产生成、大场景生成、参考引导部件分解、多轮编辑与生成式 3D 重建等工作流。",
-      "heatScore": 45.7,
-      "githubStars": 334,
+      "heatScore": 56.7,
+      "githubStars": 903,
       "codeRepos": [
         "https://github.com/microsoft/TRELLIS.3"
       ],
@@ -241,9 +917,9 @@
       ],
       "depth": "structured",
       "summary": "提出OmniALE基准，含8个领域88个长时程专业音视频任务，要求智能体在统一GPU环境中调用专业媒体软件与24个本地专家模型完成端到端交付，并通过完整性检查、工程重渲染、确定性指标与多模态评判打分。17种前沿模型-框架组合三轮流测，最高仅62.34/100，70.5%零分源于交付缺失或校验门失败。",
-      "heatScore": 45.5,
+      "heatScore": 54.6,
       "githubStars": 17,
-      "hfUpvotes": 94,
+      "hfUpvotes": 107,
       "codeRepos": [
         "https://github.com/NJU-LINK/OmniALE"
       ],
@@ -982,9 +1658,9 @@
       ],
       "depth": "structured",
       "summary": "提出 GWM-Elysium-v1，一个\"智能体驱动\"的实时全模态流式交互世界模型：通过 Omni Planner（高层规划）与 Omni Streaming Renderer（细粒度音视频生成）围绕统一的有状态多模态参考序列协同设计，实现意图到连续生成的闭环；并将双向基座转为少步可控因果流式渲染器，配合分段对齐打分与切换前帧上下文，把多轮交互接缝断裂率从17.5%降至0.6%，在多项基准上超越专用编辑器与商业模型。",
-      "heatScore": 62.9,
-      "githubStars": 94,
-      "hfUpvotes": 341,
+      "heatScore": 67.8,
+      "githubStars": 96,
+      "hfUpvotes": 342,
       "codeRepos": [
         "https://github.com/OpenGWM/GWM-Elysium"
       ],
@@ -1149,8 +1825,8 @@
       ],
       "depth": "structured",
       "summary": "提出\"智能控制平面\"(Intelligence Control Plane)框架，以\"完成任务的美元与焦耳成本\"而非单次查询指标，评估由模型、服务中间件与硬件共同构成的智能系统；在四个 agentic 基准上跨18个模型层级实测，发现 local-first escalation 策略在 TerminalBench V2.1 上以最高75%任务留存本地、仅7.6%外发闭源提供商，达到86.3%成功率且成本比锚点低53倍；并指出最优系统取决于精度目标与算力是自有还是租赁，应按策略而非固定配置部署。",
-      "heatScore": 88.2,
-      "githubStars": 25233,
+      "heatScore": 90.4,
+      "githubStars": 25368,
       "codeRepos": [
         "https://github.com/open-jarvis/OpenJarvis",
         "https://github.com/HazyResearch/intelligence-per-watt",
@@ -1201,9 +1877,9 @@
       ],
       "depth": "structured",
       "summary": "DesignX 是一个基于推荐的视觉设计智能体，既能按用户需求生成专业级设计（模板库 + 检索 + 生成 + 偏好记忆），又能将栅格图分解为可编辑的矢量/图层/文本统一表示（VLM 结构化分解 + RGBA DiT 分层提取 + 字体属性预测），并配套新基准。",
-      "heatScore": 64.2,
-      "githubStars": 47,
-      "hfUpvotes": 32,
+      "heatScore": 68.6,
+      "githubStars": 52,
+      "hfUpvotes": 33,
       "codeRepos": [
         "https://github.com/Aixio-AI/DesignX"
       ],
@@ -1220,6 +1896,50 @@
         }
       ],
       "detailPath": "data/papers/items/2612.43775.json"
+    },
+    {
+      "id": "2612.45391",
+      "arxivId": "2612.45391",
+      "arxivUrl": "https://arxiv.org/abs/2612.45391",
+      "date": "2026-12-29",
+      "title": "Reelvolve: Recursively Self-Evolving Code-Video Agents",
+      "englishTitle": "Reelvolve: Recursively Self-Evolving Code-Video Agents",
+      "authors": [
+        "Merrick Lei",
+        "Yujia Zhang",
+        "Longbin Ji",
+        "Kaifei Wang",
+        "Xiaodi Li",
+        "Le Wang",
+        "Quande Liu",
+        "Xi Chen"
+      ],
+      "chapterId": "business",
+      "topic": "Agent 前沿研究",
+      "tags": [
+        "Agent 前沿研究"
+      ],
+      "depth": "structured",
+      "summary": "提出 Reelvolve：让\"代码—视频\"混合智能体通过递归自我进化，把代码从\"描述创意\"扩展为\"做受控实验并沉淀可复用生产策略\"，从而自适应地决定代码与视频模型之间的控制分工，缓解欠跟随/过跟随问题；并构建 CVRSI-Bench 评测递归自我改进。",
+      "heatScore": 57.3,
+      "githubStars": 26,
+      "hfUpvotes": 76,
+      "codeRepos": [
+        "https://github.com/merrick-lei/reelvolve"
+      ],
+      "projectPages": [
+        "https://reelvolve.github.io/"
+      ],
+      "sources": [
+        {
+          "sourceId": "daily-arxiv-enhanced",
+          "sourceName": "Daily arXiv AI Enhanced",
+          "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+          "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+          "kind": "structured-summary"
+        }
+      ],
+      "detailPath": "data/papers/items/2612.45391.json"
     },
     {
       "id": "2612.43788",
@@ -1263,50 +1983,6 @@
         }
       ],
       "detailPath": "data/papers/items/2612.43788.json"
-    },
-    {
-      "id": "2612.45391",
-      "arxivId": "2612.45391",
-      "arxivUrl": "https://arxiv.org/abs/2612.45391",
-      "date": "2026-12-29",
-      "title": "Reelvolve: Recursively Self-Evolving Code-Video Agents",
-      "englishTitle": "Reelvolve: Recursively Self-Evolving Code-Video Agents",
-      "authors": [
-        "Merrick Lei",
-        "Yujia Zhang",
-        "Longbin Ji",
-        "Kaifei Wang",
-        "Xiaodi Li",
-        "Le Wang",
-        "Quande Liu",
-        "Xi Chen"
-      ],
-      "chapterId": "business",
-      "topic": "Agent 前沿研究",
-      "tags": [
-        "Agent 前沿研究"
-      ],
-      "depth": "structured",
-      "summary": "提出 Reelvolve：让\"代码—视频\"混合智能体通过递归自我进化，把代码从\"描述创意\"扩展为\"做受控实验并沉淀可复用生产策略\"，从而自适应地决定代码与视频模型之间的控制分工，缓解欠跟随/过跟随问题；并构建 CVRSI-Bench 评测递归自我改进。",
-      "heatScore": 55,
-      "githubStars": 23,
-      "hfUpvotes": 76,
-      "codeRepos": [
-        "https://github.com/merrick-lei/reelvolve"
-      ],
-      "projectPages": [
-        "https://reelvolve.github.io/"
-      ],
-      "sources": [
-        {
-          "sourceId": "daily-arxiv-enhanced",
-          "sourceName": "Daily arXiv AI Enhanced",
-          "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
-          "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
-          "kind": "structured-summary"
-        }
-      ],
-      "detailPath": "data/papers/items/2612.45391.json"
     },
     {
       "id": "2612.45348",
@@ -1398,6 +2074,44 @@
       "detailPath": "data/papers/items/2612.43629.json"
     },
     {
+      "id": "2612.44245",
+      "arxivId": "2612.44245",
+      "arxivUrl": "https://arxiv.org/abs/2612.44245",
+      "date": "2026-12-29",
+      "title": "When Agents Can Rewrite Model Weights",
+      "englishTitle": "When Agents Can Rewrite Model Weights",
+      "authors": [
+        "Yutao Sun",
+        "Yue Xu",
+        "Mingshuai Chen",
+        "Tiancheng Zhao"
+      ],
+      "chapterId": "thinking",
+      "topic": "Agent 前沿研究",
+      "tags": [
+        "Agent 前沿研究"
+      ],
+      "depth": "structured",
+      "summary": "该论文考察LLM编码智能体能否在无梯度条件下直接编辑模型权重以提升性能。结果显示：改进推理能力较难（此前报告的MATH-500增益大部分来自修复重复性bug），但在控制回复格式、修复训练故障和重构架构上效果显著——95.6%的输出规则遵循率、从12组受损RL运行中恢复78.2%的损失score（固定脚本仅23.5%）、以及在800M模型上编辑约一千个权重即几乎消除\"答复后重启\"现象。该能力仅在近期前沿模型上出现（GPT-5.6几乎完全失败），作者据此提出权重直接编辑可作为数据工程与算法设计之外的第三条训练调控路径。",
+      "heatScore": 48.7,
+      "githubStars": 7,
+      "hfUpvotes": 99,
+      "codeRepos": [
+        "https://github.com/Xxxxxsun/weight-space-programming"
+      ],
+      "projectPages": [],
+      "sources": [
+        {
+          "sourceId": "daily-arxiv-enhanced",
+          "sourceName": "Daily arXiv AI Enhanced",
+          "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+          "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+          "kind": "structured-summary"
+        }
+      ],
+      "detailPath": "data/papers/items/2612.44245.json"
+    },
+    {
       "id": "2612.42665",
       "arxivId": "2612.42665",
       "arxivUrl": "https://arxiv.org/abs/2612.42665",
@@ -1435,44 +2149,6 @@
         }
       ],
       "detailPath": "data/papers/items/2612.42665.json"
-    },
-    {
-      "id": "2612.44245",
-      "arxivId": "2612.44245",
-      "arxivUrl": "https://arxiv.org/abs/2612.44245",
-      "date": "2026-12-29",
-      "title": "When Agents Can Rewrite Model Weights",
-      "englishTitle": "When Agents Can Rewrite Model Weights",
-      "authors": [
-        "Yutao Sun",
-        "Yue Xu",
-        "Mingshuai Chen",
-        "Tiancheng Zhao"
-      ],
-      "chapterId": "thinking",
-      "topic": "Agent 前沿研究",
-      "tags": [
-        "Agent 前沿研究"
-      ],
-      "depth": "structured",
-      "summary": "该论文考察LLM编码智能体能否在无梯度条件下直接编辑模型权重以提升性能。结果显示：改进推理能力较难（此前报告的MATH-500增益大部分来自修复重复性bug），但在控制回复格式、修复训练故障和重构架构上效果显著——95.6%的输出规则遵循率、从12组受损RL运行中恢复78.2%的损失score（固定脚本仅23.5%）、以及在800M模型上编辑约一千个权重即几乎消除\"答复后重启\"现象。该能力仅在近期前沿模型上出现（GPT-5.6几乎完全失败），作者据此提出权重直接编辑可作为数据工程与算法设计之外的第三条训练调控路径。",
-      "heatScore": 43.2,
-      "githubStars": 3,
-      "hfUpvotes": 67,
-      "codeRepos": [
-        "https://github.com/Xxxxxsun/weight-space-programming"
-      ],
-      "projectPages": [],
-      "sources": [
-        {
-          "sourceId": "daily-arxiv-enhanced",
-          "sourceName": "Daily arXiv AI Enhanced",
-          "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
-          "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
-          "kind": "structured-summary"
-        }
-      ],
-      "detailPath": "data/papers/items/2612.44245.json"
     },
     {
       "id": "2612.41495",
@@ -2186,9 +2862,9 @@
       ],
       "depth": "deep",
       "summary": "今年做 Agent 的团队，十有八九都动过同一个念头：模型权重我改不动，但包在模型外面的 harness（提示词、工具调用逻辑、循环控制、上下文管理、收尾检查这些代码）全是能改的啊，能不能让 Agent 自己复盘失败日志，自己改自己的代码，越改越强？",
-      "heatScore": 75.8,
-      "githubStars": 139,
-      "hfUpvotes": 204,
+      "heatScore": 78.8,
+      "githubStars": 151,
+      "hfUpvotes": 206,
       "codeRepos": [
         "https://github.com/AgentExams/RSIBench"
       ],
@@ -2326,7 +3002,8 @@
           "kind": "deep-article"
         }
       ],
-      "detailPath": "data/papers/items/2612.39189.json"
+      "detailPath": "data/papers/items/2612.39189.json",
+      "derivedQuestionId": "pq4"
     },
     {
       "id": "2612.41291",
@@ -2430,7 +3107,7 @@
       "summary": "一个 AI Agent 在订票网站上选好了 E2–E4 三个座位，看到总价 67.87 美元，也在自己重建的网站里调通了 checkout 接口：HTTP 201，金额分毫不差，订单还写进了本地存储。看起来像成了。",
       "heatScore": 76.9,
       "githubStars": 1261,
-      "hfUpvotes": 246,
+      "hfUpvotes": 247,
       "codeRepos": [
         "https://github.com/TIGER-AI-Lab/WebsiteBench"
       ],
@@ -2537,9 +3214,9 @@
       ],
       "depth": "structured",
       "summary": "提出 CADFlow——一个面向专业 CAD 工作流的多模态智能体基准，含 130 个覆盖五大领域的真实工程任务，结合程序化约束检查与独立智能体评审进行评测；12 个前沿模型最高仅得 71.93/100，多数低于 50，暴露长程工作流一致性与装配/制造要求上的明显短板。",
-      "heatScore": 46.8,
+      "heatScore": 47.4,
       "githubStars": 16,
-      "hfUpvotes": 13,
+      "hfUpvotes": 14,
       "codeRepos": [
         "https://github.com/wangyuchi369/CADFlow_Bench"
       ],
@@ -2556,825 +3233,6 @@
         }
       ],
       "detailPath": "data/papers/items/2612.41332.json"
-    },
-    {
-      "id": "2612.35593",
-      "arxivId": "2612.35593",
-      "arxivUrl": "https://arxiv.org/abs/2612.35593",
-      "date": "2026-12-24",
-      "title": "MiniSkydive：不等你说完就动手，桌面智能体怎样兼顾快与稳",
-      "englishTitle": "MiniSkydive：不等你说完就动手，桌面智能体怎样兼顾快与稳",
-      "authors": [
-        "Chang Nie",
-        "Xiaoyu Liu",
-        "Yuhao Ji",
-        "Shaoqi Dong",
-        "Yuxuan Du",
-        "Chaoyou Fu"
-      ],
-      "chapterId": "service",
-      "topic": "GUI 与多模态智能体",
-      "tags": [
-        "GUI 与多模态智能体",
-        "Agent 前沿研究"
-      ],
-      "depth": "deep",
-      "summary": "你对着电脑说：“打开 Safari，找一下 ResNet 论文。”话还没说完，智能体已经开始打开浏览器。你紧接着改口：“等等，直接给我看实验部分。”它取消还没执行的操作，根据新指令继续找实验图表。",
-      "heatScore": 82.3,
-      "githubStars": 1868,
-      "hfUpvotes": 96,
-      "codeRepos": [
-        "https://github.com/MiG-NJU/MiniSkydive"
-      ],
-      "projectPages": [
-        "https://miniskydive.github.io/"
-      ],
-      "sources": [
-        {
-          "sourceId": "mulan-analysis",
-          "sourceName": "木兰论文解读",
-          "repo": "shibing624/ai-paper-analysis",
-          "siteUrl": "https://shibing624.github.io/ai-paper-analysis/202612/20261224_MiniSkydive_%E8%AE%BA%E6%96%87%E8%A7%A3%E8%AF%BB_%E5%85%8D%E8%AE%AD%E7%BB%83%E5%85%A8%E5%8F%8C%E5%B7%A5%E6%A1%8C%E9%9D%A2%E6%99%BA%E8%83%BD%E4%BD%93/",
-          "kind": "deep-article"
-        },
-        {
-          "sourceId": "daily-arxiv-enhanced",
-          "sourceName": "Daily arXiv AI Enhanced",
-          "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
-          "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
-          "kind": "structured-summary"
-        }
-      ],
-      "detailPath": "data/papers/items/2612.35593.json"
-    },
-    {
-      "id": "2612.35112",
-      "arxivId": "2612.35112",
-      "arxivUrl": "https://arxiv.org/abs/2612.35112",
-      "date": "2026-12-24",
-      "title": "医疗 Agent 的工具箱，能不能自己长出来？",
-      "englishTitle": "医疗 Agent 的工具箱，能不能自己长出来？",
-      "authors": [
-        "Huihui Xu",
-        "Lei Chen",
-        "Pengcheng Chen",
-        "Yirong Chen",
-        "Zhongxing Chen",
-        "Ziyang Chen",
-        "Ye Du",
-        "Qi Duan",
-        "Huachen Gao",
-        "Shujian Gao",
-        "Yun Gu",
-        "Xiaolong Hu",
-        "Jinhai Huang",
-        "Changkai Ji",
-        "Yuanfeng Ji",
-        "Mingyang Jiang",
-        "Jialu Li",
-        "Kexin Li",
-        "Tianbin Li",
-        "Wei Li",
-        "Xiaomeng Li",
-        "Buwen Liang",
-        "Cheng Liang",
-        "Wenjian Lin",
-        "Xinyao Liu",
-        "Sisuo Lyv",
-        "Chenglong Ma",
-        "Yuanpeng Nie",
-        "Rui Ning",
-        "Yifan Qi",
-        "Xiaoxiao Qin",
-        "Zhiwei Shang",
-        "Jie Shi",
-        "Shanshan Song",
-        "Bowen Tan",
-        "Cheng Tang",
-        "Wenhao Tang",
-        "Hongqiu Wang",
-        "Shujun Wang",
-        "Siqi Wang",
-        "Zheng Wang",
-        "Jinxuan Xiahou",
-        "Xiaobin Xu",
-        "Jiangtao Yan",
-        "Qiujuan Yan",
-        "Mei Yang",
-        "Guoli Zhao",
-        "Ziyan Huang",
-        "Junjun He",
-        "Yizhou Yu"
-      ],
-      "chapterId": "thinking",
-      "topic": "RSI 与智能体自进化",
-      "tags": [
-        "RSI 与智能体自进化",
-        "Agent 前沿研究"
-      ],
-      "depth": "deep",
-      "summary": "一个医疗 Agent 查到指南，并不等于它会用指南。",
-      "heatScore": 63.7,
-      "githubStars": 148,
-      "hfUpvotes": 68,
-      "codeRepos": [
-        "https://github.com/uni-medical/med-e1"
-      ],
-      "projectPages": [
-        "https://uni-medical.github.io/med-e1/"
-      ],
-      "sources": [
-        {
-          "sourceId": "mulan-analysis",
-          "sourceName": "木兰论文解读",
-          "repo": "shibing624/ai-paper-analysis",
-          "siteUrl": "https://shibing624.github.io/ai-paper-analysis/202612/20261224_MedE1_%E8%AE%BA%E6%96%87%E8%A7%A3%E8%AF%BB_%E8%AE%A9%E5%8C%BB%E7%96%97%E6%99%BA%E8%83%BD%E4%BD%93%E8%87%AA%E5%B7%B1%E8%BF%9B%E5%8C%96%E5%B7%A5%E5%85%B7%E4%B8%8E%E4%B8%B4%E5%BA%8A%E6%8A%80%E8%83%BD/",
-          "kind": "deep-article"
-        },
-        {
-          "sourceId": "daily-arxiv-enhanced",
-          "sourceName": "Daily arXiv AI Enhanced",
-          "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
-          "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
-          "kind": "structured-summary"
-        }
-      ],
-      "detailPath": "data/papers/items/2612.35112.json"
-    },
-    {
-      "id": "2612.35514",
-      "arxivId": "2612.35514",
-      "arxivUrl": "https://arxiv.org/abs/2612.35514",
-      "date": "2026-12-24",
-      "title": "不更新权重，SIMON 让人形机器人边写代码边学会运动",
-      "englishTitle": "不更新权重，SIMON 让人形机器人边写代码边学会运动",
-      "authors": [],
-      "chapterId": "business",
-      "topic": "RSI 与智能体自进化",
-      "tags": [
-        "RSI 与智能体自进化"
-      ],
-      "depth": "deep",
-      "summary": "让一台人形机器人钻过桌子，最麻烦的往往不是“蹲得够不够低”，而是它以为自己已经蹲下去了，身体却没有。",
-      "codeRepos": [],
-      "projectPages": [],
-      "sources": [
-        {
-          "sourceId": "mulan-analysis",
-          "sourceName": "木兰论文解读",
-          "repo": "shibing624/ai-paper-analysis",
-          "siteUrl": "https://shibing624.github.io/ai-paper-analysis/202612/20261224_SIMON_%E8%AE%BA%E6%96%87%E8%A7%A3%E8%AF%BB_%E7%94%A8%E4%BB%A3%E7%A0%81%E9%97%AD%E7%8E%AF%E8%87%AA%E5%AD%A6%E4%BA%BA%E5%BD%A2%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%BF%90%E5%8A%A8/",
-          "kind": "deep-article"
-        }
-      ],
-      "detailPath": "data/papers/items/2612.35514.json"
-    },
-    {
-      "id": "2612.34253",
-      "arxivId": "2612.34253",
-      "arxivUrl": "https://arxiv.org/abs/2612.34253",
-      "date": "2026-12-24",
-      "title": "记忆检索漏一条就答错：RepeatMem 用倒排索引把证据范围查全",
-      "englishTitle": "记忆检索漏一条就答错：RepeatMem 用倒排索引把证据范围查全",
-      "authors": [],
-      "chapterId": "architecture",
-      "topic": "记忆系统",
-      "tags": [
-        "记忆系统"
-      ],
-      "depth": "deep",
-      "summary": "一个智能体记得“Project Atlas 做过实验 A”，也记得“实验 C 的结果周一写完了”，却在被问到 Atlas 的实验总数时只答出 A。问题未必是模型不会数数，而是检索器根本没把实验 C 所在的会话交上来。更麻烦的是，摆在模型面前的两段材料看起来已经能回答问题了，它没有任何理由怀疑自己还漏了第三段。",
-      "codeRepos": [],
-      "projectPages": [],
-      "sources": [
-        {
-          "sourceId": "mulan-analysis",
-          "sourceName": "木兰论文解读",
-          "repo": "shibing624/ai-paper-analysis",
-          "siteUrl": "https://shibing624.github.io/ai-paper-analysis/202612/20261224_RepeatMem_%E8%AE%BA%E6%96%87%E8%A7%A3%E8%AF%BB_%E7%94%A8%E5%80%92%E6%8E%92%E7%B4%A2%E5%BC%95%E8%A1%A5%E9%BD%90%E6%99%BA%E8%83%BD%E4%BD%93%E8%AE%B0%E5%BF%86%E8%AF%81%E6%8D%AE/",
-          "kind": "deep-article"
-        }
-      ],
-      "detailPath": "data/papers/items/2612.34253.json"
-    },
-    {
-      "id": "2612.36522",
-      "arxivId": "2612.36522",
-      "arxivUrl": "https://arxiv.org/abs/2612.36522",
-      "date": "2026-12-24",
-      "title": "多教师蒸馏的“终点同分”假象：真正拉开差距的是智能体任务",
-      "englishTitle": "多教师蒸馏的“终点同分”假象：真正拉开差距的是智能体任务",
-      "authors": [],
-      "chapterId": "business",
-      "topic": "评估与基准",
-      "tags": [
-        "评估与基准"
-      ],
-      "depth": "deep",
-      "summary": "把数学、代码、指令遵循、家务操作、网购和检索六位专家压进一个学生，最后平均分都接近教师，是否说明蒸馏方法已经没什么可研究了？MOPD-Bench 给出了一个很实用的反例：2B 的 EOPD 在 WebShop 上曾达到 84.52%，继续训练后却因为动作格式崩塌跌到 0。单看第 300 步的总分，或只看数学、代码榜单，都很难看清这种风险。",
-      "codeRepos": [],
-      "projectPages": [],
-      "sources": [
-        {
-          "sourceId": "mulan-analysis",
-          "sourceName": "木兰论文解读",
-          "repo": "shibing624/ai-paper-analysis",
-          "siteUrl": "https://shibing624.github.io/ai-paper-analysis/202612/20261224_MOPDBench_%E8%AE%BA%E6%96%87%E8%A7%A3%E8%AF%BB_%E5%A4%9A%E6%95%99%E5%B8%88%E8%92%B8%E9%A6%8F%E7%BB%88%E7%82%B9%E5%90%8C%E5%88%86%E4%B8%8E%E6%99%BA%E8%83%BD%E4%BD%93%E8%83%BD%E5%8A%9B%E5%88%86%E5%8C%96/",
-          "kind": "deep-article"
-        }
-      ],
-      "detailPath": "data/papers/items/2612.36522.json"
-    },
-    {
-      "id": "2612.31265",
-      "arxivId": "2612.31265",
-      "arxivUrl": "https://arxiv.org/abs/2612.31265",
-      "date": "2026-12-24",
-      "title": "八个 Agent 不等于八倍产出：去中心化协作，组织比聊天更重要",
-      "englishTitle": "八个 Agent 不等于八倍产出：去中心化协作，组织比聊天更重要",
-      "authors": [],
-      "chapterId": "collaboration",
-      "topic": "多智能体协同",
-      "tags": [
-        "多智能体协同"
-      ],
-      "depth": "deep",
-      "summary": "把一道 NL2RepoBench 任务交给八个 coding agent：根据一段自然语言需求，在 30 分钟内搭出完整 Python 仓库。理想画面是有人写解析器、有人补数据模型、有人跑测试，最后把代码拼起来。论文真正观察到的画面却经常是：几个人同时改同一个文件，聊天和提交记录都很热闹，但输出版本被选定后，落后的人很少接过胜者继续干；最终保留下来的代码，也往往主要来自一两个人。",
-      "codeRepos": [],
-      "projectPages": [],
-      "sources": [
-        {
-          "sourceId": "mulan-analysis",
-          "sourceName": "木兰论文解读",
-          "repo": "shibing624/ai-paper-analysis",
-          "siteUrl": "https://shibing624.github.io/ai-paper-analysis/202612/20261224_DecentralizedSwarms_%E8%AE%BA%E6%96%87%E8%A7%A3%E8%AF%BB_%E7%BB%84%E7%BB%87%E6%AF%94%E8%81%8A%E5%A4%A9%E6%9B%B4%E9%87%8D%E8%A6%81/",
-          "kind": "deep-article"
-        }
-      ],
-      "detailPath": "data/papers/items/2612.31265.json"
-    },
-    {
-      "id": "2612.38632",
-      "arxivId": "2612.38632",
-      "arxivUrl": "https://arxiv.org/abs/2612.38632",
-      "date": "2026-12-24",
-      "title": "Memor: Scaling Flexible Memory Decoding for Spatial Intelligence",
-      "englishTitle": "Memor: Scaling Flexible Memory Decoding for Spatial Intelligence",
-      "authors": [
-        "Nikhil Keetha",
-        "Yuchen Zhang",
-        "Johannes Schönberger",
-        "Duncan Zauss",
-        "Manuel Lopez-Antequera",
-        "Mehar Khurana",
-        "Darshil Jariwala",
-        "Minsik Jeon",
-        "Saksham Sharma",
-        "Jay Karhade",
-        "Omar Alama",
-        "Lorenzo Bertoni",
-        "Linfei Pan",
-        "Kevin Sheridan",
-        "Khiem Vuong",
-        "Jensen Zhou",
-        "Christian Richardt",
-        "Peter Hedman",
-        "Samuel Rota Bulò",
-        "Shubham Tulsiani",
-        "Sebastian Scherer",
-        "Wenshan Wang",
-        "Deva Ramanan",
-        "Peter Kontschieder"
-      ],
-      "chapterId": "architecture",
-      "topic": "Agent 前沿研究",
-      "tags": [
-        "Agent 前沿研究"
-      ],
-      "depth": "structured",
-      "summary": "Memor 提出一个统一的\"场景记忆\"骨干：仅用位姿与几何预训练即可产出通用潜在场景记忆，任意下游任务以各自的查询（3D点、相机射线、语言、噪声token）读取同一记忆；同一组权重既支持离线全局构建也支持在线增量构建，6B 规模下成为最强前馈重建模型，冻结骨干仅训练轻量解码器即可在多项空间任务上媲美专用方法。",
-      "heatScore": 87.1,
-      "githubStars": 278,
-      "hfUpvotes": 13,
-      "codeRepos": [
-        "https://github.com/facebookresearch/memor"
-      ],
-      "projectPages": [
-        "https://facebookresearch.github.io/memor/"
-      ],
-      "sources": [
-        {
-          "sourceId": "daily-arxiv-enhanced",
-          "sourceName": "Daily arXiv AI Enhanced",
-          "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
-          "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
-          "kind": "structured-summary"
-        }
-      ],
-      "detailPath": "data/papers/items/2612.38632.json"
-    },
-    {
-      "id": "2612.39625",
-      "arxivId": "2612.39625",
-      "arxivUrl": "https://arxiv.org/abs/2612.39625",
-      "date": "2026-12-24",
-      "title": "Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence",
-      "englishTitle": "Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence",
-      "authors": [
-        "Venus Team",
-        "Weizhi Chen",
-        "Sunhao Dai",
-        "Yong Deng",
-        "Jigang Ding",
-        "Changlong Gao",
-        "Xuanang Gao",
-        "Zhangxuan Gu",
-        "Yuan Guo",
-        "Weitong Huang",
-        "Jianrong Jiang",
-        "Runze Li",
-        "Changle Qu",
-        "Shuheng Shen",
-        "Xinyan Shi",
-        "Minghao Tang",
-        "Qiao Tong",
-        "Guoqing Wang",
-        "Wei Wang",
-        "Xiaofeng Wu",
-        "Hexiong Yang",
-        "Changshuo Zhang",
-        "Yunzhu Zhang",
-        "Beitong Zhou",
-        "Jing Zhou",
-        "Shiwen Cui",
-        "Xinhao Deng",
-        "Xiaohu Du",
-        "Yanrui Du",
-        "Yue Fang",
-        "Zichun Guo",
-        "Chunya Liu",
-        "Yuxuan Liu",
-        "Jianan Ma",
-        "Hongliang Mao",
-        "Yuqi Qing",
-        "Shuo Shao",
-        "Wujun Shi",
-        "Yuhao Sun",
-        "Qiwen Wang",
-        "Ming Wen",
-        "Jialin Wu",
-        "Zhuoer Xu",
-        "Zihan Yan",
-        "Kun Yang",
-        "Sibo Yi",
-        "Shenglin Yin",
-        "Yitong Zhang",
-        "Zhe Zhao",
-        "Jinzhen Lin",
-        "Nanjun Yu",
-        "Wenliang Zeng",
-        "Lianrun Zhang",
-        "Changhua Meng",
-        "Weiqiang Wang"
-      ],
-      "chapterId": "governance",
-      "topic": "Agent 前沿研究",
-      "tags": [
-        "Agent 前沿研究"
-      ],
-      "depth": "structured",
-      "summary": "Agent-Venus 提出一组内在安全的 MoE 智能体模型（125B-A6B、35B-A3B），通过“可验证环境—执行框架—过程审计监督”三引擎递归自进化构建能力，并用反事实控制（意图/证据/权限）与三阶段后训练（早期安全暴露、轮级 loss 掩码、紧凑安全退火）对齐安全，在 20 个能力基准中 18 个超越基线，同时显著降低生成 token 数，并在智能体行为安全聚合基准和复现的 Artificial Analysis Safety Index v1 上领先。",
-      "heatScore": 60.6,
-      "githubStars": 142,
-      "hfUpvotes": 62,
-      "codeRepos": [
-        "https://github.com/inclusionAI/venus-asi",
-        "https://github.com/inclusionAI/Agent-Venus"
-      ],
-      "projectPages": [
-        "https://www.inclusion-ai.org/Agent-Venus/"
-      ],
-      "sources": [
-        {
-          "sourceId": "daily-arxiv-enhanced",
-          "sourceName": "Daily arXiv AI Enhanced",
-          "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
-          "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
-          "kind": "structured-summary"
-        }
-      ],
-      "detailPath": "data/papers/items/2612.39625.json"
-    },
-    {
-      "id": "2612.39353",
-      "arxivId": "2612.39353",
-      "arxivUrl": "https://arxiv.org/abs/2612.39353",
-      "date": "2026-12-24",
-      "title": "Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate",
-      "englishTitle": "Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate",
-      "authors": [
-        "Guanxu Chen",
-        "Qihao Lin",
-        "Jingyi Yang",
-        "Xiaoya Lu",
-        "Xuhao Hu",
-        "Bo Zhang",
-        "Xia Hu",
-        "Zhuan Shi",
-        "Jing Shao"
-      ],
-      "chapterId": "governance",
-      "topic": "Agent 前沿研究",
-      "tags": [
-        "Agent 前沿研究"
-      ],
-      "depth": "structured",
-      "summary": "Multivac-RSI 是一个面向\"通用递归自我改进\"的平台：以统一循环（Unified Loop）支持进化算法的灵活组合与动态重写、并可自相似递归嵌套，使智能体能迭代自身的改进方法；以统一门（Unified Gate）对异构设备与运行环境进行受控访问，保障安全执行与可靠评测。实验覆盖文本/图像/视频/音频多模态通道与 CPU、GPU、KVM 桌面、容器、3D 模拟器等异构设备，涵盖科学发现、计算机操作、具身操作与网络优化等任务。",
-      "heatScore": 49.4,
-      "githubStars": 52,
-      "hfUpvotes": 50,
-      "codeRepos": [
-        "https://github.com/biuboomc/Multivac-RSI"
-      ],
-      "projectPages": [
-        "https://biuboomc.github.io/multivac-rsi-site"
-      ],
-      "sources": [
-        {
-          "sourceId": "daily-arxiv-enhanced",
-          "sourceName": "Daily arXiv AI Enhanced",
-          "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
-          "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
-          "kind": "structured-summary"
-        }
-      ],
-      "detailPath": "data/papers/items/2612.39353.json"
-    },
-    {
-      "id": "2612.38337",
-      "arxivId": "2612.38337",
-      "arxivUrl": "https://arxiv.org/abs/2612.38337",
-      "date": "2026-12-24",
-      "title": "KDA: Kernel Design Agents",
-      "englishTitle": "KDA: Kernel Design Agents",
-      "authors": [
-        "Dongyun Zou",
-        "Yixin Dong",
-        "Junxian Guo",
-        "Song Bian",
-        "Hongyi Jin",
-        "Yahui Cui",
-        "Avery Huang",
-        "Mengmeng Sun",
-        "Alan Wang",
-        "Junlin Liu",
-        "Haozheng Fan",
-        "Zihao Ye",
-        "Junru Shao",
-        "Ruyi Xu",
-        "Xingyang Li",
-        "Sihao Liu",
-        "Xiaoyu Zhang",
-        "Lesheng Jin",
-        "Jiacheng Yang",
-        "Tianqi Chen",
-        "Luis Ceze",
-        "Song Han",
-        "Ligeng Zhu"
-      ],
-      "chapterId": "scale",
-      "topic": "Agent 前沿研究",
-      "tags": [
-        "Agent 前沿研究"
-      ],
-      "depth": "structured",
-      "summary": "KDA 用\"任务契约+共享GPU调度+隔离评判\"的自动化工作流，让编码智能体自行设计并优化推理所依赖的GPU kernel，配合面向硬件的技能库，在16个serving kernel上显著省token，并在端到端LLM serving、视频生成等场景取得1.13–1.42x加速且多项竞赛夺冠。",
-      "heatScore": 46.2,
-      "githubStars": 1998,
-      "hfUpvotes": 1,
-      "codeRepos": [
-        "https://github.com/NVlabs/kda"
-      ],
-      "projectPages": [],
-      "sources": [
-        {
-          "sourceId": "daily-arxiv-enhanced",
-          "sourceName": "Daily arXiv AI Enhanced",
-          "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
-          "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
-          "kind": "structured-summary"
-        }
-      ],
-      "detailPath": "data/papers/items/2612.38337.json"
-    },
-    {
-      "id": "2612.39200",
-      "arxivId": "2612.39200",
-      "arxivUrl": "https://arxiv.org/abs/2612.39200",
-      "date": "2026-12-24",
-      "title": "See2Work: Benchmarking Working Agents in Realistic Visual Workspaces",
-      "englishTitle": "See2Work: Benchmarking Working Agents in Realistic Visual Workspaces",
-      "authors": [
-        "Zhen Fang",
-        "Xinyu Liu",
-        "Zhiming Zhang",
-        "Yiran Zhu",
-        "Qisheng Su",
-        "Haodong Li",
-        "Yongxuan Lv",
-        "Ziyan Liu",
-        "Kou Shi",
-        "Yixuan Ye",
-        "Zehui Chen",
-        "Lin Chen"
-      ],
-      "chapterId": "business",
-      "topic": "Agent 前沿研究",
-      "tags": [
-        "Agent 前沿研究"
-      ],
-      "depth": "structured",
-      "summary": "提出 See2Work 基准，含 9 个职业领域、24 个场景的 120 个视觉工作任务，评测工作型智能体从图像/视频证据到专业交付物的端到端能力。9 组模型-框架配置的 rubric 通过率为 46.3%–68.9%，但仅 2.5%–11.7% 的任务满足全部标准，显示\"部分完成\"与\"完整专业交付\"间存在显著差距。",
-      "heatScore": 42.5,
-      "githubStars": 10,
-      "hfUpvotes": 23,
-      "codeRepos": [
-        "https://github.com/CostaliyA/See2Work"
-      ],
-      "projectPages": [
-        "https://see2work.github.io/"
-      ],
-      "sources": [
-        {
-          "sourceId": "daily-arxiv-enhanced",
-          "sourceName": "Daily arXiv AI Enhanced",
-          "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
-          "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
-          "kind": "structured-summary"
-        }
-      ],
-      "detailPath": "data/papers/items/2612.39200.json"
-    },
-    {
-      "id": "2612.34550",
-      "arxivId": "2612.34550",
-      "arxivUrl": "https://arxiv.org/abs/2612.34550",
-      "date": "2026-12-23",
-      "title": "Ichnia：让深度研究智能体查得动，也记得住证据",
-      "englishTitle": "Ichnia：让深度研究智能体查得动，也记得住证据",
-      "authors": [
-        "The Ichnia Project Team"
-      ],
-      "chapterId": "thinking",
-      "topic": "搜索与深度研究 Agent",
-      "tags": [
-        "搜索与深度研究 Agent",
-        "Agent 前沿研究"
-      ],
-      "depth": "deep",
-      "summary": "假设你让 AI 协助更新一条临床指南：旧版建议针对某类患者保留一种治疗，截止日期前又陆续出现了几项新研究。它不能只找几篇标题相似的论文，然后写一段听起来很专业的总结。它得记住患者范围、比较方案、结局指标和研究质量；遇到相反结果时要知道冲突在哪；最后还要回答旧建议究竟是保留、修改、撤回，还是补充新建议。",
-      "heatScore": 43.1,
-      "githubStars": 36,
-      "hfUpvotes": 56,
-      "codeRepos": [
-        "https://github.com/AQ-MedAI/Ichnia"
-      ],
-      "projectPages": [],
-      "sources": [
-        {
-          "sourceId": "mulan-analysis",
-          "sourceName": "木兰论文解读",
-          "repo": "shibing624/ai-paper-analysis",
-          "siteUrl": "https://shibing624.github.io/ai-paper-analysis/202612/20261223_Ichnia_%E8%AE%BA%E6%96%87%E8%A7%A3%E8%AF%BB_%E7%BB%93%E6%9E%84%E5%8C%96%E7%A0%94%E7%A9%B6%E7%8A%B6%E6%80%81%E5%AE%88%E4%BD%8F%E5%8C%BB%E7%96%97%E8%AF%81%E6%8D%AE/",
-          "kind": "deep-article"
-        },
-        {
-          "sourceId": "daily-arxiv-enhanced",
-          "sourceName": "Daily arXiv AI Enhanced",
-          "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
-          "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
-          "kind": "structured-summary"
-        }
-      ],
-      "detailPath": "data/papers/items/2612.34550.json"
-    },
-    {
-      "id": "2612.34628",
-      "arxivId": "2612.34628",
-      "arxivUrl": "https://arxiv.org/abs/2612.34628",
-      "date": "2026-12-23",
-      "title": "不是 Agent 不够多，而是没人能及时调整团队：SMAT 让干活的人自己组织团队",
-      "englishTitle": "不是 Agent 不够多，而是没人能及时调整团队：SMAT 让干活的人自己组织团队",
-      "authors": [],
-      "chapterId": "collaboration",
-      "topic": "多智能体协同",
-      "tags": [
-        "多智能体协同"
-      ],
-      "depth": "deep",
-      "summary": "一个多智能体团队在重建 FFmpeg 时，发现默认输出同时缺了 MPEG-4 视频编码器和 AAC 音频编码器。固定人数的 Agensh 团队里，有人报告了问题，却没人认领；有中央调度者的 Native Subagents 团队里，工人也报告了问题，但繁忙的负责人没有把任务派下去。SMAT 里的成员发现缺口后，直接招来两个同伴并行补齐，最终把两个编码器都做了出来。",
-      "codeRepos": [],
-      "projectPages": [],
-      "sources": [
-        {
-          "sourceId": "mulan-analysis",
-          "sourceName": "木兰论文解读",
-          "repo": "shibing624/ai-paper-analysis",
-          "siteUrl": "https://shibing624.github.io/ai-paper-analysis/202612/20261223_SMAT_%E8%AE%BA%E6%96%87%E8%A7%A3%E8%AF%BB_%E8%87%AA%E7%AE%A1%E7%90%86%E5%9B%A2%E9%98%9F%E6%B6%8C%E7%8E%B0%E9%9B%86%E4%BD%93%E6%99%BA%E8%83%BD/",
-          "kind": "deep-article"
-        }
-      ],
-      "detailPath": "data/papers/items/2612.34628.json"
-    },
-    {
-      "id": "2612.18102",
-      "arxivId": "2612.18102",
-      "arxivUrl": "https://arxiv.org/abs/2612.18102",
-      "date": "2026-12-23",
-      "title": "不是不会找漏洞，而是没读完、没认出，还提前收工",
-      "englishTitle": "不是不会找漏洞，而是没读完、没认出，还提前收工",
-      "authors": [],
-      "chapterId": "business",
-      "topic": "评估与基准",
-      "tags": [
-        "评估与基准"
-      ],
-      "depth": "deep",
-      "summary": "一个智能体在 libtiff 里已经确认了 4 个漏洞，接下来会做什么？继续把剩下的攻击面查完，还是见好就收？",
-      "codeRepos": [],
-      "projectPages": [],
-      "sources": [
-        {
-          "sourceId": "mulan-analysis",
-          "sourceName": "木兰论文解读",
-          "repo": "shibing624/ai-paper-analysis",
-          "siteUrl": "https://shibing624.github.io/ai-paper-analysis/202612/20261223_CyberPlayground_%E8%AE%BA%E6%96%87%E8%A7%A3%E8%AF%BB_%E5%8F%AF%E6%8E%A7%E6%BC%8F%E6%B4%9E%E6%8B%86%E8%A7%A3%E6%99%BA%E8%83%BD%E4%BD%93%E5%AE%A1%E8%AE%A1%E7%93%B6%E9%A2%88/",
-          "kind": "deep-article"
-        }
-      ],
-      "detailPath": "data/papers/items/2612.18102.json"
-    },
-    {
-      "id": "2612.36899",
-      "arxivId": "2612.36899",
-      "arxivUrl": "https://arxiv.org/abs/2612.36899",
-      "date": "2026-12-23",
-      "title": "WorkX: A Privacy-first and Cost-efficient AI Assistant",
-      "englishTitle": "WorkX: A Privacy-first and Cost-efficient AI Assistant",
-      "authors": [
-        "DreamX Team",
-        "Yong Wang",
-        "Xiangxiang Chu",
-        "Ziyu Ma",
-        "Bin He",
-        "Xuecai Hu",
-        "Renda Li",
-        "Yiming Hu",
-        "Hailang Huang",
-        "Fei Wei",
-        "Guangchao Guo",
-        "Zhihao Chen",
-        "Yongjia Yu",
-        "Tongwen Huang"
-      ],
-      "chapterId": "scale",
-      "topic": "Agent 前沿研究",
-      "tags": [
-        "Agent 前沿研究"
-      ],
-      "depth": "structured",
-      "summary": "WorkX 是一个本地-云端混合推理的桌面智能体：每轮根据推理复杂度与工具调用需求选模型，在共享执行历史上维护模型专属工作上下文以支持增量更新，并配合混合精度量化、投机解码、层次化状态缓存与自适应热控提升端侧效率；相比纯云方案，云 token 消耗降 42.61%、API 成本降 38.05%，综合得分从 95.53 降至 86.44，端侧解码加速 2.83x/3.40x。",
-      "heatScore": 53.8,
-      "githubStars": 95,
-      "hfUpvotes": 103,
-      "codeRepos": [
-        "https://github.com/AMAP-ML/WorkX"
-      ],
-      "projectPages": [
-        "https://workx-app.pages.dev/"
-      ],
-      "sources": [
-        {
-          "sourceId": "daily-arxiv-enhanced",
-          "sourceName": "Daily arXiv AI Enhanced",
-          "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
-          "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
-          "kind": "structured-summary"
-        }
-      ],
-      "detailPath": "data/papers/items/2612.36899.json"
-    },
-    {
-      "id": "2612.29491",
-      "arxivId": "2612.29491",
-      "arxivUrl": "https://arxiv.org/abs/2612.29491",
-      "date": "2026-12-22",
-      "title": "不造环境，也能训练长程 Agent：Web2LongTraj 把网页记录拉成 227K 依赖",
-      "englishTitle": "不造环境，也能训练长程 Agent：Web2LongTraj 把网页记录拉成 227K 依赖",
-      "authors": [],
-      "chapterId": "service",
-      "topic": "智能体环境与轨迹合成",
-      "tags": [
-        "智能体环境与轨迹合成"
-      ],
-      "depth": "deep",
-      "summary": "让一个 Agent 修一个报错，它可能干得不错；让它先配置环境，中间处理十几个相关任务，再回头根据最早那行日志修复构建，它就容易断片。麻烦不只是上下文窗口不够长，而是训练数据里很少出现这种“早先信息隔着大量工作仍然有用”的过程。",
-      "codeRepos": [],
-      "projectPages": [],
-      "sources": [
-        {
-          "sourceId": "mulan-analysis",
-          "sourceName": "木兰论文解读",
-          "repo": "shibing624/ai-paper-analysis",
-          "siteUrl": "https://shibing624.github.io/ai-paper-analysis/202612/20261222_Web2LongTraj_%E8%AE%BA%E6%96%87%E8%A7%A3%E8%AF%BB_%E7%BD%91%E9%A1%B5%E8%AF%AD%E6%96%99%E7%82%BC%E6%88%90%E9%95%BF%E7%A8%8B%E6%99%BA%E8%83%BD%E4%BD%93%E8%BD%A8%E8%BF%B9/",
-          "kind": "deep-article"
-        }
-      ],
-      "detailPath": "data/papers/items/2612.29491.json"
-    },
-    {
-      "id": "2612.28863",
-      "arxivId": "2612.28863",
-      "arxivUrl": "https://arxiv.org/abs/2612.28863",
-      "date": "2026-12-22",
-      "title": "99% 到 48.3%：TwinEnv-Bench 拆穿智能体的“温室幻觉”",
-      "englishTitle": "99% 到 48.3%：TwinEnv-Bench 拆穿智能体的“温室幻觉”",
-      "authors": [],
-      "chapterId": "business",
-      "topic": "评估与基准",
-      "tags": [
-        "评估与基准"
-      ],
-      "depth": "deep",
-      "summary": "这篇论文用 93 对“孪生任务”拆分编码能力与环境适应能力，并进一步区分报错可见的被动修复、样例静默的主动探查。九个前沿模型在基准环境平均 Pass@1 达 99.0%，只改一个环境变量后掉到 48.3%，三次全部通过的严格可靠性仅 33.6%。两句话的预检提示能把潜在环境任务拉高 25.3 个点，却也带来 62% 的 token 开销。我的判断是：它不是一个新智能体方法，而是一套设计得很讲究的因果评测仪器；真正值钱的地方，是把“看见主机状态”和“根据状态写出安全代码”分开考了。",
-      "codeRepos": [],
-      "projectPages": [],
-      "sources": [
-        {
-          "sourceId": "mulan-analysis",
-          "sourceName": "木兰论文解读",
-          "repo": "shibing624/ai-paper-analysis",
-          "siteUrl": "https://shibing624.github.io/ai-paper-analysis/202612/20261222_TwinEnvBench_%E8%AE%BA%E6%96%87%E8%A7%A3%E8%AF%BB_%E5%AD%AA%E7%94%9F%E6%B2%99%E7%AE%B1%E8%AF%84%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93%E7%8E%AF%E5%A2%83%E9%80%82%E5%BA%94%E5%8A%9B/",
-          "kind": "deep-article"
-        }
-      ],
-      "detailPath": "data/papers/items/2612.28863.json"
-    },
-    {
-      "id": "2612.10994",
-      "arxivId": "2612.10994",
-      "arxivUrl": "https://arxiv.org/abs/2612.10994",
-      "date": "2026-12-22",
-      "title": "别再只喂标准答案：RTE 让终端智能体从自己的失败里长出新训练题",
-      "englishTitle": "别再只喂标准答案：RTE 让终端智能体从自己的失败里长出新训练题",
-      "authors": [],
-      "chapterId": "service",
-      "topic": "智能体环境与轨迹合成",
-      "tags": [
-        "智能体环境与轨迹合成"
-      ],
-      "depth": "deep",
-      "summary": "想象一个终端智能体在部署 Web 服务：文件已经改了，容器也启动了，但健康检查失败。它查了日志，没找对原因，最后停在半 configured 的环境里。",
-      "codeRepos": [],
-      "projectPages": [],
-      "sources": [
-        {
-          "sourceId": "mulan-analysis",
-          "sourceName": "木兰论文解读",
-          "repo": "shibing624/ai-paper-analysis",
-          "siteUrl": "https://shibing624.github.io/ai-paper-analysis/202612/20261222_RTE_%E8%AE%BA%E6%96%87%E8%A7%A3%E8%AF%BB_%E8%AE%A9%E8%AE%AD%E7%BB%83%E4%BB%BB%E5%8A%A1%E8%B7%9F%E7%9D%80%E6%99%BA%E8%83%BD%E4%BD%93%E7%9F%AD%E6%9D%BF%E8%BF%9B%E5%8C%96/",
-          "kind": "deep-article"
-        }
-      ],
-      "detailPath": "data/papers/items/2612.10994.json"
-    },
-    {
-      "id": "2612.28879",
-      "arxivId": "2612.28879",
-      "arxivUrl": "https://arxiv.org/abs/2612.28879",
-      "date": "2026-12-22",
-      "title": "机器人不只输出动作：Native-RUA 让 9B VLM 用代码闭环操控双臂",
-      "englishTitle": "机器人不只输出动作：Native-RUA 让 9B VLM 用代码闭环操控双臂",
-      "authors": [],
-      "chapterId": "service",
-      "topic": "GUI 与多模态智能体",
-      "tags": [
-        "GUI 与多模态智能体"
-      ],
-      "depth": "deep",
-      "summary": "你有没有见过这样的机器人演示：抓取动作很流畅，可一旦抓空，它仍然一本正经地把“空气”送到目标位置；或者只是把杯子挪了几厘米，原本会做的任务突然就不会了。",
-      "codeRepos": [],
-      "projectPages": [],
-      "sources": [
-        {
-          "sourceId": "mulan-analysis",
-          "sourceName": "木兰论文解读",
-          "repo": "shibing624/ai-paper-analysis",
-          "siteUrl": "https://shibing624.github.io/ai-paper-analysis/202612/20261222_NativeRUA_%E8%AE%BA%E6%96%87%E8%A7%A3%E8%AF%BB_%E8%AE%A9VLM%E7%94%A8%E4%BB%A3%E7%A0%81%E9%97%AD%E7%8E%AF%E6%93%8D%E6%8E%A7%E6%9C%BA%E5%99%A8%E4%BA%BA/",
-          "kind": "deep-article"
-        }
-      ],
-      "detailPath": "data/papers/items/2612.28879.json"
     }
   ]
 }

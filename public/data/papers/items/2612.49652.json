@@ -1,0 +1,110 @@
+{
+  "id": "2612.49652",
+  "arxivId": "2612.49652",
+  "arxivUrl": "https://arxiv.org/abs/2612.49652",
+  "date": "2027-01-01",
+  "title": "Progress-Aware Action Generation and Selection for Web Agents",
+  "englishTitle": "Progress-Aware Action Generation and Selection for Web Agents",
+  "authors": [
+    "Joonhyun Jeong",
+    "Gilhyun Nam",
+    "Yeonsung Jung",
+    "Eunho Yang"
+  ],
+  "chapterId": "business",
+  "topic": "Agent 强化与决策",
+  "tags": [
+    "Agent 强化与决策",
+    "rl_agents",
+    "foundation_llm"
+  ],
+  "depth": "structured",
+  "summary": "该文提出 MAPLE，一种为网页智能体提供任务进度感知的即插即用式方法，通过元计划（meta-plan）引导的动作生成与动作选择，使智能体显式追踪已完成/待完成子任务，显著降低跳步、振荡等失败模式，并在多个网页基准上超过此前 SOTA 框架。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.49652.json",
+  "structuredBrief": {
+    "tldr": "该文提出 MAPLE，一种为网页智能体提供任务进度感知的即插即用式方法，通过元计划（meta-plan）引导的动作生成与动作选择，使智能体显式追踪已完成/待完成子任务，显著降低跳步、振荡等失败模式，并在多个网页基准上超过此前 SOTA 框架。",
+    "motivation": "现有 LLM 驱动的网页智能体成功率低、远落后于人类，核心原因是\"贪心式\"逐步推理缺乏对任务进度的显式认知（哪些关键步骤已完成、哪些仍待完成），从而导致跳步、轨迹不连贯与来回振荡。作者将这一缺陷归因为求解策略问题，而非单纯的模型能力问题。",
+    "method": "MAPLE 作为附加模块（add-on）纳入现有智能体框架：引入元计划（meta-plan）表示子任务层面的进度状态，据此进行动作生成（MetA-guided generation）与动作选择（action sElection），在每个决策步对候选动作按与剩余子任务的对齐程度进行筛选，从而抑制偏离计划的动作。",
+    "result": "在多个多样化网页基准上，MAPLE 相对此前 SOTA 网页智能体框架取得明显提升，并缓解了由缺乏进度意识引起的常见失败（如跳过必要步骤、振荡式操作）。",
+    "conclusion": "显式的任务进度追踪是提升网页智能体可靠性的关键且低成本方向；MAPLE 以简单通用的方式与现有框架兼容，可作为通用的动作生成/选择增强组件。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "现有 LLM 驱动的网页智能体成功率低、远落后于人类，核心原因是\"贪心式\"逐步推理缺乏对任务进度的显式认知（哪些关键步骤已完成、哪些仍待完成），从而导致跳步、轨迹不连贯与来回振荡。作者将这一缺陷归因为求解策略问题，而非单纯的模型能力问题。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "MAPLE 作为附加模块（add-on）纳入现有智能体框架：引入元计划（meta-plan）表示子任务层面的进度状态，据此进行动作生成（MetA-guided generation）与动作选择（action sElection），在每个决策步对候选动作按与剩余子任务的对齐程度进行筛选，从而抑制偏离计划的动作。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "在多个多样化网页基准上，MAPLE 相对此前 SOTA 网页智能体框架取得明显提升，并缓解了由缺乏进度意识引起的常见失败（如跳过必要步骤、振荡式操作）。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "显式的任务进度追踪是提升网页智能体可靠性的关键且低成本方向；MAPLE 以简单通用的方式与现有框架兼容，可作为通用的动作生成/选择增强组件。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q9",
+    "q10",
+    "q11",
+    "q12"
+  ]
+}

@@ -18,9 +18,9 @@
   ],
   "depth": "structured",
   "summary": "该论文考察LLM编码智能体能否在无梯度条件下直接编辑模型权重以提升性能。结果显示：改进推理能力较难（此前报告的MATH-500增益大部分来自修复重复性bug），但在控制回复格式、修复训练故障和重构架构上效果显著——95.6%的输出规则遵循率、从12组受损RL运行中恢复78.2%的损失score（固定脚本仅23.5%）、以及在800M模型上编辑约一千个权重即几乎消除\"答复后重启\"现象。该能力仅在近期前沿模型上出现（GPT-5.6几乎完全失败），作者据此提出权重直接编辑可作为数据工程与算法设计之外的第三条训练调控路径。",
-  "heatScore": 43.2,
-  "githubStars": 3,
-  "hfUpvotes": 67,
+  "heatScore": 48.7,
+  "githubStars": 7,
+  "hfUpvotes": 99,
   "codeRepos": [
     "https://github.com/Xxxxxsun/weight-space-programming"
   ],

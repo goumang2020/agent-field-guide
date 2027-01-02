@@ -1194,9 +1194,11 @@
     }
   ],
   "relatedQuestionIds": [
-    "q3",
-    "q6",
-    "q7",
-    "q8"
-  ]
+    "pq4",
+    "q2",
+    "q4",
+    "q5",
+    "q19"
+  ],
+  "derivedQuestionId": "pq4"
 }

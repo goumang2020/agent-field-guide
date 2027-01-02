@@ -1,0 +1,71 @@
+{
+  "id": "2612.49247",
+  "arxivId": "2612.49247",
+  "arxivUrl": "https://arxiv.org/abs/2612.49247",
+  "date": "2027-01-01",
+  "title": "An Agent-Native Compliance Database: Verifiable Records, Erasure and Oversight for AI Agents under the EU AI Act, DORA and GDPR",
+  "englishTitle": "An Agent-Native Compliance Database: Verifiable Records, Erasure and Oversight for AI Agents under the EU AI Act, DORA and GDPR",
+  "authors": [
+    "Mir Arshad Ali Talpur"
+  ],
+  "chapterId": "scale",
+  "topic": "每日精选 Agent",
+  "tags": [
+    "Agent 前沿研究",
+    "safety_interp",
+    "ml_systems",
+    "HF Daily",
+    "每日精选 Agent"
+  ],
+  "depth": "structured",
+  "summary": "该论文系统评估了智能体原生合规数据库 ZizkaDB 面向 EU AI Act 第12/14条、DORA 与 GDPR 第17条的核心特性：自动化记录与防篡改/防删除、可验证删除、因果链重建、人在回路暂停与事故时钟上报；给出17类写入篡改检测（服务器7种、离线验证器9种、审计方持有导出后15种）、删除彻底性与残留位置量化、1千万事件离线验证（189秒、58MB）等11项实验，并对比 Phoenix、Langfuse 等可观测平台缺乏独立可验证性。",
+  "codeRepos": [
+    "https://github.com/ZIZKA-AI-SL/zizkadb-research/tree/main/paper2"
+  ],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    },
+    {
+      "sourceId": "ai-paper-daily",
+      "sourceName": "AI Paper Daily",
+      "repo": "alloevil/AI-Paper-Daily",
+      "siteUrl": "https://alloevil.github.io/AI-Paper-Daily/2027-01-01.html",
+      "kind": "daily-pick"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.49247.json",
+  "structuredBrief": {
+    "tldr": "该论文系统评估了智能体原生合规数据库 ZizkaDB 面向 EU AI Act 第12/14条、DORA 与 GDPR 第17条的核心特性：自动化记录与防篡改/防删除、可验证删除、因果链重建、人在回路暂停与事故时钟上报；给出17类写入篡改检测（服务器7种、离线验证器9种、审计方持有导出后15种）、删除彻底性与残留位置量化、1千万事件离线验证（189秒、58MB）等11项实验，并对比 Phoenix、Langfuse 等可观测平台缺乏独立可验证性。",
+    "motivation": "受监管组织运行 AI 智能体时必须同时满足自动化记录（AI Act Art.12）、防篡改与防删除（DORA）、按需删除个人数据（GDPR Art.17）、人类控制（AI Act Art.14）与固定时限事故上报等义务；现有可观测性平台（Arize Phoenix、Langfuse）既不报告被编辑或删除的轨迹，也不提供独立验证记录的手段，缺乏可验证的合规审计能力。",
+    "method": "对 ZizkaDB 的每个核心特性做义务映射与11项实验：(1) 17类数据库写方篡改的分类检测矩阵；(2) 删除后在行、索引、向量、缓存、日志与后续导出中的清除验证，并量化文件残留、WAL 与旧备份中的字节存留；(3) 因果链与历史状态精确重建；(4) 智能体挂起后50次试验无后续动作、中位5ms内停止，身份提供商撤销后8ms内访问终止；(5) 千万事件离线验证的效率与内存占用测量；并披露两个任何检查都无法捕获的攻击。",
+    "result": "服务器自身校验检出7/17类篡改，离线验证器检出9类，审计方保留导出时验证器可检出15类；删除在逻辑层全面生效但字节仍残留于数据库文件（需 VACUUM FULL）、WAL 与旧备份；挂起50次试验均未继续行动，中位停止时间5ms，撤销后8ms内断权；千万事件离线验证耗时189s、内存58MB；共发现5个缺陷且发表于前已修复，包括 DORA 最终报告事故时钟在8.2%情形下超时、以及验证器无法发现伪装为已删除的事件；Phoenix 与 Langfuse 既未报告被编辑/删除的轨迹，也无法独立校验记录。",
+    "conclusion": "智能体原生合规数据库可将法定记录、可验证删除、人类控制与事故上报落地为可测量、可独立审计的工程保证；但需明确披露不可检测攻击面与物理层删除残留边界，并配套审计方保留导出与独立验证器。全部脚本与原始结果开源，便于复现与后续监管对齐。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "论文摘要与推荐线索",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "Organisations that run AI agents in regulated work must keep automatic records of what the agents did (EU AI Act Art. 12), protect them against tampering and deletion (DORA), erase personal data on re..."
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q20",
+    "q21"
+  ]
+}

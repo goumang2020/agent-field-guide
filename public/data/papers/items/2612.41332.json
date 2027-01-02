@@ -24,9 +24,9 @@
   ],
   "depth": "structured",
   "summary": "提出 CADFlow——一个面向专业 CAD 工作流的多模态智能体基准，含 130 个覆盖五大领域的真实工程任务，结合程序化约束检查与独立智能体评审进行评测；12 个前沿模型最高仅得 71.93/100，多数低于 50，暴露长程工作流一致性与装配/制造要求上的明显短板。",
-  "heatScore": 46.8,
+  "heatScore": 47.4,
   "githubStars": 16,
-  "hfUpvotes": 13,
+  "hfUpvotes": 14,
   "codeRepos": [
     "https://github.com/wangyuchi369/CADFlow_Bench"
   ],
