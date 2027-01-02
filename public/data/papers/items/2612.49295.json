@@ -1,0 +1,108 @@
+{
+  "id": "2612.49295",
+  "arxivId": "2612.49295",
+  "arxivUrl": "https://arxiv.org/abs/2612.49295",
+  "date": "2027-01-01",
+  "title": "Model-dependent effects of scientific investigation protocols on large language model agents evaluating fungal electrical patterns",
+  "englishTitle": "Model-dependent effects of scientific investigation protocols on large language model agents evaluating fungal electrical patterns",
+  "authors": [
+    "Jaeseok Kim",
+    "Anand Kumar Mishra"
+  ],
+  "chapterId": "thinking",
+  "topic": "Agent 强化与决策",
+  "tags": [
+    "Agent 强化与决策",
+    "rl_agents",
+    "eval_benchmarks"
+  ],
+  "depth": "structured",
+  "summary": "构建207个真菌电信号判别案例、6种预计算检测工具，在\"普通\"与\"科学\"两种调查协议下评测10个开放权重LLM智能体（4140次运行）。结构化科学协议显著提升较强模型（Qwen3.5-9B/27B）的证据一致性与充分性、减少提前终止，但弱模型（Qwen3.5-2B）出现证据充分性下降与执行失败增加，说明一致性、证据充分性与执行可靠性需分开评估。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.49295.json",
+  "structuredBrief": {
+    "tldr": "构建207个真菌电信号判别案例、6种预计算检测工具，在\"普通\"与\"科学\"两种调查协议下评测10个开放权重LLM智能体（4140次运行）。结构化科学协议显著提升较强模型（Qwen3.5-9B/27B）的证据一致性与充分性、减少提前终止，但弱模型（Qwen3.5-2B）出现证据充分性下降与执行失败增加，说明一致性、证据充分性与执行可靠性需分开评估。",
+    "motivation": "真菌菌丝体中的周期性电波形既可能是控制信号，也可能是记录伪迹，这种本质上的歧义为检验\"LLM智能体如何收集证据再得出结论\"提供了天然测试床。作者希望考察：要求智能体显式提出假设、给出预测并更新信念的\"科学调查协议\"，是否能真正改善其证据获取行为，而非仅改变其输出风格；并揭示这种协议效果是否依赖于模型能力。",
+    "method": "从4段记录中提取69个源模式，每个模式与其余3段记录比对，构成207个案例。每个案例中智能体可请求6项预计算检测的结果。对10个开放权重语言模型，在两种协议下评测：Ordinary协议允许自由选检测并自行决定何时停止；Scientific协议额外要求显式假设、预测与信念更新。共4140次运行。评价指标包括：(1) 与预定义证据rubric的一致程度；(2) 智能体所获证据是否唯一确定参考等级（证据充分性）；并额外记录提前终止比例、有效决策返回率等执行可靠性指标。",
+    "result": "Scientific协议下，Qwen3.5-9B的一致率提升14.0个百分点，Qwen3.5-27B提升16.9个百分点；两者提前终止更少、证据充分性更高。Qwen3.5-2B一致率上升6.8个百分点（95% bootstrap区间 -1.0 至 +14.5，不显著），但证据充分性下降29.5个百分点。部分模型无法返回有效决策的比例上升。",
+    "conclusion": "协议效果高度依赖模型能力：结构化科学流程（假设—预测—更新）对强模型能同时改善证据获取与判断一致性，对弱模型则可能以更差的过程行为换取表面一致率的提升。因此一致率、证据充分性与执行可靠性必须分开评估，不能用单一准确性指标替代过程质量。此外，rubric仅度量该基准内对某一主张的支持程度，不能据此判定波形的生物学来源。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "真菌菌丝体中的周期性电波形既可能是控制信号，也可能是记录伪迹，这种本质上的歧义为检验\"LLM智能体如何收集证据再得出结论\"提供了天然测试床。作者希望考察：要求智能体显式提出假设、给出预测并更新信念的\"科学调查协议\"，是否能真正改善其证据获取行为，而非仅改变其输出风格；并揭示这种协议效果是否依赖于模型能力。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "从4段记录中提取69个源模式，每个模式与其余3段记录比对，构成207个案例。每个案例中智能体可请求6项预计算检测的结果。对10个开放权重语言模型，在两种协议下评测：Ordinary协议允许自由选检测并自行决定何时停止；Scientific协议额外要求显式假设、预测与信念更新。共4140次运行。评价指标包括：(1) 与预定义证据rubric的一致程度；(2) 智能体所获证据是否唯一确定参考等级（证据充分性）；并额外记录提前终止比例、有效决策返回率等执行可靠性指标。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "Scientific协议下，Qwen3.5-9B的一致率提升14.0个百分点，Qwen3.5-27B提升16.9个百分点；两者提前终止更少、证据充分性更高。Qwen3.5-2B一致率上升6.8个百分点（95% bootstrap区间 -1.0 至 +14.5，不显著），但证据充分性下降29.5个百分点。部分模型无法返回有效决策的比例上升。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "协议效果高度依赖模型能力：结构化科学流程（假设—预测—更新）对强模型能同时改善证据获取与判断一致性，对弱模型则可能以更差的过程行为换取表面一致率的提升。因此一致率、证据充分性与执行可靠性必须分开评估，不能用单一准确性指标替代过程质量。此外，rubric仅度量该基准内对某一主张的支持程度，不能据此判定波形的生物学来源。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q1",
+    "q2",
+    "q4",
+    "q5"
+  ]
+}

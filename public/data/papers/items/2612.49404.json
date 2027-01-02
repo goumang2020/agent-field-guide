@@ -1,0 +1,114 @@
+{
+  "id": "2612.49404",
+  "arxivId": "2612.49404",
+  "arxivUrl": "https://arxiv.org/abs/2612.49404",
+  "date": "2027-01-01",
+  "title": "FullStackArena: Evaluating Browser Agents in Dynamic and Temporally Evolving Full-Stack Environments",
+  "englishTitle": "FullStackArena: Evaluating Browser Agents in Dynamic and Temporally Evolving Full-Stack Environments",
+  "authors": [
+    "Jiaheng Lu",
+    "Xian Wang",
+    "Chuyue Wang",
+    "Shrishti Roy",
+    "Colin Zhao",
+    "Sidharth Sankhe",
+    "Xuting Liu",
+    "Spyros Pavlatos",
+    "Linh Phan",
+    "Vincent Liu"
+  ],
+  "chapterId": "scale",
+  "topic": "Agent 强化与决策",
+  "tags": [
+    "Agent 强化与决策",
+    "eval_benchmarks",
+    "rl_agents"
+  ],
+  "depth": "structured",
+  "summary": "提出 FullStackArena 浏览器智能体评测基准，用 6 个自托管、确定性、含时间演化的完整全栈网站（竞价、股票交易、打车、地图、社交、视频）与 781 个任务，考察智能体在异步请求、持久连接与实时状态更新的部分可观测环境中的表现；4 个基线模型平均仅 16–18% 通过率。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.49404.json",
+  "structuredBrief": {
+    "tldr": "提出 FullStackArena 浏览器智能体评测基准，用 6 个自托管、确定性、含时间演化的完整全栈网站（竞价、股票交易、打车、地图、社交、视频）与 781 个任务，考察智能体在异步请求、持久连接与实时状态更新的部分可观测环境中的表现；4 个基线模型平均仅 16–18% 通过率。",
+    "motivation": "现有浏览器使用（browser-use）基准多基于静态、古典 Web 架构假设，而真实现代 Web 依赖异步请求、持久服务端通信与实时交互，呈现状态化、时间演化、非确定、部分可观测特征，导致现有智能体难以胜任；这同时暴露出模型本身以及智能体架构与提示策略的根本性缺陷。",
+    "method": "构建 FullStackArena 基准：6 个完整可运行的全栈网站（在线竞价、股票交易、网约车、地图、社交媒体、视频），模拟时间敏感事件带来的动态影响，但通过自托管保证完全确定性、可复现；共 781 个任务，在多种评测设置下评测 4 个基线模型。",
+    "result": "4 个基线模型在各评测设置下平均仅通过 16–18% 的尝试，表明当前智能体在动态、状态化全栈 Web 环境中能力严重不足。",
+    "conclusion": "动态、时间演化、部分可观测的完整全栈环境是浏览器智能体的关键短板，亟需超越单纯模型升级的智能体架构与提示策略改进；FullStackArena 提供了确定性、可复现的评测平台。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "现有浏览器使用（browser-use）基准多基于静态、古典 Web 架构假设，而真实现代 Web 依赖异步请求、持久服务端通信与实时交互，呈现状态化、时间演化、非确定、部分可观测特征，导致现有智能体难以胜任；这同时暴露出模型本身以及智能体架构与提示策略的根本性缺陷。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "构建 FullStackArena 基准：6 个完整可运行的全栈网站（在线竞价、股票交易、网约车、地图、社交媒体、视频），模拟时间敏感事件带来的动态影响，但通过自托管保证完全确定性、可复现；共 781 个任务，在多种评测设置下评测 4 个基线模型。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "4 个基线模型在各评测设置下平均仅通过 16–18% 的尝试，表明当前智能体在动态、状态化全栈 Web 环境中能力严重不足。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "动态、时间演化、部分可观测的完整全栈环境是浏览器智能体的关键短板，亟需超越单纯模型升级的智能体架构与提示策略改进；FullStackArena 提供了确定性、可复现的评测平台。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q20",
+    "q21"
+  ]
+}

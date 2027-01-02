@@ -1,14 +1,16 @@
 {
-  "updatedAt": "2027-01-01T16:55:54.149Z",
+  "updatedAt": "2027-01-02T00:24:49.510Z",
   "latestDate": "2027-01-02",
   "entries": [
     {
       "date": "2027-01-02",
-      "questionId": "q15",
-      "mode": "stock-fallback",
-      "direction": "多 Agent 协作",
-      "chapterId": "collaboration",
-      "decisionReason": "已评估近 7 天 3 篇候选论文，当前环境未配置 LLM_API_KEY，按规则从存量题库轮换每日一题。",
+      "questionId": "pq4",
+      "mode": "paper-extracted",
+      "direction": "环境接口适配与动作状态重构",
+      "chapterId": "architecture",
+      "paperId": "2612.39189",
+      "paperTitle": "不只训练 Agent：MetaEnv 开始改造它与世界的接口",
+      "decisionReason": "评估近 7 天候选论文中，MetaEnv（arXiv:2612.39189）针对面向人类界面的高昂交互开销，提出了‘面向智能体的环境适配层’与双层经验迁移范式，通过结构化状态重构、参数化动作封装和语义显式报错，在 8 个基准上取得平均 64.75（相对未适配提升 26.4%）的扎实实测收益，且填补了现有题库中关于‘系统接口与环境适配层工程设计’的空白，故提炼为新题 P04。",
       "evaluatedPaperIds": [
         "2612.41368",
         "2612.39189",

@@ -1,0 +1,108 @@
+{
+  "id": "2612.49782",
+  "arxivId": "2612.49782",
+  "arxivUrl": "https://arxiv.org/abs/2612.49782",
+  "date": "2027-01-01",
+  "title": "Decision instability beyond retrieval metrics in consolidated agent memory",
+  "englishTitle": "Decision instability beyond retrieval metrics in consolidated agent memory",
+  "authors": [
+    "Unmesa Ray",
+    "JeeWoong Park"
+  ],
+  "chapterId": "architecture",
+  "topic": "Agent 强化与决策",
+  "tags": [
+    "Agent 强化与决策",
+    "rl_agents",
+    "eval_benchmarks"
+  ],
+  "depth": "structured",
+  "summary": "该论文指出：智能体记忆整合后即便检索指标（Hit@3）与任务准确率基本不变，个体决策仍会出现超出重复采样波动的不稳定性，因此需要决策级评估而非仅看检索指标。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.49782.json",
+  "structuredBrief": {
+    "tldr": "该论文指出：智能体记忆整合后即便检索指标（Hit@3）与任务准确率基本不变，个体决策仍会出现超出重复采样波动的不稳定性，因此需要决策级评估而非仅看检索指标。",
+    "motivation": "语言智能体在有限记忆预算下需要整合（consolidate）历史经验，但现有评估只看相关信息是否还能被检索到。作者质疑“检索保持即决策保持”这一隐含假设，希望检验整合是否会改变记忆所支撑的决策。",
+    "method": "采用受控干预：固定目标查询与结果标签，仅将同一批经验以原始形式或整合形式存储，沿“表示→检索→决策”路径逐级追踪整合的影响。使用交叉控制(crossed controls)分解表示变化与检索到的经验身份变化各自的贡献，并在更换消费模型(consumer)与更换检索器(retriever)的设置下检验可复现性；另加一个采用不同整合流程的第二标注任务作验证。",
+    "result": "两种条件下 Hit@3 均为 87.06%，下游准确率也基本不变；但整合显著重排了被检索到的证据，跨条件决策分歧比同记忆重复波动高 5.24 个百分点（五次重复；跨消费模型汇总 5.40）。交叉控制显示检索到的经验身份变化对不稳定的贡献大于表示变化本身。不稳定集中在可复现的经验子集：在消费模型替换下出现频率为类别调整后期望的 3.88 倍，检索器替换下为 5.48 倍。第二个标注任务复现了同样的过度决策分歧模式。",
+    "conclusion": "保持总体检索成功率与任务准确率并不能保证个体决策被保持；聚合指标的稳定性会掩盖决策层面的不稳定性，因此整合记忆系统应采用决策级评估，而非仅依赖检索指标。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "语言智能体在有限记忆预算下需要整合（consolidate）历史经验，但现有评估只看相关信息是否还能被检索到。作者质疑“检索保持即决策保持”这一隐含假设，希望检验整合是否会改变记忆所支撑的决策。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "采用受控干预：固定目标查询与结果标签，仅将同一批经验以原始形式或整合形式存储，沿“表示→检索→决策”路径逐级追踪整合的影响。使用交叉控制(crossed controls)分解表示变化与检索到的经验身份变化各自的贡献，并在更换消费模型(consumer)与更换检索器(retriever)的设置下检验可复现性；另加一个采用不同整合流程的第二标注任务作验证。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "两种条件下 Hit@3 均为 87.06%，下游准确率也基本不变；但整合显著重排了被检索到的证据，跨条件决策分歧比同记忆重复波动高 5.24 个百分点（五次重复；跨消费模型汇总 5.40）。交叉控制显示检索到的经验身份变化对不稳定的贡献大于表示变化本身。不稳定集中在可复现的经验子集：在消费模型替换下出现频率为类别调整后期望的 3.88 倍，检索器替换下为 5.48 倍。第二个标注任务复现了同样的过度决策分歧模式。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "保持总体检索成功率与任务准确率并不能保证个体决策被保持；聚合指标的稳定性会掩盖决策层面的不稳定性，因此整合记忆系统应采用决策级评估，而非仅依赖检索指标。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q3",
+    "q6",
+    "q7",
+    "q8"
+  ]
+}

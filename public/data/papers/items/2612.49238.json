@@ -1,0 +1,107 @@
+{
+  "id": "2612.49238",
+  "arxivId": "2612.49238",
+  "arxivUrl": "https://arxiv.org/abs/2612.49238",
+  "date": "2027-01-01",
+  "title": "Frozen Reflexes and Episodic Subgoals: Zero-Shot Hierarchical Control with a Compact JEPA",
+  "englishTitle": "Frozen Reflexes and Episodic Subgoals: Zero-Shot Hierarchical Control with a Compact JEPA",
+  "authors": [
+    "Olivier Sagit"
+  ],
+  "chapterId": "architecture",
+  "topic": "Agent 强化与决策",
+  "tags": [
+    "Agent 强化与决策",
+    "rl_agents",
+    "embodied_world"
+  ],
+  "depth": "structured",
+  "summary": "提出 OS-JEPA：在 MiniGrid 空房间中训练的解耦式模块化智能体，将无奖励 JEPA 世界模型、冻结的仿真反射规则（ACS2-ego）与情景图子目标规划分离，控制时不需要预测器；在 8 个非 FourRooms 任务上 100% 成功，FourRooms 达 64.0%（符号）/66.8%（RGB），PPO 与 LeJEPA+PPO 基线为 0%，表明\"精确的潜变量预测\"与\"有效控制\"是两种可分离属性。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.49238.json",
+  "structuredBrief": {
+    "tldr": "提出 OS-JEPA：在 MiniGrid 空房间中训练的解耦式模块化智能体，将无奖励 JEPA 世界模型、冻结的仿真反射规则（ACS2-ego）与情景图子目标规划分离，控制时不需要预测器；在 8 个非 FourRooms 任务上 100% 成功，FourRooms 达 64.0%（符号）/66.8%（RGB），PPO 与 LeJEPA+PPO 基线为 0%，表明\"精确的潜变量预测\"与\"有效控制\"是两种可分离属性。",
+    "motivation": "探究紧凑的潜变量预测、学习到的运动反射与情景式规划能否解耦，同时不牺牲零样本迁移能力；并检验潜变量预测精度是否真的是控制性能的必要条件。",
+    "method": "OS-JEPA 由三模块组成：(1) 无奖励世界模型：patch 编码器 + 门控局部预测器（RGB 输入，60,680 参数）；(2) 简化预期分类器系统 ACS2-ego：以试错方式在小空房间中学习 27–35 条可读的自我中心规则，随后冻结；(3) 情景图：为序列子目标分配相邻子目标，调度上述冻结反射，并在无物体标签时触发通用交互原语。仅在空房间训练，无示范、无手工导航规则、无测试时权重更新；测试时唯一活跃的神经模块是 7,760 参数的 RGB 编码器。",
+    "result": "5 个新随机种子、事先固定的成功判据下：8 个非 FourRooms 任务 100% 成功；FourRooms 上 64.0%（符号观测）与 66.8%（RGB）。相同空房间训练的 PPO 基线与冻结 LeJEPA(SIGReg)+PPO 基线在所有 DoorKey 与 Unlock 任务上均为 0.0%。消融显示：一步预测先验会损害控制性能，而软局部化的自我中心状态可消除分类器的脆弱性。",
+    "conclusion": "潜变量预测精度与有效控制是彼此独立的性质；在无高代价接触的\"安全\"世界中，冻结反射加情景记忆已足以完成零样本控制，预测的价值应体现在风险性世界或想象式 rollout（model-based imagination）中。结论范围受限于全网格观测、网格特定工程实现以及与基线未做算力/预算匹配。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "探究紧凑的潜变量预测、学习到的运动反射与情景式规划能否解耦，同时不牺牲零样本迁移能力；并检验潜变量预测精度是否真的是控制性能的必要条件。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "OS-JEPA 由三模块组成：(1) 无奖励世界模型：patch 编码器 + 门控局部预测器（RGB 输入，60,680 参数）；(2) 简化预期分类器系统 ACS2-ego：以试错方式在小空房间中学习 27–35 条可读的自我中心规则，随后冻结；(3) 情景图：为序列子目标分配相邻子目标，调度上述冻结反射，并在无物体标签时触发通用交互原语。仅在空房间训练，无示范、无手工导航规则、无测试时权重更新；测试时唯一活跃的神经模块是 7,760 参数的 RGB 编码器。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "5 个新随机种子、事先固定的成功判据下：8 个非 FourRooms 任务 100% 成功；FourRooms 上 64.0%（符号观测）与 66.8%（RGB）。相同空房间训练的 PPO 基线与冻结 LeJEPA(SIGReg)+PPO 基线在所有 DoorKey 与 Unlock 任务上均为 0.0%。消融显示：一步预测先验会损害控制性能，而软局部化的自我中心状态可消除分类器的脆弱性。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "潜变量预测精度与有效控制是彼此独立的性质；在无高代价接触的\"安全\"世界中，冻结反射加情景记忆已足以完成零样本控制，预测的价值应体现在风险性世界或想象式 rollout（model-based imagination）中。结论范围受限于全网格观测、网格特定工程实现以及与基线未做算力/预算匹配。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q3",
+    "q6",
+    "q7",
+    "q8"
+  ]
+}

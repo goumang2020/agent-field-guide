@@ -26,9 +26,9 @@
   ],
   "depth": "structured",
   "summary": "SkyCUA 提出一种双速（快/慢）计算机使用智能体框架：在同一冻结 VLM 主干上，通过可学习的\"thinking slots\"与结构化预测头实现单次前向直接预测点击动作，并将慢速教师模型动作前的隐状态蒸馏进快速动作槽，再用快慢协作机制把困难步骤路由给冻结模型生成短计划。在桌面、网页与移动网页多步任务及实时游戏中显著降低推理时延，多数基准优于原生显式推理。",
-  "heatScore": 90.6,
-  "githubStars": 414,
-  "hfUpvotes": 50,
+  "heatScore": 97.3,
+  "githubStars": 986,
+  "hfUpvotes": 73,
   "codeRepos": [
     "https://github.com/Accio-org/SkyCUA"
   ],

@@ -1,0 +1,117 @@
+{
+  "id": "2612.49854",
+  "arxivId": "2612.49854",
+  "arxivUrl": "https://arxiv.org/abs/2612.49854",
+  "date": "2027-01-01",
+  "title": "SingGuard-RSI: A Unified Policy-Adaptive Decision Guardrail with Co-Evolving Harness",
+  "englishTitle": "SingGuard-RSI: A Unified Policy-Adaptive Decision Guardrail with Co-Evolving Harness",
+  "authors": [
+    "Sibo Yi",
+    "Yuxiao Xiang",
+    "Huili Wang",
+    "Jianan Ma",
+    "Ruixiao Lin",
+    "Zhehao Zhou",
+    "Xinhao Deng",
+    "Jun Lan",
+    "Shiwen Cui",
+    "Changhua Meng",
+    "Weiqiang Wang"
+  ],
+  "chapterId": "collaboration",
+  "topic": "Agent 强化与决策",
+  "tags": [
+    "Agent 强化与决策",
+    "safety_interp",
+    "rl_agents"
+  ],
+  "depth": "structured",
+  "summary": "提出 SingGuard-RSI，一个统一的内容与智能体安全护栏系统：由 4B 策略自适应决策模型（SingGuard-RSI-Base）与协同演化 harness 组成，harness 为每条轨迹选取适用的格式化安全策略，模型并行校验并即时给出裁决；通过\"快速演化（冻结模型、搜索策略池）+ 慢速演化（冻结 harness、微调模型）\"的递归自改进闭环迭代提升。在 7 个 agent 安全基准上 macro Unsafe F1 79.58%、5 个内容安全基准 86.60%，单策略校验 P50 延迟 181.96 ms（较对比方法提速 1.5x–39.0x），DPA-Bench 组合得分 97.18%；五轮协同演化后 agent 安全提升至 81.08%、内容安全提升至 89.62%，全面超越基线。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.49854.json",
+  "structuredBrief": {
+    "tldr": "提出 SingGuard-RSI，一个统一的内容与智能体安全护栏系统：由 4B 策略自适应决策模型（SingGuard-RSI-Base）与协同演化 harness 组成，harness 为每条轨迹选取适用的格式化安全策略，模型并行校验并即时给出裁决；通过\"快速演化（冻结模型、搜索策略池）+ 慢速演化（冻结 harness、微调模型）\"的递归自改进闭环迭代提升。在 7 个 agent 安全基准上 macro Unsafe F1 79.58%、5 个内容安全基准 86.60%，单策略校验 P50 延迟 181.96 ms（较对比方法提速 1.5x–39.0x），DPA-Bench 组合得分 97.18%；五轮协同演化后 agent 安全提升至 81.08%、内容安全提升至 89.62%，全面超越基线。",
+    "motivation": "自主智能体在复杂环境中受多种差异化安全策略约束，护栏需要利用每一步可得的完整交互历史，实时、准确地识别被禁止的动作；现有护栏缺乏对多样化策略的自适应能力、跨内容与 agent 场景的统一性，以及低延迟的逐策略裁决能力。",
+    "method": "SingGuard-RSI = 4B 策略自适应决策模型 + 协同演化 harness。harness 按轨迹选取适用的格式化安全策略，模型对多条策略并行校验并返回逐策略即时裁决。递归自改进两阶段：快速演化冻结基座模型，用迭代搜索优化策略池；慢速演化冻结 harness，基于策略搜索中暴露的错误微调基座模型。另构建 DPA-Bench 评测动态策略依从性。",
+    "result": "通用安全策略下 macro Unsafe F1：agent 安全 7 个基准 79.58%，内容安全 5 个基准 86.60%；推理 P50 延迟 181.96 ms，较竞争护栏提速 1.5x–39.0x；动态策略依从性 DPA-Bench 组合得分 97.18%（SOTA）。五轮协同演化后 SingGuard-RSI-Evolved 将 agent 安全 F1 提升至 81.08%、内容安全提升至 89.62%，在两个领域均超过全部对比基线。",
+    "conclusion": "单一 4B 策略自适应决策模型配合协同演化的 harness，可在统一框架下兼顾内容安全与 agent 安全，实现实时低延迟的逐策略裁决，并通过\"策略池搜索 + 模型微调\"的递归自改进持续增益，验证了 harness 与基座模型协同演化的有效性。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "自主智能体在复杂环境中受多种差异化安全策略约束，护栏需要利用每一步可得的完整交互历史，实时、准确地识别被禁止的动作；现有护栏缺乏对多样化策略的自适应能力、跨内容与 agent 场景的统一性，以及低延迟的逐策略裁决能力。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "SingGuard-RSI = 4B 策略自适应决策模型 + 协同演化 harness。harness 按轨迹选取适用的格式化安全策略，模型对多条策略并行校验并返回逐策略即时裁决。递归自改进两阶段：快速演化冻结基座模型，用迭代搜索优化策略池；慢速演化冻结 harness，基于策略搜索中暴露的错误微调基座模型。另构建 DPA-Bench 评测动态策略依从性。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "通用安全策略下 macro Unsafe F1：agent 安全 7 个基准 79.58%，内容安全 5 个基准 86.60%；推理 P50 延迟 181.96 ms，较竞争护栏提速 1.5x–39.0x；动态策略依从性 DPA-Bench 组合得分 97.18%（SOTA）。五轮协同演化后 SingGuard-RSI-Evolved 将 agent 安全 F1 提升至 81.08%、内容安全提升至 89.62%，在两个领域均超过全部对比基线。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "单一 4B 策略自适应决策模型配合协同演化的 harness，可在统一框架下兼顾内容安全与 agent 安全，实现实时低延迟的逐策略裁决，并通过\"策略池搜索 + 模型微调\"的递归自改进持续增益，验证了 harness 与基座模型协同演化的有效性。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q14",
+    "q15",
+    "q16",
+    "q17"
+  ]
+}

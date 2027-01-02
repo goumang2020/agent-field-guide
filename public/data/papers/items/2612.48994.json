@@ -33,9 +33,9 @@
   ],
   "depth": "structured",
   "summary": "提出OmniALE基准，含8个领域88个长时程专业音视频任务，要求智能体在统一GPU环境中调用专业媒体软件与24个本地专家模型完成端到端交付，并通过完整性检查、工程重渲染、确定性指标与多模态评判打分。17种前沿模型-框架组合三轮流测，最高仅62.34/100，70.5%零分源于交付缺失或校验门失败。",
-  "heatScore": 45.5,
+  "heatScore": 54.6,
   "githubStars": 17,
-  "hfUpvotes": 94,
+  "hfUpvotes": 107,
   "codeRepos": [
     "https://github.com/NJU-LINK/OmniALE"
   ],

@@ -28,9 +28,9 @@
   ],
   "depth": "structured",
   "summary": "DesignX 是一个基于推荐的视觉设计智能体，既能按用户需求生成专业级设计（模板库 + 检索 + 生成 + 偏好记忆），又能将栅格图分解为可编辑的矢量/图层/文本统一表示（VLM 结构化分解 + RGBA DiT 分层提取 + 字体属性预测），并配套新基准。",
-  "heatScore": 64.2,
-  "githubStars": 47,
-  "hfUpvotes": 32,
+  "heatScore": 68.6,
+  "githubStars": 52,
+  "hfUpvotes": 33,
   "codeRepos": [
     "https://github.com/Aixio-AI/DesignX"
   ],

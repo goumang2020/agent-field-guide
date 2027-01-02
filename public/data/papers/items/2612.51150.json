@@ -1,0 +1,52 @@
+{
+  "id": "2612.51150",
+  "arxivId": "2612.51150",
+  "arxivUrl": "https://arxiv.org/abs/2612.51150",
+  "date": "2027-01-01",
+  "title": "Can We Catch Silent Handoff Failures in Agent Teams Before Code Exists? A Metamorphic Testing Approach",
+  "englishTitle": "Can We Catch Silent Handoff Failures in Agent Teams Before Code Exists? A Metamorphic Testing Approach",
+  "authors": [],
+  "chapterId": "collaboration",
+  "topic": "每日精选 Agent",
+  "tags": [
+    "HF Daily",
+    "每日精选 Agent"
+  ],
+  "depth": "structured",
+  "summary": "With the rapid development of multi-agent systems (MAS) powered by large language models (LLMs), autonomous agent teams are increasingly deployed for automated software development and data integratio...",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "ai-paper-daily",
+      "sourceName": "AI Paper Daily",
+      "repo": "alloevil/AI-Paper-Daily",
+      "siteUrl": "https://alloevil.github.io/AI-Paper-Daily/2027-01-01.html",
+      "kind": "daily-pick"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.51150.json",
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "论文摘要与推荐线索",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "With the rapid development of multi-agent systems (MAS) powered by large language models (LLMs), autonomous agent teams are increasingly deployed for automated software development and data integratio..."
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q14",
+    "q15",
+    "q16",
+    "q17"
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "id": "2612.49335",
+  "arxivId": "2612.49335",
+  "arxivUrl": "https://arxiv.org/abs/2612.49335",
+  "date": "2027-01-01",
+  "title": "Assayer: Aggressive Compilation, Conservative Release for Tool-Using LLM Agents on Edge Devices",
+  "englishTitle": "Assayer: Aggressive Compilation, Conservative Release for Tool-Using LLM Agents on Edge Devices",
+  "authors": [
+    "Agastya Seth",
+    "Yash Tomar",
+    "Sehej Jain"
+  ],
+  "chapterId": "scale",
+  "topic": "Agent 评估与基准",
+  "tags": [
+    "Agent 评估与基准",
+    "ml_systems",
+    "eval_benchmarks"
+  ],
+  "depth": "structured",
+  "summary": "提出 Assayer：一个面向边缘端工具调用型 LLM Agent 的\"激进编译 + 保守发布\"编译器，包含覆盖六层的编译 pass 与基于新鲜留出场景的统计发布门（任务成功率非劣性检验、禁止写入零容忍护栏、设备预算与来源审计）。在 10 次预注册门控运行（8,980 回合）中，需改变计算内容的 pass 才能真正兼顾质量与速度：MoE 3B 激活的 plan-workflow 构建达 99.7% 成功率且中位延迟 0.21×，蒸馏 0.8B 学生达 100% 且 0.10×。门控驳回了 3 次\"速度与精度双赢\"的运行，并指出逐样本负翻转准则不适用于随机性 Agent。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.49335.json",
+  "structuredBrief": {
+    "tldr": "提出 Assayer：一个面向边缘端工具调用型 LLM Agent 的\"激进编译 + 保守发布\"编译器，包含覆盖六层的编译 pass 与基于新鲜留出场景的统计发布门（任务成功率非劣性检验、禁止写入零容忍护栏、设备预算与来源审计）。在 10 次预注册门控运行（8,980 回合）中，需改变计算内容的 pass 才能真正兼顾质量与速度：MoE 3B 激活的 plan-workflow 构建达 99.7% 成功率且中位延迟 0.21×，蒸馏 0.8B 学生达 100% 且 0.10×。门控驳回了 3 次\"速度与精度双赢\"的运行，并指出逐样本负翻转准则不适用于随机性 Agent。",
+    "motivation": "边缘设备部署工具型 LLM Agent 需要在控制流、提示、权重、推理、模型与解码器等每一层做有损削减，而损失是行为层面的：多余的写入操作或错误收件人对困惑度、吞吐和总体准确率均不可见。因此需要一种既能激进优化又能可靠放行的编译与发布机制。",
+    "method": "Assayer 作为 Agent 编译器，其编译 pass 跨越六层（控制流、提示、权重、推理、模型、解码器）；任何构建仅在通过统计发布门后才发布，门控包括：任务成功率的非劣性检验（使用新鲜留出的测试场景）、禁止写入的零容忍护栏、设备资源预算检查以及来源审计（provenance audit）。在 Apple M4 Pro 笔记本上进行了 10 次预注册的留出门控运行、共 8,980 个交互回合。",
+    "result": "仅做配置类 pass 只是在质量与速度间权衡；改变计算内容的 pass 则可同时获益。相对最强未编译基线（同一 4B 模型 + 完整推理，81.0%）：MoE 模型（3B 激活参数）的 plan-workflow 构建达 99.7%，中位延迟为基线的 0.21×；蒸馏 0.8B 学生达 100%，延迟 0.10×。门控却驳回了三次在速度和准确率上均胜出的运行；并证明用于无回归模型更新的逐样本 negative-flip 准则对随机性 Agent 不可行；还发现门控放行了一个在其未见过的三类请求上仅 21% 成功率的蒸馏学生。",
+    "conclusion": "面向专用 Agent 的发布门必须按请求类型分层评估，且应采用统计式非劣性检验而非逐样本负翻转准则；Assayer 表明只有改变计算内容的编译才能有效组合质量与延迟收益，而保守的统计门控对发现行为层面的隐蔽失效是必要的。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "边缘设备部署工具型 LLM Agent 需要在控制流、提示、权重、推理、模型与解码器等每一层做有损削减，而损失是行为层面的：多余的写入操作或错误收件人对困惑度、吞吐和总体准确率均不可见。因此需要一种既能激进优化又能可靠放行的编译与发布机制。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "Assayer 作为 Agent 编译器，其编译 pass 跨越六层（控制流、提示、权重、推理、模型、解码器）；任何构建仅在通过统计发布门后才发布，门控包括：任务成功率的非劣性检验（使用新鲜留出的测试场景）、禁止写入的零容忍护栏、设备资源预算检查以及来源审计（provenance audit）。在 Apple M4 Pro 笔记本上进行了 10 次预注册的留出门控运行、共 8,980 个交互回合。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "仅做配置类 pass 只是在质量与速度间权衡；改变计算内容的 pass 则可同时获益。相对最强未编译基线（同一 4B 模型 + 完整推理，81.0%）：MoE 模型（3B 激活参数）的 plan-workflow 构建达 99.7%，中位延迟为基线的 0.21×；蒸馏 0.8B 学生达 100%，延迟 0.10×。门控却驳回了三次在速度和准确率上均胜出的运行；并证明用于无回归模型更新的逐样本 negative-flip 准则对随机性 Agent 不可行；还发现门控放行了一个在其未见过的三类请求上仅 21% 成功率的蒸馏学生。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "面向专用 Agent 的发布门必须按请求类型分层评估，且应采用统计式非劣性检验而非逐样本负翻转准则；Assayer 表明只有改变计算内容的编译才能有效组合质量与延迟收益，而保守的统计门控对发现行为层面的隐蔽失效是必要的。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q20",
+    "q21"
+  ]
+}

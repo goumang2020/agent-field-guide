@@ -1,0 +1,112 @@
+{
+  "id": "2612.49604",
+  "arxivId": "2612.49604",
+  "arxivUrl": "https://arxiv.org/abs/2612.49604",
+  "date": "2027-01-01",
+  "title": "Information-Constrained Memory Evolution for Self-Improving Language Agents",
+  "englishTitle": "Information-Constrained Memory Evolution for Self-Improving Language Agents",
+  "authors": [
+    "Yiyi Lu",
+    "Jiayi Qiu",
+    "Wanru Shao",
+    "Ruihan Zhu",
+    "Saisai Hu",
+    "Xander Zhang"
+  ],
+  "chapterId": "architecture",
+  "topic": "Agent 强化与决策",
+  "tags": [
+    "Agent 强化与决策",
+    "rl_agents",
+    "foundation_llm"
+  ],
+  "depth": "structured",
+  "summary": "ICME在固定作答模型与检索器的前提下，通过对整库记忆编辑效果做评估、并限制编辑器从重复使用的反馈任务中获取的信息量（有限比特反馈信道），学习可泛化的记忆编辑，在ALFWorld上较Auto-Dreamer提升3.9个百分点，ScienceWorld提升5.9个百分点，并给出反馈容量与记忆库性能高估上界之间的理论联系。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.49604.json",
+  "structuredBrief": {
+    "tldr": "ICME在固定作答模型与检索器的前提下，通过对整库记忆编辑效果做评估、并限制编辑器从重复使用的反馈任务中获取的信息量（有限比特反馈信道），学习可泛化的记忆编辑，在ALFWorld上较Auto-Dreamer提升3.9个百分点，ScienceWorld提升5.9个百分点，并给出反馈容量与记忆库性能高估上界之间的理论联系。",
+    "motivation": "外部记忆可让语言智能体免重训练地积累经验，但看似有用的经验教训可能损害决策，且对同一批反馈任务的重复使用易导致过拟合（对任务集性能过估计）。核心问题是：如何在控制编辑器从被复用反馈任务中获得信息量的同时，学到能真正提升任务表现的记忆编辑。",
+    "method": "提出信息约束记忆演化（ICME）：(1) 每个编辑通过其对整个记忆库的影响来评估，作答模型和检索器保持固定，仅更新记忆；(2) 用有限比特反馈信道，从同一任务上编辑前后的评估差分训练编辑器，从而保留期望学习信号但限制信息泄露；(3) 训练完成后，编辑器可直接更新新的记忆库而无需评测器反馈。",
+    "result": "在Qwen3-14B的匹配对比实验中，ICME在未见过的ALFWorld任务上成功率较Auto-Dreamer提升3.9个百分点，在ScienceWorld上提升5.9个百分点；并给出反馈容量与最终记忆库期望性能高估量之间的界。",
+    "conclusion": "将反馈信道容量与记忆库性能高估上界相链接，为在重复反馈复用条件下学习记忆编辑提供了原理性依据，兼顾了任务性能提升与泛化/过拟合控制。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "外部记忆可让语言智能体免重训练地积累经验，但看似有用的经验教训可能损害决策，且对同一批反馈任务的重复使用易导致过拟合（对任务集性能过估计）。核心问题是：如何在控制编辑器从被复用反馈任务中获得信息量的同时，学到能真正提升任务表现的记忆编辑。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "提出信息约束记忆演化（ICME）：(1) 每个编辑通过其对整个记忆库的影响来评估，作答模型和检索器保持固定，仅更新记忆；(2) 用有限比特反馈信道，从同一任务上编辑前后的评估差分训练编辑器，从而保留期望学习信号但限制信息泄露；(3) 训练完成后，编辑器可直接更新新的记忆库而无需评测器反馈。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "在Qwen3-14B的匹配对比实验中，ICME在未见过的ALFWorld任务上成功率较Auto-Dreamer提升3.9个百分点，在ScienceWorld上提升5.9个百分点；并给出反馈容量与最终记忆库期望性能高估量之间的界。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "将反馈信道容量与记忆库性能高估上界相链接，为在重复反馈复用条件下学习记忆编辑提供了原理性依据，兼顾了任务性能提升与泛化/过拟合控制。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q3",
+    "q6",
+    "q7",
+    "q8"
+  ]
+}

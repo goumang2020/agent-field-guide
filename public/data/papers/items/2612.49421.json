@@ -1,0 +1,113 @@
+{
+  "id": "2612.49421",
+  "arxivId": "2612.49421",
+  "arxivUrl": "https://arxiv.org/abs/2612.49421",
+  "date": "2027-01-01",
+  "title": "SAGEflex: A Platform for Scalable Agent-based Grid-Edge Flexibility",
+  "englishTitle": "SAGEflex: A Platform for Scalable Agent-based Grid-Edge Flexibility",
+  "authors": [
+    "Yihong Zhou",
+    "Dylan Cope",
+    "Hongtai Zeng",
+    "Abhishek Dasgupta",
+    "James Briant",
+    "Jakob Foerster",
+    "Thomas Morstyn"
+  ],
+  "chapterId": "architecture",
+  "topic": "Agent 强化与决策",
+  "tags": [
+    "Agent 强化与决策",
+    "ml_systems",
+    "rl_agents"
+  ],
+  "depth": "structured",
+  "summary": "SAGEflex 是基于开源 JAX 的加速器无关仿真-学习联合平台，可扩展到数十万节点电网与百万级智能体，为电网边缘灵活性协调提供高效离线训练基础设施。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.49421.json",
+  "structuredBrief": {
+    "tldr": "SAGEflex 是基于开源 JAX 的加速器无关仿真-学习联合平台，可扩展到数十万节点电网与百万级智能体，为电网边缘灵活性协调提供高效离线训练基础设施。",
+    "motivation": "电网需协调海量柔性边缘设备以消纳波动性可再生能源并避免昂贵的网络加固，此类协调需在高不确定性及非线性、非凸 AC 潮流约束下完成。多智能体强化学习可支撑规模化在线执行，但其离线训练依赖反复仿真，现有学习平台无法在百万设备规模上支持电网边缘协调仿真。",
+    "method": "基于 JAX 构建加速器无关平台，具备四项特性：1) 可扩展架构，覆盖站点、配电网与输电网三个层级；2) 将仿真与学习联合编译以提升 GPU 吞吐；3) GPU 上实现稀疏 AC 潮流求解（含稀疏隐式微分以支撑更高效的学习，前向求解仅增加 15.6%/48.9% 开销）；4) 支持无参数共享的大规模并行智能体训练。",
+    "result": "联合编译带来最高 14.2x GPU 吞吐提升；3,000 智能体时吞吐为 EPyMARL（100 持久 CPU worker）的 626.3–818.9x；单张工作站 GPU 上，70,000 节点输电网稀疏 AC 潮流较 Numba 加速的 pandapower 快 116x，853,503 节点配电网较 OpenDSS 快 142x；batch size 100 时相对 NVIDIA cuDSS 的几何平均加速比分别为 1.55x 与 1.26x；4 张 GH200 在 1,024,206 节点网络中于 1.82 小时内完成 1,020,000 个无参数共享智能体的 614,400 环境步训练。",
+    "conclusion": "SAGEflex 通过仿真-学习联合编译、稀疏 AC 潮流求解与隐式微分，解决了现有平台在电网边缘百万级设备规模下的吞吐瓶颈，实现了与 UK 电网次级变电站级别规模相当的端到端多智能体训练，为规模化电网灵活性协调提供了可扩展基础设施。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "电网需协调海量柔性边缘设备以消纳波动性可再生能源并避免昂贵的网络加固，此类协调需在高不确定性及非线性、非凸 AC 潮流约束下完成。多智能体强化学习可支撑规模化在线执行，但其离线训练依赖反复仿真，现有学习平台无法在百万设备规模上支持电网边缘协调仿真。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "基于 JAX 构建加速器无关平台，具备四项特性：1) 可扩展架构，覆盖站点、配电网与输电网三个层级；2) 将仿真与学习联合编译以提升 GPU 吞吐；3) GPU 上实现稀疏 AC 潮流求解（含稀疏隐式微分以支撑更高效的学习，前向求解仅增加 15.6%/48.9% 开销）；4) 支持无参数共享的大规模并行智能体训练。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "联合编译带来最高 14.2x GPU 吞吐提升；3,000 智能体时吞吐为 EPyMARL（100 持久 CPU worker）的 626.3–818.9x；单张工作站 GPU 上，70,000 节点输电网稀疏 AC 潮流较 Numba 加速的 pandapower 快 116x，853,503 节点配电网较 OpenDSS 快 142x；batch size 100 时相对 NVIDIA cuDSS 的几何平均加速比分别为 1.55x 与 1.26x；4 张 GH200 在 1,024,206 节点网络中于 1.82 小时内完成 1,020,000 个无参数共享智能体的 614,400 环境步训练。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "SAGEflex 通过仿真-学习联合编译、稀疏 AC 潮流求解与隐式微分，解决了现有平台在电网边缘百万级设备规模下的吞吐瓶颈，实现了与 UK 电网次级变电站级别规模相当的端到端多智能体训练，为规模化电网灵活性协调提供了可扩展基础设施。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q3",
+    "q6",
+    "q7",
+    "q8"
+  ]
+}

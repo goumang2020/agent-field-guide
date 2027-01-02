@@ -1,0 +1,109 @@
+{
+  "id": "2612.49257",
+  "arxivId": "2612.49257",
+  "arxivUrl": "https://arxiv.org/abs/2612.49257",
+  "date": "2027-01-01",
+  "title": "Akili: Recognition of Prior Exposure Under Bounded Language Model Memory",
+  "englishTitle": "Akili: Recognition of Prior Exposure Under Bounded Language Model Memory",
+  "authors": [
+    "Eden Gilbert Kiseka",
+    "John Paul Rugaba",
+    "Rogers Mukiibi"
+  ],
+  "chapterId": "architecture",
+  "topic": "Agent 前沿研究",
+  "tags": [
+    "Agent 前沿研究",
+    "safety_interp",
+    "foundation_llm"
+  ],
+  "depth": "structured",
+  "summary": "该文将\"先前暴露\"形式化为地址在上下文中的成员性判定，并与值的精确召回分离；推导了理想化地址的存储比较与误否认下检索的盈亏平衡条件；合成英语事实实验显示线性探针可在精确召回失败后区分\"已提供/未提供\"，但在受限注意力下性能随长度衰减。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.49257.json",
+  "structuredBrief": {
+    "tldr": "该文将\"先前暴露\"形式化为地址在上下文中的成员性判定，并与值的精确召回分离；推导了理想化地址的存储比较与误否认下检索的盈亏平衡条件；合成英语事实实验显示线性探针可在精确召回失败后区分\"已提供/未提供\"，但在受限注意力下性能随长度衰减。",
+    "motivation": "语言模型无法复现某事实时，需要判断应检索历史还是报告用户从未提供过该信息；而\"是否见过\"与\"能否精确召回对应值\"是两种不同能力，此前缺乏明确刻画。",
+    "method": "把 prior exposure 定义为地址（key）在上下文中的成员关系，与关联值（value）的精确召回解耦；对理想化地址给出存储开销比较分析，并推导在存在 false denial 情形下的检索收支平衡（break-even）条件；在合成英语事实上用线性探针执行\"已提供 vs. 缺失\"判别，并在 Qwen3.5-0.8B-Base（限制注意力）与 Mamba-370M 上进行长度敏感性测试。",
+    "result": "线性探针在精确召回失败后仍能区分已提供与缺失事实。Qwen3.5-0.8B-Base 中探针 AUROC 从 500 filler token 的 0.944 降至 2,000 token 的 0.802；Mamba-370M 在 8,000 token 时达 0.956，但此时仅用真实答案似然即可得 0.952。",
+    "conclusion": "结果表明暴露识别与精确召回在行为上可区分，但探针是否依赖关于值的残留信息、以及能否独立识别关联仍未确定，需进一步控制变量验证。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "语言模型无法复现某事实时，需要判断应检索历史还是报告用户从未提供过该信息；而\"是否见过\"与\"能否精确召回对应值\"是两种不同能力，此前缺乏明确刻画。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "把 prior exposure 定义为地址（key）在上下文中的成员关系，与关联值（value）的精确召回解耦；对理想化地址给出存储开销比较分析，并推导在存在 false denial 情形下的检索收支平衡（break-even）条件；在合成英语事实上用线性探针执行\"已提供 vs. 缺失\"判别，并在 Qwen3.5-0.8B-Base（限制注意力）与 Mamba-370M 上进行长度敏感性测试。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "线性探针在精确召回失败后仍能区分已提供与缺失事实。Qwen3.5-0.8B-Base 中探针 AUROC 从 500 filler token 的 0.944 降至 2,000 token 的 0.802；Mamba-370M 在 8,000 token 时达 0.956，但此时仅用真实答案似然即可得 0.952。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "结果表明暴露识别与精确召回在行为上可区分，但探针是否依赖关于值的残留信息、以及能否独立识别关联仍未确定，需进一步控制变量验证。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q3",
+    "q6",
+    "q7",
+    "q8"
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "id": "2612.49276",
+  "arxivId": "2612.49276",
+  "arxivUrl": "https://arxiv.org/abs/2612.49276",
+  "date": "2027-01-01",
+  "title": "Scaling Predictive Coding to Large Language Models",
+  "englishTitle": "Scaling Predictive Coding to Large Language Models",
+  "authors": [
+    "Matteo Forasassi",
+    "Chang Qi",
+    "Tommaso Salvatori"
+  ],
+  "chapterId": "scale",
+  "topic": "Agent 前沿研究",
+  "tags": [
+    "Agent 前沿研究",
+    "ml_systems",
+    "foundation_llm"
+  ],
+  "depth": "structured",
+  "summary": "该论文通过三项改进（逐层预测误差加权、heavy-ball 动量加速弛豫收敛、将每层对扰动的响应与激活分开存储）使预测编码（PC）的训练过程在实用时间内收敛，首次将 PC 扩展到大规模 Transformer：在 1B token 上预训练 Qwen3-0.6B 达到与反向传播相当的困惑度，并在 ImageNet 上训练 ViT 达到相同精度，同时验证了其对异步更新、器件失配、饱和与 3-bit 权重的鲁棒性。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.49276.json",
+  "structuredBrief": {
+    "tldr": "该论文通过三项改进（逐层预测误差加权、heavy-ball 动量加速弛豫收敛、将每层对扰动的响应与激活分开存储）使预测编码（PC）的训练过程在实用时间内收敛，首次将 PC 扩展到大规模 Transformer：在 1B token 上预训练 Qwen3-0.6B 达到与反向传播相当的困惑度，并在 ImageNet 上训练 ViT 达到相同精度，同时验证了其对异步更新、器件失配、饱和与 3-bit 权重的鲁棒性。",
+    "motivation": "PC 是一种类脑的局部计算学习算法，通过让网络活动弛豫到能量极小值来近似梯度。但在深层模型中，这种弛豫无法在实用时间内收敛，导致基于 PC 的 Transformer 此前仅限于两层玩具模型；此外单精度下传回浅层的微小更新会被舍入误差吞没。作者因此希望解决\"深度带来的收敛过慢\"与\"数值下溢\"两个瓶颈，使 PC 真正可用于大语言模型规模的预训练。",
+    "method": "(i) 观察到各层预测误差可乘以任意正因子而不改变收敛时的更新，于是用局部信息估计网络到各层的信号放大倍数来设定这些权重因子；(ii) 使用 heavy-ball 动量，使弛豫所需步数随深度至多线性增长；(iii) 将每层对扰动（nudge）的响应与自身激活分开存储，从而避免单精度舍入丢失，可离线求解线性化问题（TanPC）或在线更新而不需前向的冻结副本（ΔPC）。",
+    "result": "方法使 PC 能预训练 Qwen3-0.6B（1B token），困惑度与反向传播相当；也能在 ImageNet 上训练视觉 Transformer 达到同等精度，为迄今用 PC 训练的最大 Transformer 模型。进一步分析表明，该弛豫过程可容忍异步更新、器件失配、激活饱和以及 3-bit 权重等硬件非理想因素。",
+    "conclusion": "PC 的收敛瓶颈本质上是可解的缩放与数值精度问题；经上述三项设计后，PC 成为可扩展、硬件友好的大模型训练算法，具备在非理想模拟/低精度硬件上实现的潜力。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "PC 是一种类脑的局部计算学习算法，通过让网络活动弛豫到能量极小值来近似梯度。但在深层模型中，这种弛豫无法在实用时间内收敛，导致基于 PC 的 Transformer 此前仅限于两层玩具模型；此外单精度下传回浅层的微小更新会被舍入误差吞没。作者因此希望解决\"深度带来的收敛过慢\"与\"数值下溢\"两个瓶颈，使 PC 真正可用于大语言模型规模的预训练。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "(i) 观察到各层预测误差可乘以任意正因子而不改变收敛时的更新，于是用局部信息估计网络到各层的信号放大倍数来设定这些权重因子；(ii) 使用 heavy-ball 动量，使弛豫所需步数随深度至多线性增长；(iii) 将每层对扰动（nudge）的响应与自身激活分开存储，从而避免单精度舍入丢失，可离线求解线性化问题（TanPC）或在线更新而不需前向的冻结副本（ΔPC）。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "方法使 PC 能预训练 Qwen3-0.6B（1B token），困惑度与反向传播相当；也能在 ImageNet 上训练视觉 Transformer 达到同等精度，为迄今用 PC 训练的最大 Transformer 模型。进一步分析表明，该弛豫过程可容忍异步更新、器件失配、激活饱和以及 3-bit 权重等硬件非理想因素。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "PC 的收敛瓶颈本质上是可解的缩放与数值精度问题；经上述三项设计后，PC 成为可扩展、硬件友好的大模型训练算法，具备在非理想模拟/低精度硬件上实现的潜力。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q20",
+    "q21"
+  ]
+}

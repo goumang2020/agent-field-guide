@@ -1,0 +1,109 @@
+{
+  "id": "2612.49288",
+  "arxivId": "2612.49288",
+  "arxivUrl": "https://arxiv.org/abs/2612.49288",
+  "date": "2027-01-01",
+  "title": "MatDuet: Agentic Procedural Material Extraction from Generative Video Models",
+  "englishTitle": "MatDuet: Agentic Procedural Material Extraction from Generative Video Models",
+  "authors": [
+    "Chong Zeng",
+    "Xuanda Yang",
+    "Lvmin Zhang",
+    "Miloš Hašan",
+    "Maneesh Agrawala"
+  ],
+  "chapterId": "service",
+  "topic": "Agent 强化与决策",
+  "tags": [
+    "Agent 强化与决策",
+    "generative_media",
+    "rl_agents"
+  ],
+  "depth": "structured",
+  "summary": "MatDuet 用微调视频生成模型充当\"虚拟变角反射计\"，把材质图像或文本提示转成 81 帧光照/视角序列，再由编码智能体迭代编写 Blender 程序、微分渲染器拟合连续参数，最终产出分辨率无关、可编辑的程序化着色器代码，LPIPS 相对最强基线降低 9.3–26.1%。",
+  "codeRepos": [],
+  "projectPages": [],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.49288.json",
+  "structuredBrief": {
+    "tldr": "MatDuet 用微调视频生成模型充当\"虚拟变角反射计\"，把材质图像或文本提示转成 81 帧光照/视角序列，再由编码智能体迭代编写 Blender 程序、微分渲染器拟合连续参数，最终产出分辨率无关、可编辑的程序化着色器代码，LPIPS 相对最强基线降低 9.3–26.1%。",
+    "motivation": "程序化材质（procedural material）是可编辑、任意分辨率可渲染的程序，但人工编写需要专业技能；自动生成同时涉及离散程序结构设计与连续参数拟合，是困难问题。现有方法难以产出可执行且可编辑的材质程序。",
+    "method": "1) 微调视频生成器作为\"virtual gonioreflectometer\"，由图像/文本提示生成规定光照与视角下的 81 帧序列；2) 从中选取 6 张正面重光照图与 6 张斜视角图构造目标材质；3) 交替进行离散与连续优化：编码智能体编写可执行 Blender 程序并声明连续参数，可微渲染器在程序固定下拟合参数；4) 将程序、渲染图、匹配分数与视觉批评反馈给智能体，用拟合残差指导下一轮程序修改；5) 消融分析输入增强、智能体搜索、可微细化和测试时扩展。",
+    "result": "在合成材质、人工编写的 Blender 与 Substance 材质以及真实照片等多个数据集上，相对各数据集最强基线将 LPIPS 降低 9.3–26.1%。",
+    "conclusion": "将生成式视频模型作为虚拟双向反射测量设备、与\"编码智能体 + 可微渲染参数拟合\"的交替优化相结合，可自动获得分辨率无关、结构与参数均保持可编辑的 Blender 着色器源码，实现从图像/文本到程序化材质的端到端提取。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "程序化材质（procedural material）是可编辑、任意分辨率可渲染的程序，但人工编写需要专业技能；自动生成同时涉及离散程序结构设计与连续参数拟合，是困难问题。现有方法难以产出可执行且可编辑的材质程序。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "1) 微调视频生成器作为\"virtual gonioreflectometer\"，由图像/文本提示生成规定光照与视角下的 81 帧序列；2) 从中选取 6 张正面重光照图与 6 张斜视角图构造目标材质；3) 交替进行离散与连续优化：编码智能体编写可执行 Blender 程序并声明连续参数，可微渲染器在程序固定下拟合参数；4) 将程序、渲染图、匹配分数与视觉批评反馈给智能体，用拟合残差指导下一轮程序修改；5) 消融分析输入增强、智能体搜索、可微细化和测试时扩展。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "在合成材质、人工编写的 Blender 与 Substance 材质以及真实照片等多个数据集上，相对各数据集最强基线将 LPIPS 降低 9.3–26.1%。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "将生成式视频模型作为虚拟双向反射测量设备、与\"编码智能体 + 可微渲染参数拟合\"的交替优化相结合，可自动获得分辨率无关、结构与参数均保持可编辑的 Blender 着色器源码，实现从图像/文本到程序化材质的端到端提取。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q18",
+    "q19"
+  ]
+}

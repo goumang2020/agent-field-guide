@@ -51,8 +51,8 @@
   ],
   "depth": "structured",
   "summary": "提出开源、精简的纯GUI计算机操作智能体Youtu-VL-GUI，仅凭截图+鼠标键盘跨macOS/Windows/Ubuntu操作；通过可程序验证任务、精选轮次SFT、真实桌面RL与前缀树轮次级信用分配，在仅激活少量参数下取得与大规模开源模型相当或领先的GUI-only成绩。",
-  "heatScore": 78.1,
-  "githubStars": 180,
+  "heatScore": 78.2,
+  "githubStars": 184,
   "hfUpvotes": 46,
   "codeRepos": [
     "https://github.com/TencentCloudADP/youtu-vl"

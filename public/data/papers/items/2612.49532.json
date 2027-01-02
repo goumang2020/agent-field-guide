@@ -1,0 +1,116 @@
+{
+  "id": "2612.49532",
+  "arxivId": "2612.49532",
+  "arxivUrl": "https://arxiv.org/abs/2612.49532",
+  "date": "2027-01-01",
+  "title": "Newtonometry: Benchmarking AI Agents on Applied Science",
+  "englishTitle": "Newtonometry: Benchmarking AI Agents on Applied Science",
+  "authors": [
+    "Suhaas Garre",
+    "Sushant Mehta",
+    "Edwin Chen"
+  ],
+  "chapterId": "business",
+  "topic": "Agent 前沿研究",
+  "tags": [
+    "Agent 前沿研究"
+  ],
+  "depth": "structured",
+  "summary": "提出 Newtonometry：41 个由一线科学家与工程师撰写的应用科学任务基准（覆盖工程、化学到经济学），每个任务包含请求 + 一个文件文件夹（数据、图纸、代码、邮件），多数文件夹中存在错误或误导性内容。采用 agentic judge 对照作者 rubric 评分，需满足≥95% 标准才算通过。36 个模型配置中最高分 GPT 6.3 Astra 通过率 40.7%，中位数 5.3%，10 个任务无人通过。公开 2 个任务中，领先模型通常能察觉数据问题但仍继续使用。",
+  "heatScore": 45.4,
+  "githubStars": 29,
+  "codeRepos": [
+    "https://github.com/surge-ai/dayjob",
+    "https://github.com/surge-ai/chartography",
+    "https://github.com/surge-ai/complex-constraints",
+    "https://github.com/surge-ai/gdp-pdf"
+  ],
+  "projectPages": [
+    "https://surgehq.ai/benchmarks/newtonometry"
+  ],
+  "sources": [
+    {
+      "sourceId": "daily-arxiv-enhanced",
+      "sourceName": "Daily arXiv AI Enhanced",
+      "repo": "dw-dengwei/daily-arXiv-ai-enhanced",
+      "siteUrl": "https://dw-dengwei.github.io/daily-arXiv-ai-enhanced/",
+      "kind": "structured-summary"
+    }
+  ],
+  "detailPath": "data/papers/items/2612.49532.json",
+  "structuredBrief": {
+    "tldr": "提出 Newtonometry：41 个由一线科学家与工程师撰写的应用科学任务基准（覆盖工程、化学到经济学），每个任务包含请求 + 一个文件文件夹（数据、图纸、代码、邮件），多数文件夹中存在错误或误导性内容。采用 agentic judge 对照作者 rubric 评分，需满足≥95% 标准才算通过。36 个模型配置中最高分 GPT 6.3 Astra 通过率 40.7%，中位数 5.3%，10 个任务无人通过。公开 2 个任务中，领先模型通常能察觉数据问题但仍继续使用。",
+    "motivation": "现有 AI agent 评测多集中在软件工程与通用问答，缺乏对真实应用科学工作流的度量。真实科研/工程场景中，输入文件常含有错误、矛盾或误导性信息，需要 agent 具备交叉核验与主动质疑的能力。因此需要一个由实践者出题、贴近实务、且防污染的基准来评估 agent 的应用科学能力。",
+    "method": "构建 41 个应用科学任务，均由在职科学家和工程师编写；任务输入为文本请求配一个含数据、图纸、代码、邮件等异构文件的文件夹，多数含刻意设置的错误/误导信息。评分采用 agentic judge，按作者提供的 rubric 逐条核验，通过阈值设为满足 ≥95% 标准。评测 36 个模型配置；除 2 个完整公开任务外，其余 39 个任务隐藏（hold out）以防数据污染。",
+    "result": "最优配置 GPT 6.3 Astra 通过率 40.7%；中位数为 5.3%；10 个任务无任何模型通过。在完全公开的两个任务上，领先模型通常能识别数据中的错误，但部分模型仍直接使用该数据继续作答，显示出\"发现问题却不采取行动\"的失效模式。",
+    "conclusion": "应用科学 agent 能力仍显著不足，且存在知晓问题但未纠正的行为缺陷。Newtonometry 提供了实践者编写、抗污染、含\"脏输入\"的评测范式，可用于区分模型的真实验证与批判性推理能力，而非仅依赖模式匹配式的作答。"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "研究动机",
+      "id": "psec-0"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "现有 AI agent 评测多集中在软件工程与通用问答，缺乏对真实应用科学工作流的度量。真实科研/工程场景中，输入文件常含有错误、矛盾或误导性信息，需要 agent 具备交叉核验与主动质疑的能力。因此需要一个由实践者出题、贴近实务、且防污染的基准来评估 agent 的应用科学能力。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "核心方法",
+      "id": "psec-1"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "构建 41 个应用科学任务，均由在职科学家和工程师编写；任务输入为文本请求配一个含数据、图纸、代码、邮件等异构文件的文件夹，多数含刻意设置的错误/误导信息。评分采用 agentic judge，按作者提供的 rubric 逐条核验，通过阈值设为满足 ≥95% 标准。评测 36 个模型配置；除 2 个完整公开任务外，其余 39 个任务隐藏（hold out）以防数据污染。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "实验结果",
+      "id": "psec-2"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "最优配置 GPT 6.3 Astra 通过率 40.7%；中位数为 5.3%；10 个任务无任何模型通过。在完全公开的两个任务上，领先模型通常能识别数据中的错误，但部分模型仍直接使用该数据继续作答，显示出\"发现问题却不采取行动\"的失效模式。"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "结论与边界",
+      "id": "psec-3"
+    },
+    {
+      "kind": "paragraph",
+      "runs": [
+        {
+          "type": "text",
+          "text": "应用科学 agent 能力仍显著不足，且存在知晓问题但未纠正的行为缺陷。Newtonometry 提供了实践者编写、抗污染、含\"脏输入\"的评测范式，可用于区分模型的真实验证与批判性推理能力，而非仅依赖模式匹配式的作答。"
+        }
+      ]
+    }
+  ],
+  "relatedQuestionIds": [
+    "q9",
+    "q10",
+    "q11",
+    "q12"
+  ]
+}

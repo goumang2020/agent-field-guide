@@ -77,9 +77,9 @@
   ],
   "depth": "deep",
   "summary": "今年做 Agent 的团队，十有八九都动过同一个念头：模型权重我改不动，但包在模型外面的 harness（提示词、工具调用逻辑、循环控制、上下文管理、收尾检查这些代码）全是能改的啊，能不能让 Agent 自己复盘失败日志，自己改自己的代码，越改越强？",
-  "heatScore": 75.8,
-  "githubStars": 139,
-  "hfUpvotes": 204,
+  "heatScore": 78.8,
+  "githubStars": 151,
+  "hfUpvotes": 206,
   "codeRepos": [
     "https://github.com/AgentExams/RSIBench"
   ],

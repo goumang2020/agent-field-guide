@@ -43,9 +43,9 @@
   ],
   "depth": "structured",
   "summary": "提出 GWM-Elysium-v1，一个\"智能体驱动\"的实时全模态流式交互世界模型：通过 Omni Planner（高层规划）与 Omni Streaming Renderer（细粒度音视频生成）围绕统一的有状态多模态参考序列协同设计，实现意图到连续生成的闭环；并将双向基座转为少步可控因果流式渲染器，配合分段对齐打分与切换前帧上下文，把多轮交互接缝断裂率从17.5%降至0.6%，在多项基准上超越专用编辑器与商业模型。",
-  "heatScore": 62.9,
-  "githubStars": 94,
-  "hfUpvotes": 341,
+  "heatScore": 67.8,
+  "githubStars": 96,
+  "hfUpvotes": 342,
   "codeRepos": [
     "https://github.com/OpenGWM/GWM-Elysium"
   ],

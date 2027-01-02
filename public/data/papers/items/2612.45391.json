@@ -22,8 +22,8 @@
   ],
   "depth": "structured",
   "summary": "提出 Reelvolve：让\"代码—视频\"混合智能体通过递归自我进化，把代码从\"描述创意\"扩展为\"做受控实验并沉淀可复用生产策略\"，从而自适应地决定代码与视频模型之间的控制分工，缓解欠跟随/过跟随问题；并构建 CVRSI-Bench 评测递归自我改进。",
-  "heatScore": 55,
-  "githubStars": 23,
+  "heatScore": 57.3,
+  "githubStars": 26,
   "hfUpvotes": 76,
   "codeRepos": [
     "https://github.com/merrick-lei/reelvolve"
